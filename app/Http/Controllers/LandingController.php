@@ -40,4 +40,20 @@ class LandingController extends Controller
 
         return view('landing.index', compact('user', 'sampleProducts', 'stats'));
     }
+
+    /**
+     * Display the standalone Pricing / Membership Tiers page.
+     */
+    public function pricing(): View
+    {
+        return view('landing.pricing');
+    }
+
+    /**
+     * Display the standalone Frequently Asked Questions page.
+     */
+    public function faq(): View
+    {
+        return view('landing.faq');
+    }
 }

@@ -14,8 +14,12 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RewardController;
 use Illuminate\Support\Facades\Route;
 
-// 1. Landing Page
+// 1. Landing Page & Public Standalone Pages
 Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/marketplace', [MarketplaceController::class, 'index'])->name('marketplace.index');
+Route::get('/marketplace/product/{product}', [MarketplaceController::class, 'show'])->name('marketplace.show');
+Route::get('/harga', [LandingController::class, 'pricing'])->name('pricing.index');
+Route::get('/faq', [LandingController::class, 'faq'])->name('faq.index');
 
 // 2. Authentication Routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -54,8 +58,7 @@ Route::middleware('auth')->group(function () {
     // Ecological Impact & Carbon Analytics
     Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
 
-    // Recycled Materials Marketplace
-    Route::get('/marketplace', [MarketplaceController::class, 'index'])->name('marketplace.index');
+    // Recycled Materials Marketplace (Authenticated Checkout & Orders)
     Route::get('/marketplace/orders', [MarketplaceController::class, 'orders'])->name('marketplace.orders');
     Route::post('/marketplace/checkout', [MarketplaceController::class, 'checkout'])->name('marketplace.checkout');
     Route::get('/marketplace/order/{orderNumber}', [MarketplaceController::class, 'orderDetail'])->name('marketplace.orderDetail');

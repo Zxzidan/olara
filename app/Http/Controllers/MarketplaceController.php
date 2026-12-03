@@ -23,22 +23,185 @@ class MarketplaceController extends Controller
     public function index(Request $request): View
     {
         $user = Auth::user();
+        $categoryOptions = $this->categoryOptions();
+        $categoryVisuals = $this->categoryVisuals();
+
+        $priceRangeDefinitions = [
+            'under_5k' => ['label' => '≤ Rp 5.000 / kg', 'min' => null, 'max' => 5000],
+            '5k_to_15k' => ['label' => 'Rp 5.000 – 15.000 / kg', 'min' => 5000, 'max' => 15000],
+            'above_15k' => ['label' => '> Rp 15.000 / kg', 'min' => 15000, 'max' => null],
+        ];
+        $priceRanges = array_map(
+            fn (array $definition): string => $definition['label'],
+            $priceRangeDefinitions
+        );
+
+        $selectedCategories = array_values(array_filter(
+            (array) $request->input('categories', []),
+            fn ($category): bool => is_string($category) && array_key_exists($category, $categoryOptions)
+        ));
+
+        if ($selectedCategories === [] && $request->filled('category') && $request->input('category') !== 'all') {
+            $singleCategory = (string) $request->input('category');
+            if (array_key_exists($singleCategory, $categoryOptions)) {
+                $selectedCategories = [$singleCategory];
+            }
+        }
+
+        $selectedPriceRanges = array_values(array_filter(
+            (array) $request->input('price_ranges', []),
+            fn ($range): bool => is_string($range) && array_key_exists($range, $priceRangeDefinitions)
+        ));
+
+        $searchTerm = trim((string) $request->input('search', ''));
+
+        $allProducts = MarketplaceProduct::query()->orderBy('id')->get();
+        $totalProductsCount = $allProducts->count();
+        $totalStockKg = (int) $allProducts->sum('stock_kg');
+        $featuredProduct = $allProducts->first();
+
+        $categoryCounts = [];
+        foreach (array_keys($categoryOptions) as $categoryKey) {
+            $categoryCounts[$categoryKey] = $allProducts->where('category', $categoryKey)->count();
+        }
+
+        $priceRangeCounts = [];
+        foreach ($priceRangeDefinitions as $key => $bounds) {
+            $priceRangeCounts[$key] = $allProducts->filter(function (MarketplaceProduct $product) use ($bounds): bool {
+                $price = (float) $product->price_per_kg;
+                $matchesMin = $bounds['min'] === null || $price > $bounds['min'];
+                $matchesMax = $bounds['max'] === null || $price <= $bounds['max'];
+
+                return $matchesMin && $matchesMax;
+            })->count();
+        }
+
         $query = MarketplaceProduct::query();
 
-        if ($request->filled('category') && $request->input('category') !== 'all') {
-            $query->where('category', $request->input('category'));
+        if ($selectedCategories !== []) {
+            $query->whereIn('category', $selectedCategories);
         }
 
-        if ($request->filled('search')) {
-            $query->where('name', 'like', '%'.$request->input('search').'%');
+        if ($selectedPriceRanges !== []) {
+            $query->where(function ($priceQuery) use ($selectedPriceRanges, $priceRangeDefinitions): void {
+                foreach ($selectedPriceRanges as $rangeKey) {
+                    $bounds = $priceRangeDefinitions[$rangeKey];
+                    $priceQuery->orWhere(function ($rangeQuery) use ($bounds): void {
+                        if ($bounds['min'] !== null) {
+                            $rangeQuery->where('price_per_kg', '>', $bounds['min']);
+                        }
+                        if ($bounds['max'] !== null) {
+                            $rangeQuery->where('price_per_kg', '<=', $bounds['max']);
+                        }
+                    });
+                }
+            });
         }
 
-        $products = $query->get();
-        $selectedCategory = $request->input('category', 'all');
+        if ($searchTerm !== '') {
+            $likeTerm = '%'.mb_strtolower($searchTerm).'%';
+            $query->where(function ($searchQuery) use ($likeTerm): void {
+                $searchQuery->whereRaw('LOWER(name) LIKE ?', [$likeTerm])
+                    ->orWhereRaw('LOWER(description) LIKE ?', [$likeTerm])
+                    ->orWhereRaw('LOWER(grade) LIKE ?', [$likeTerm])
+                    ->orWhereRaw('LOWER(category) LIKE ?', [$likeTerm]);
+            });
+        }
+
+        $products = $query->orderBy('id')->get();
+        $selectedCategory = count($selectedCategories) === 1 ? $selectedCategories[0] : 'all';
+
+        $activeTab = $request->input('tab', 'overview');
+        if ($selectedCategories !== [] && count($selectedCategories) === 1) {
+            $activeTab = $selectedCategories[0];
+        } elseif ($selectedCategories !== [] || $selectedPriceRanges !== [] || $searchTerm !== '') {
+            $activeTab = 'all';
+        }
 
         $userOrders = $user ? $user->marketplaceOrders()->latest()->take(5)->get() : collect();
 
-        return view('marketplace.index', compact('products', 'user', 'selectedCategory', 'userOrders'));
+        return view('marketplace.index', compact(
+            'products',
+            'user',
+            'selectedCategory',
+            'selectedCategories',
+            'selectedPriceRanges',
+            'categoryOptions',
+            'categoryVisuals',
+            'categoryCounts',
+            'priceRanges',
+            'priceRangeCounts',
+            'searchTerm',
+            'totalProductsCount',
+            'totalStockKg',
+            'featuredProduct',
+            'activeTab',
+            'userOrders'
+        ));
+    }
+
+    public function show(MarketplaceProduct $product): View
+    {
+        $user = Auth::user();
+        $categoryOptions = $this->categoryOptions();
+        $categoryVisuals = $this->categoryVisuals();
+        $relatedProducts = MarketplaceProduct::query()
+            ->where('id', '!=', $product->id)
+            ->orderBy('id')
+            ->take(4)
+            ->get();
+        $userOrders = $user ? $user->marketplaceOrders()->latest()->take(5)->get() : collect();
+
+        return view('marketplace.show', compact(
+            'product',
+            'relatedProducts',
+            'user',
+            'userOrders',
+            'categoryOptions',
+            'categoryVisuals'
+        ));
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function categoryOptions(): array
+    {
+        return [
+            'Plastik' => 'Plastik Olahan',
+            'Kertas' => 'Kertas & Pulp',
+            'Logam' => 'Aluminium & Logam',
+            'Tekstil' => 'Tekstil Perca',
+        ];
+    }
+
+    /**
+     * @return array<string, array{bg: string, iconWrap: string, icon: string}>
+     */
+    private function categoryVisuals(): array
+    {
+        return [
+            'Plastik' => [
+                'bg' => 'from-[#E8EFE8] via-[#EEF9F2] to-[#DDF4E8]',
+                'iconWrap' => 'bg-white text-[#168A5B] border-[#BFE7D0]',
+                'icon' => 'recycle',
+            ],
+            'Kertas' => [
+                'bg' => 'from-[#F5F2EB] via-[#FDFCF8] to-[#E8EFE8]',
+                'iconWrap' => 'bg-white text-[#168A5B] border-stone-200',
+                'icon' => 'layers',
+            ],
+            'Logam' => [
+                'bg' => 'from-[#EFEDF4] via-[#F7F6FA] to-[#E8EFE8]',
+                'iconWrap' => 'bg-white text-[#292524] border-[#DDD8E8]',
+                'icon' => 'boxes',
+            ],
+            'Tekstil' => [
+                'bg' => 'from-[#FFE4E1]/80 via-[#FDFCF8] to-[#FFF5F5]',
+                'iconWrap' => 'bg-white text-[#cb3930] border-[#FFD0CC]',
+                'icon' => 'sparkles',
+            ],
+        ];
     }
 
     /**

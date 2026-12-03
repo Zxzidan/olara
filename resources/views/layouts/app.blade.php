@@ -14,15 +14,6 @@
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-    <!-- Dark Mode Init Script (prevent flicker) -->
-    <script>
-        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-    </script>
-
     <!-- Tailwind & Vite Assets -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -95,25 +86,10 @@
         <!-- Right Cluster (Single Row, Never Wraps) -->
         <div class="flex items-center gap-1 sm:gap-2 shrink-0">
           <!-- Eco-Points Pill -->
-          <a href="{{ route('rewards.index') }}" class="flex items-center gap-1 sm:gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 dark:bg-emerald-950/50 dark:border-emerald-800/80 dark:hover:bg-emerald-900/60 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full transition group shrink-0" title="Saldo Eco-Points Anda">
-            <span class="text-xs sm:text-sm font-extrabold text-emerald-800 dark:text-emerald-200 tabular-nums">{{ number_format(Auth::user()?->eco_points ?? 0) }}</span>
-            <span class="text-[10px] sm:text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Pts</span>
+          <a href="{{ route('rewards.index') }}" class="flex items-center gap-1 sm:gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full transition group shrink-0" title="Saldo Eco-Points Anda">
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-800 tabular-nums">{{ number_format(Auth::user()?->eco_points ?? 0) }}</span>
+            <span class="text-[10px] sm:text-[11px] font-bold text-emerald-600">Pts</span>
           </a>
-
-          <!-- Dark Mode Toggle Button -->
-          <button
-            id="theme-toggle"
-            type="button"
-            class="p-1.5 sm:p-2 text-gray-500 rounded-lg hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-700 focus:outline-none"
-            title="Ganti Tema Gelap / Terang"
-          >
-            <span id="theme-toggle-dark-icon" class="hidden">
-              <i data-lucide="moon" class="w-4 sm:w-5 h-4 sm:h-5"></i>
-            </span>
-            <span id="theme-toggle-light-icon" class="hidden">
-              <i data-lucide="sun" class="w-4 sm:w-5 h-4 sm:h-5"></i>
-            </span>
-          </button>
 
           <!-- Notifications Dropdown Button -->
           <button
@@ -633,42 +609,6 @@
   <script>
     // Initialize Lucide Icons
     lucide.createIcons();
-
-    // Dark Mode Toggle Logic
-    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
-    const themeToggleBtn = document.getElementById('theme-toggle');
-
-    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        themeToggleLightIcon.classList.remove('hidden');
-    } else {
-        themeToggleDarkIcon.classList.remove('hidden');
-    }
-
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', function() {
-            themeToggleDarkIcon.classList.toggle('hidden');
-            themeToggleLightIcon.classList.toggle('hidden');
-
-            if (localStorage.getItem('color-theme')) {
-                if (localStorage.getItem('color-theme') === 'light') {
-                    document.documentElement.classList.add('dark');
-                    localStorage.setItem('color-theme', 'dark');
-                } else {
-                    document.documentElement.classList.remove('dark');
-                    localStorage.setItem('color-theme', 'light');
-                }
-            } else {
-                if (document.documentElement.classList.contains('dark')) {
-                    document.documentElement.classList.remove('dark');
-                    localStorage.setItem('color-theme', 'light');
-                } else {
-                    document.documentElement.classList.add('dark');
-                    localStorage.setItem('color-theme', 'dark');
-                }
-            }
-        });
-    }
 
     // Onboarding Carousel Logic
     let currentSlide = 0;

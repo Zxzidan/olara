@@ -19,7 +19,25 @@ test('landing page renders successfully with softly theme and features', functio
     $response->assertSee('Ubah sampah harian jadi berkah');
     $response->assertSee('Kamera AI Pintar');
     $response->assertSee('Marketplace B2B');
-    $response->assertSee('Tanya Jawab Populer');
+    $response->assertSee(route('pricing.index'), false);
+    $response->assertSee(route('faq.index'), false);
+    $response->assertDontSee('Pilih Paket');
+    $response->assertDontSee('Tanya Jawab Populer');
+});
+
+test('pricing and faq pages are publicly accessible standalone pages', function () {
+    $pricingResponse = $this->get(route('pricing.index'));
+    $pricingResponse->assertStatus(200);
+    $pricingResponse->assertSee('Pilih Paket');
+    $pricingResponse->assertSee('Olara Dasar');
+    $pricingResponse->assertSee('Olara Premium');
+    $pricingResponse->assertSee('Rp 39.000');
+
+    $faqResponse = $this->get(route('faq.index'));
+    $faqResponse->assertStatus(200);
+    $faqResponse->assertSee('Tanya Jawab Populer');
+    $faqResponse->assertSee('Bagaimana cara kerja penjemputan sampah?');
+    $faqResponse->assertSee('500 Poin bisa ditukar');
 });
 
 test('guest can view login and register pages', function () {
@@ -146,6 +164,69 @@ test('analytics page renders ecological impact and carbon calculations', functio
     $response->assertStatus(200);
     $response->assertSee('Laporan Dampak Ekologis');
     $response->assertSee('kg CO₂e');
+});
+
+test('marketplace overview and product detail are publicly accessible standalone pages', function () {
+    $landingResponse = $this->get(route('landing'));
+    $landingResponse->assertSee(route('marketplace.index'), false);
+
+    $overviewResponse = $this->get(route('marketplace.index'));
+    $overviewResponse->assertSee('Bahan Baku Daur Ulang');
+    $overviewResponse->assertSee('Filters');
+    $overviewResponse->assertSee('Kategori Material');
+    $overviewResponse->assertSee('PET Flakes Bening Grade A (Hot Washed)');
+    $overviewResponse->assertSee('/assets/img/marketplace/pet-flakes.jpg', false);
+
+    $product = MarketplaceProduct::first();
+    $detailResponse = $this->get(route('marketplace.show', $product));
+    $detailResponse->assertSee($product->name);
+    $detailResponse->assertSee('/assets/img/marketplace/pet-flakes.jpg', false);
+    $detailResponse->assertSee('Deskripsi &amp; Spesifikasi Produk', false);
+    $detailResponse->assertSee('Masuk untuk Checkout');
+
+    $guestCheckoutResponse = $this->post(route('marketplace.checkout'), [
+        'product_id' => $product->id,
+        'quantity_kg' => $product->min_order_kg,
+        'shipping_address' => 'Cikarang',
+    ]);
+    $guestCheckoutResponse->assertRedirect(route('login'));
+});
+
+test('marketplace filters products by multiple categories, legacy category, price ranges, and search', function () {
+    $multiCategoryResponse = $this->actingAs($this->user)->get(route('marketplace.index', [
+        'categories' => ['Plastik', 'Logam'],
+    ]));
+
+    $multiCategoryResponse->assertSee('PET Flakes Bening Grade A (Hot Washed)');
+    $multiCategoryResponse->assertSee('Ingot Aluminium Remelted 99% Kemurnian');
+    $multiCategoryResponse->assertDontSee('Bubur Kertas Putih Daur Ulang (De-inked Pulp)');
+
+    $legacyCategoryResponse = $this->actingAs($this->user)->get(route('marketplace.index', [
+        'category' => 'Tekstil',
+    ]));
+
+    $legacyCategoryResponse->assertSee('Kain Perca Katun Sortir Warna Konveksi');
+    $legacyCategoryResponse->assertDontSee('PET Flakes Bening Grade A (Hot Washed)');
+
+    $priceFilteredResponse = $this->actingAs($this->user)->get(route('marketplace.index', [
+        'price_ranges' => ['above_15k'],
+    ]));
+
+    $priceFilteredResponse->assertSee('Ingot Aluminium Remelted 99% Kemurnian');
+    $priceFilteredResponse->assertDontSee('PET Flakes Bening Grade A (Hot Washed)');
+
+    $searchResponse = $this->actingAs($this->user)->get(route('marketplace.index', [
+        'search' => 'KARDUS',
+    ]));
+
+    $searchResponse->assertSee('Kardus Press Gelombang Bale (Grade OCC Premium)');
+    $searchResponse->assertDontSee('Ingot Aluminium Remelted 99% Kemurnian');
+
+    $emptyResponse = $this->actingAs($this->user)->get(route('marketplace.index', [
+        'search' => 'material-tidak-ada',
+    ]));
+
+    $emptyResponse->assertSee('Tidak ada bahan baku yang cocok');
 });
 
 test('marketplace allows order checkout with 10 percent PPN and generates order number', function () {

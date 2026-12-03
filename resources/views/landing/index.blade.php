@@ -120,126 +120,7 @@
     <!-- Global Analog Grain Texture Overlay -->
     <div class="grain-overlay" aria-hidden="true"></div>
 
-    <!-- Floating Pill Navigation Bar -->
-    <header class="fixed top-3 sm:top-4 md:top-6 left-0 right-0 z-40 flex justify-center px-3 sm:px-4">
-        <nav class="w-full max-w-5xl bg-white/85 backdrop-blur-[20px] border border-stone-200/70 rounded-full px-4 sm:px-5 lg:px-6 py-2 sm:py-2.5 shadow-soft flex items-center justify-between transition-all">
-            <!-- Brand & Official Logo -->
-            <a href="{{ route('landing') }}" class="flex items-center gap-2 sm:gap-2.5 group shrink-0 whitespace-nowrap">
-                <img src="{{ asset('assets/img/logo-emblem.png') }}" class="h-7 sm:h-8 w-auto object-contain group-hover:scale-105 transition-transform" alt="Logo OLARA">
-                <div class="flex flex-col">
-                    <span class="font-outfit font-extrabold text-base md:text-lg tracking-tight text-[#292524] leading-none">OLARA</span>
-                    <span class="text-[8px] sm:text-[9px] font-semibold text-stone-500 tracking-widest uppercase mt-0.5 hidden xs:inline-block">Sirkular Bumi</span>
-                </div>
-            </a>
-
-            <!-- Desktop Links -->
-            <div class="hidden lg:flex items-center gap-3 xl:gap-5 2xl:gap-6 text-xs xl:text-[13px] 2xl:text-[13.5px] font-medium text-[#78716C] whitespace-nowrap">
-                <a href="#fitur" class="hover:text-[#292524] transition-colors whitespace-nowrap">Fitur Utama</a>
-                <a href="#cara-kerja" class="hover:text-[#292524] transition-colors whitespace-nowrap">Cara Kerja</a>
-                <a href="#preview" class="hover:text-[#292524] transition-colors whitespace-nowrap">Preview</a>
-                <a href="#marketplace" class="hover:text-[#292524] transition-colors whitespace-nowrap">Marketplace</a>
-                <a href="#harga" class="hover:text-[#292524] transition-colors whitespace-nowrap">Paket & Harga</a>
-                <a href="#testimoni" class="hover:text-[#292524] transition-colors whitespace-nowrap">Testimoni</a>
-                <a href="#faq" class="hover:text-[#292524] transition-colors whitespace-nowrap">Tanya Jawab</a>
-            </div>
-
-            <!-- CTA Cluster (Desktop Only) & Mobile Hamburger Toggle -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                @auth
-                    <a href="{{ route('home') }}" class="hidden lg:inline-flex items-center gap-1.5 sm:gap-2 bg-[#292524] text-white px-3.5 py-1.5 xl:px-4 xl:py-2 rounded-full text-xs font-semibold hover:bg-stone-800 transition-all shadow-sm shrink-0 whitespace-nowrap">
-                        <span>Dashboard</span>
-                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                    </a>
-                @else
-                    <div class="hidden lg:flex items-center gap-1.5 xl:gap-2.5 shrink-0 whitespace-nowrap">
-                        <a href="{{ route('login') }}" class="text-xs font-semibold text-[#292524] hover:text-stone-900 px-2.5 py-1.5 transition-colors shrink-0 whitespace-nowrap">
-                            Masuk
-                        </a>
-                        <a href="{{ route('register') }}" class="inline-flex items-center gap-1.5 bg-[#FFB7B2] hover:bg-[#FF9E98] text-[#292524] px-3.5 py-1.5 xl:px-4 xl:py-2 rounded-full text-xs font-bold transition-all shadow-soft group shrink-0 whitespace-nowrap">
-                            <span>Daftar Sekarang</span>
-                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"></i>
-                        </a>
-                    </div>
-                @endauth
-
-                <!-- Hamburger Strip 3 Button for Mobile -->
-                <button
-                    id="landing-mobile-menu-btn"
-                    type="button"
-                    onclick="toggleLandingMobileMenu()"
-                    class="hamburger-strip-btn lg:hidden text-[#292524] hover:bg-stone-100 rounded-full focus:outline-none"
-                    aria-label="Buka Menu Navigasi"
-                    title="Menu Navigasi"
-                >
-                    <span class="strip-line"></span>
-                    <span class="strip-line"></span>
-                    <span class="strip-line"></span>
-                </button>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Mobile Navigation Drawer / Overlay (Landing Page) -->
-    <div id="landing-mobile-backdrop" onclick="closeLandingMobileMenu()" class="mobile-drawer-backdrop z-[60] cursor-pointer" aria-hidden="true"></div>
-    <div id="landing-mobile-drawer" class="fixed top-16 sm:top-20 inset-x-3 sm:inset-x-4 max-w-md mx-auto bg-white/95 backdrop-blur-xl border border-stone-200/90 shadow-2xl rounded-3xl p-5 z-[70] hidden transition-all duration-300 transform -translate-y-4 opacity-0 lg:hidden">
-        <div class="flex items-center justify-between pb-3 border-b border-stone-100">
-            <div class="flex items-center gap-2">
-                <img src="{{ asset('assets/img/logo-emblem.png') }}" class="h-6 w-auto object-contain" alt="OLARA">
-                <span class="font-outfit font-extrabold text-sm text-[#292524]">Navigasi OLARA</span>
-            </div>
-            <button onclick="closeLandingMobileMenu()" class="p-1.5 text-stone-400 hover:text-stone-700 rounded-lg hover:bg-stone-100 transition" aria-label="Tutup Menu">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-        </div>
-        <nav class="py-2.5 flex flex-col space-y-1">
-            <a href="#fitur" onclick="closeLandingMobileMenu()" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#292524] hover:bg-[#FFE4E1]/50 transition">
-                <i data-lucide="sparkles" class="w-4 h-4 text-[#cb3930]"></i>
-                <span>Fitur Utama</span>
-            </a>
-            <a href="#cara-kerja" onclick="closeLandingMobileMenu()" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#292524] hover:bg-[#FFE4E1]/50 transition">
-                <i data-lucide="workflow" class="w-4 h-4 text-emerald-600"></i>
-                <span>Cara Kerja</span>
-            </a>
-            <a href="#preview" onclick="closeLandingMobileMenu()" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#292524] hover:bg-[#FFE4E1]/50 transition">
-                <i data-lucide="layout-dashboard" class="w-4 h-4 text-sky-600"></i>
-                <span>Preview Dashboard</span>
-            </a>
-            <a href="#marketplace" onclick="closeLandingMobileMenu()" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#292524] hover:bg-[#FFE4E1]/50 transition">
-                <i data-lucide="store" class="w-4 h-4 text-indigo-600"></i>
-                <span>Marketplace B2B</span>
-            </a>
-            <a href="#harga" onclick="closeLandingMobileMenu()" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#292524] hover:bg-[#FFE4E1]/50 transition">
-                <i data-lucide="crown" class="w-4 h-4 text-amber-500"></i>
-                <span>Paket & Harga</span>
-            </a>
-            <a href="#testimoni" onclick="closeLandingMobileMenu()" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#292524] hover:bg-[#FFE4E1]/50 transition">
-                <i data-lucide="message-square-quote" class="w-4 h-4 text-pink-600"></i>
-                <span>Testimoni Pengguna</span>
-            </a>
-            <a href="#faq" onclick="closeLandingMobileMenu()" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#292524] hover:bg-[#FFE4E1]/50 transition">
-                <i data-lucide="help-circle" class="w-4 h-4 text-teal-600"></i>
-                <span>Tanya Jawab (FAQ)</span>
-            </a>
-        </nav>
-        <div class="pt-3 border-t border-stone-100 flex flex-col gap-2">
-            @auth
-                <a href="{{ route('home') }}" class="w-full py-2.5 px-4 rounded-xl bg-[#292524] text-white text-center text-xs font-bold shadow-sm flex items-center justify-center gap-2">
-                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-                    <span>Masuk ke Dashboard</span>
-                </a>
-            @else
-                <div class="grid grid-cols-2 gap-2">
-                    <a href="{{ route('login') }}" class="py-2.5 px-3 rounded-xl border border-stone-200 text-stone-800 text-center text-xs font-bold hover:bg-stone-50 transition flex items-center justify-center">
-                        Masuk
-                    </a>
-                    <a href="{{ route('register') }}" class="py-2.5 px-3 rounded-xl bg-[#FFB7B2] hover:bg-[#FF9E98] text-[#292524] text-center text-xs font-bold transition shadow-soft flex items-center justify-center gap-1.5">
-                        <span>Daftar Sekarang</span>
-                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                    </a>
-                </div>
-            @endauth
-        </div>
-    </div>
+    @include('partials.public-navbar')
 
     <main class="relative z-10">
 
@@ -1138,156 +1019,6 @@
 
 
         <!-- ===================================================================
-             PRICING & MEMBERSHIP PLANS (Paket Dasar & Premium)
-        =================================================================== -->
-        <section id="harga" class="py-20 md:py-28 max-w-5xl mx-auto px-4 sm:px-6 reveal-item">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="text-xs font-bold uppercase tracking-widest text-[#cb3930] bg-[#FFB7B2]/20 border border-[#FFB7B2]/40 px-3.5 py-1 rounded-full">
-                    Skema Keanggotaan
-                </span>
-                <h2 class="font-outfit text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#292524] mt-4 tracking-tight">
-                    Pilih Paket 
-                    <span class="relative inline-block keyword-target">
-                        Sirkular Anda
-                        <svg class="hand-drawn-underline" viewBox="0 0 220 14" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
-                            <path d="M 3 9 C 45 3, 150 12, 215 5" stroke="#cb3930" stroke-width="3" stroke-linecap="round" class="underline-path" />
-                        </svg>
-                    </span>
-                </h2>
-                <p class="text-stone-600 text-sm sm:text-base mt-3 leading-relaxed">
-                    Mulai aksi pilah sampah harian tanpa biaya, atau beralih ke paket Premium untuk penjemputan prioritas dan dampak lingkungan maksimal.
-                </p>
-            </div>
-
-            <!-- 2 Pricing Cards Side-by-Side -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
-                
-                <!-- 1. Paket Dasar (Free) -->
-                <div class="bg-white rounded-3xl p-7 sm:p-8 border border-stone-200/80 shadow-soft flex flex-col justify-between hover:border-stone-300 transition-all group">
-                    <div class="space-y-5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-stone-500 bg-stone-100 px-3 py-1 rounded-full">
-                                Paket Dasar
-                            </span>
-                            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/60">
-                                Gratis Selamanya
-                            </span>
-                        </div>
-
-                        <div>
-                            <h3 class="font-outfit text-2xl sm:text-3xl font-extrabold text-[#292524]">Olara Dasar</h3>
-                            <p class="text-xs sm:text-sm text-stone-500 mt-1.5 leading-relaxed">
-                                Solusi awal untuk mulai memilah sampah rumah tangga dan menukarkan poin secara praktis.
-                            </p>
-                        </div>
-
-                        <div class="flex items-baseline gap-1.5 pt-2">
-                            <span class="font-outfit text-4xl sm:text-5xl font-extrabold text-[#292524] tracking-tight">Rp 0</span>
-                            <span class="text-xs text-stone-400 font-semibold">/ selamanya</span>
-                        </div>
-
-                        <ul class="space-y-3.5 text-xs sm:text-sm text-stone-600 pt-5 border-t border-stone-100">
-                            <li class="flex items-center gap-3">
-                                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                                <span><strong>1x Kuota penjemputan</strong> sampah per bulan</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                                <span><strong>5x Kredit Scan AI</strong> kamera deteksi sampah</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                                <span>Laporan analisis dampak lingkungan bulanan</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                                <span>Batas dompet hingga <strong>1.000 Eco-Points</strong></span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                                <span>Akses jaringan drop-off bank sampah mitra</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="pt-8">
-                        <a href="{{ route('register') }}" class="olara-btn-secondary w-full py-3.5 rounded-full text-center block font-bold text-xs sm:text-sm">
-                            Mulai Gratis Sekarang
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 2. Paket Premium -->
-                <div class="bg-[#FDFCF8] rounded-3xl p-7 sm:p-8 border-2 border-[#cb3930]/80 shadow-soft-lg flex flex-col justify-between relative hover:border-[#cb3930] transition-all group">
-                    <!-- Highlight Badge -->
-                    <div class="absolute -top-3.5 right-6 sm:right-8">
-                        <span class="bg-[#cb3930] text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md flex items-center gap-1.5">
-                            <i data-lucide="crown" class="w-3.5 h-3.5"></i> Rekomendasi
-                        </span>
-                    </div>
-
-                    <div class="space-y-5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-[#a7322b] bg-[#FFE4E1] px-3 py-1 rounded-full">
-                                Paket Premium
-                            </span>
-                            <span class="text-xs font-semibold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/60">
-                                Fitur Lengkap
-                            </span>
-                        </div>
-
-                        <div>
-                            <h3 class="font-outfit text-2xl sm:text-3xl font-extrabold text-[#292524]">Olara Premium</h3>
-                            <p class="text-xs sm:text-sm text-stone-500 mt-1.5 leading-relaxed">
-                                Dukungan komprehensif bagi keluarga dan individu untuk memaksimalkan aksi pilah sampah harian.
-                            </p>
-                        </div>
-
-                        <div class="flex items-baseline gap-1.5 pt-2">
-                            <span class="font-outfit text-4xl sm:text-5xl font-extrabold text-[#cb3930] tracking-tight">Rp 39.000</span>
-                            <span class="text-xs text-stone-500 font-semibold">/ bulan</span>
-                        </div>
-
-                        <ul class="space-y-3.5 text-xs sm:text-sm text-[#292524] pt-5 border-t border-stone-200/80">
-                            <li class="flex items-center gap-3 font-medium">
-                                <span class="w-5 h-5 rounded-full bg-[#cb3930] text-white flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                                <span><strong>5x Penjemputan gratis</strong> per bulan (Bebas Biaya Dasar)</span>
-                            </li>
-                            <li class="flex items-center gap-3 font-medium">
-                                <span class="w-5 h-5 rounded-full bg-[#cb3930] text-white flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                                <span><strong>100 Token</strong> scan AI</span>
-                            </li>
-                            <li class="flex items-center gap-3 font-medium">
-                                <span class="w-5 h-5 rounded-full bg-[#cb3930] text-white flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                                <span><strong>Multiplier 1.2x Poin ekstra</strong> di setiap setoran</span>
-                            </li>
-                            <li class="flex items-center gap-3 font-medium">
-                                <span class="w-5 h-5 rounded-full bg-[#cb3930] text-white flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                                <span><strong>Prioritas utama</strong> armada kurir jemput (Fast-Track)</span>
-                            </li>
-                            <li class="flex items-center gap-3 font-medium">
-                                <span class="w-5 h-5 rounded-full bg-[#cb3930] text-white flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                                <span>Batas dompet diperluas s/d <strong>50.000 Eco-Points</strong></span>
-                            </li>
-                            <li class="flex items-center gap-3 font-medium">
-                                <span class="w-5 h-5 rounded-full bg-[#cb3930] text-white flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                                <span><strong>10% otomatis dialokasikan</strong> untuk penanaman pohon</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="pt-8">
-                        <a href="{{ route('register') }}" class="olara-btn-accent w-full py-3.5 rounded-full text-center block font-bold text-xs sm:text-sm text-white bg-[#cb3930] hover:bg-[#b03028] shadow-soft">
-                            Pilih Paket Premium
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- ===================================================================
              5. 3D ELEVATED AUTO-MOVING TESTIMONIALS (Per User Specification)
              Center card elevated, 3D shadow lift, 5 stars, quote mark, auto-moving,
              dot pattern canvas background, pause on hover.
@@ -1450,80 +1181,6 @@
 
 
         <!-- ===================================================================
-             6. INTERACTIVE FAQ ACCORDION
-        =================================================================== -->
-        <section id="faq" class="py-16 md:py-24 max-w-3xl mx-auto px-4 sm:px-6 reveal-item">
-            <div class="text-center mb-10">
-                <span class="text-xs font-bold uppercase tracking-widest text-[#78716C] bg-[#FFB7B2]/20 border border-[#FFB7B2]/40 px-3 py-1 rounded-full">
-                    Pertanyaan Umum
-                </span>
-                <h2 class="font-outfit text-2xl sm:text-3xl font-bold text-[#292524] mt-3">
-                    <span class="relative inline-block keyword-target">
-                        Tanya Jawab Populer
-                        <svg class="hand-drawn-underline" viewBox="0 0 210 14" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
-                            <path d="M 3 9 C 45 3, 140 12, 205 5" stroke="#cb3930" stroke-width="3" stroke-linecap="round" class="underline-path" />
-                        </svg>
-                    </span>
-                </h2>
-            </div>
-
-            <div class="space-y-3" id="faq-accordion">
-                <!-- FAQ 1 -->
-                <div class="faq-item bg-white rounded-2xl border border-stone-200/70 overflow-hidden shadow-soft transition-all">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full text-left p-5 flex justify-between items-center gap-4 text-stone-800 font-medium text-sm sm:text-base hover:text-[#cb3930] transition-colors">
-                        <span>Bagaimana cara kerja penjemputan sampah?</span>
-                        <i data-lucide="plus" class="faq-icon w-4 h-4 text-stone-400 transition-transform duration-500 ease-in-out shrink-0"></i>
-                    </button>
-                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out px-5">
-                        <p class="text-xs sm:text-sm text-[#78716C] pb-5 leading-relaxed">
-                            Pilih material, atur jadwal, dan masukkan alamat. Kurir armada kami datang menimbang di lokasi.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- FAQ 2 -->
-                <div class="faq-item bg-white rounded-2xl border border-stone-200/70 overflow-hidden shadow-soft transition-all">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full text-left p-5 flex justify-between items-center gap-4 text-stone-800 font-medium text-sm sm:text-base hover:text-[#cb3930] transition-colors">
-                        <span>Berapa nilai 1 Eco-Point jika dicairkan?</span>
-                        <i data-lucide="plus" class="faq-icon w-4 h-4 text-stone-400 transition-transform duration-500 ease-in-out shrink-0"></i>
-                    </button>
-                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out px-5">
-                        <p class="text-xs sm:text-sm text-[#78716C] pb-5 leading-relaxed">
-                            10 Eco-Points = Rp 1.000. 500 Poin bisa ditukar langsung jadi saldo GoPay Rp 50.000.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- FAQ 3 -->
-                <div class="faq-item bg-white rounded-2xl border border-stone-200/70 overflow-hidden shadow-soft transition-all">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full text-left p-5 flex justify-between items-center gap-4 text-stone-800 font-medium text-sm sm:text-base hover:text-[#cb3930] transition-colors">
-                        <span>Apakah kamera AI bisa mendeteksi botol kotor?</span>
-                        <i data-lucide="plus" class="faq-icon w-4 h-4 text-stone-400 transition-transform duration-500 ease-in-out shrink-0"></i>
-                    </button>
-                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out px-5">
-                        <p class="text-xs sm:text-sm text-[#78716C] pb-5 leading-relaxed">
-                            Bisa. Bilas wadah dan lepas tutupnya untuk mendapatkan estimasi nilai jual maksimal.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- FAQ 4 -->
-                <div class="faq-item bg-white rounded-2xl border border-stone-200/70 overflow-hidden shadow-soft transition-all">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full text-left p-5 flex justify-between items-center gap-4 text-stone-800 font-medium text-sm sm:text-base hover:text-[#cb3930] transition-colors">
-                        <span>Berapa minimal order di Marketplace B2B?</span>
-                        <i data-lucide="plus" class="faq-icon w-4 h-4 text-stone-400 transition-transform duration-500 ease-in-out shrink-0"></i>
-                    </button>
-                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out px-5">
-                        <p class="text-xs sm:text-sm text-[#78716C] pb-5 leading-relaxed">
-                            Minimal order mulai 25 kg, didukung armada kargo resmi dan pelacakan resi realtime.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- ===================================================================
              7. WAITLIST & CONVERSION SECTION
         =================================================================== -->
         <section class="py-16 md:py-24 relative overflow-hidden bg-stone-100/50 reveal-item">
@@ -1595,9 +1252,11 @@
                 <span class="text-[11px]">© 2026 PT Olara Ekosistem Digital. Seluruh hak cipta dilindungi.</span>
             </div>
 
-            <div class="flex items-center gap-5 font-medium text-stone-700">
+            <div class="flex flex-wrap items-center justify-center gap-5 font-medium text-stone-700">
                 <a href="#fitur" class="hover:text-stone-900 transition-colors">Fitur</a>
-                <a href="#harga" class="hover:text-stone-900 transition-colors">Paket & Harga</a>
+                <a href="{{ route('marketplace.index') }}" class="hover:text-stone-900 transition-colors">Marketplace</a>
+                <a href="{{ route('pricing.index') }}" class="hover:text-stone-900 transition-colors">Paket & Harga</a>
+                <a href="{{ route('faq.index') }}" class="hover:text-stone-900 transition-colors">FAQ</a>
                 <a href="{{ route('home') }}" class="hover:text-stone-900 transition-colors">Dashboard</a>
                 <a href="{{ route('login') }}" class="hover:text-stone-900 transition-colors">Masuk</a>
                 <a href="{{ route('register') }}" class="hover:text-stone-900 transition-colors">Daftar</a>
@@ -1823,30 +1482,7 @@
         }
         init3DCarousel();
 
-        // 7. FAQ Accordion Toggle
-        function toggleFaq(btn) {
-            const item = btn.closest('.faq-item');
-            const content = item.querySelector('.faq-content');
-            const icon = btn.querySelector('.faq-icon');
-            const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
-
-            document.querySelectorAll('.faq-item').forEach(other => {
-                const otherContent = other.querySelector('.faq-content');
-                const otherIcon = other.querySelector('.faq-icon');
-                if (otherContent) otherContent.style.maxHeight = '0px';
-                if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
-            });
-
-            if (!isOpen) {
-                content.style.maxHeight = content.scrollHeight + 'px';
-                if (icon) icon.style.transform = 'rotate(45deg)';
-            } else {
-                content.style.maxHeight = '0px';
-                if (icon) icon.style.transform = 'rotate(0deg)';
-            }
-        }
-
-        // 8. Reveal on scroll via IntersectionObserver
+        // 7. Reveal on scroll via IntersectionObserver
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -1966,57 +1602,6 @@
                 });
             }
         })();
-
-        // 10. Mobile Navigation Menu Controller
-        const landingDrawer = document.getElementById('landing-mobile-drawer');
-        const landingBackdrop = document.getElementById('landing-mobile-backdrop');
-        const landingMenuBtn = document.getElementById('landing-mobile-menu-btn');
-
-        function toggleLandingMobileMenu() {
-            if (!landingDrawer || !landingMenuBtn) return;
-            const isOpen = !landingDrawer.classList.contains('hidden');
-            if (isOpen) {
-                closeLandingMobileMenu();
-            } else {
-                openLandingMobileMenu();
-            }
-        }
-
-        function openLandingMobileMenu() {
-            if (!landingDrawer || !landingMenuBtn) return;
-            landingMenuBtn.classList.add('is-active');
-            landingBackdrop.classList.add('is-active');
-            landingDrawer.classList.remove('hidden');
-            requestAnimationFrame(() => {
-                landingDrawer.classList.remove('-translate-y-4', 'opacity-0');
-                landingDrawer.classList.add('translate-y-0', 'opacity-100');
-            });
-            document.body.classList.add('overflow-hidden', 'lg:overflow-auto');
-        }
-
-        function closeLandingMobileMenu() {
-            if (!landingDrawer || !landingMenuBtn) return;
-            landingMenuBtn.classList.remove('is-active');
-            landingBackdrop.classList.remove('is-active');
-            landingDrawer.classList.remove('translate-y-0', 'opacity-100');
-            landingDrawer.classList.add('-translate-y-4', 'opacity-0');
-            setTimeout(() => {
-                landingDrawer.classList.add('hidden');
-            }, 350);
-            document.body.classList.remove('overflow-hidden', 'lg:overflow-auto');
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeLandingMobileMenu();
-            }
-        });
-
-        window.addEventListener('resize', () => {
-            if (window.innerWidth >= 1024) {
-                closeLandingMobileMenu();
-            }
-        });
     </script>
 </body>
 </html>

@@ -357,6 +357,7 @@ class OlaraDatabaseSeeder extends Seeder
                 'min_order_kg' => 50,
                 'stock_kg' => 4500,
                 'description' => 'Serpihan cacahan botol plastik PET bening berkualitas tinggi, dicuci air panas (hot washed), kadar kelembapan < 1%, bebas kontaminasi PVC. Cocok untuk industri benang serat poliester dan kemasan rPET pangan.',
+                'image_url' => '/assets/img/marketplace/pet-flakes.jpg',
                 'co2_savings_per_kg' => 2.1,
             ],
             [
@@ -367,6 +368,7 @@ class OlaraDatabaseSeeder extends Seeder
                 'min_order_kg' => 100,
                 'stock_kg' => 8000,
                 'description' => 'Bubur kertas daur ulang siap cetak yang telah melalui proses penghilangan tinta (de-inking). Sangat ideal untuk pabrik pembuatan karton telur, paper cup, kardus box duplex, dan packaging ramah lingkungan.',
+                'image_url' => '/assets/img/marketplace/deinked-pulp.jpg',
                 'co2_savings_per_kg' => 1.5,
             ],
             [
@@ -377,6 +379,7 @@ class OlaraDatabaseSeeder extends Seeder
                 'min_order_kg' => 25,
                 'stock_kg' => 1200,
                 'description' => 'Batangan aluminium cor hasil peleburan kembali kaleng minuman bekas UBC (Used Beverage Cans). Bebas terak, standar industri komponen otomotif dan konstruksi profil aluminium.',
+                'image_url' => '/assets/img/marketplace/aluminium-ingot.jpg',
                 'co2_savings_per_kg' => 8.5,
             ],
             [
@@ -387,6 +390,7 @@ class OlaraDatabaseSeeder extends Seeder
                 'min_order_kg' => 200,
                 'stock_kg' => 15000,
                 'description' => 'Kardus bekas gelombang yang telah diikat kencang dengan hidrolik baler machine (bale press). Kadar air rendah (<12%), bersih dari perekat lakban berlebih dan plastik pembungkus.',
+                'image_url' => '/assets/img/marketplace/occ-cardboard-bale.jpg',
                 'co2_savings_per_kg' => 1.2,
             ],
             [
@@ -397,6 +401,7 @@ class OlaraDatabaseSeeder extends Seeder
                 'min_order_kg' => 50,
                 'stock_kg' => 3200,
                 'description' => 'Cacahan plastik High-Density Polyethylene dari jerigen dan botol sampo bekas. Melt flow index stabil, siap langsung masuk mesin injection moulding atau blow extrusion.',
+                'image_url' => '/assets/img/marketplace/hdpe-pellets.jpg',
                 'co2_savings_per_kg' => 1.8,
             ],
             [
@@ -407,6 +412,7 @@ class OlaraDatabaseSeeder extends Seeder
                 'min_order_kg' => 30,
                 'stock_kg' => 2000,
                 'description' => 'Sisa potongan kain katun murni bersih dari pabrik garmen. Sangat dicari untuk industri pengrajin keset daur ulang, peredam suara interior otomotif, dan kain majun pabrik.',
+                'image_url' => '/assets/img/marketplace/cotton-fabric-scraps.jpg',
                 'co2_savings_per_kg' => 2.4,
             ],
         ];
