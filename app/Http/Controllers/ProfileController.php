@@ -21,13 +21,19 @@ class ProfileController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
+        $user->loadCount([
+            'pickupRequests',
+            'wasteAnalyses',
+            'marketplaceOrders',
+        ]);
+
         $stats = [
             'eco_points' => $user->eco_points,
             'recycler_level' => $user->recycler_level ?? 'Level 1 — Starter',
             'membership_tier' => $user->membership_tier ?? 'lite',
-            'total_pickups' => $user->pickupRequests()->count(),
-            'total_scans' => $user->wasteAnalyses()->count(),
-            'total_orders' => $user->marketplaceOrders()->count(),
+            'total_pickups' => $user->pickup_requests_count,
+            'total_scans' => $user->waste_analyses_count,
+            'total_orders' => $user->marketplace_orders_count,
         ];
 
         return view('profile.edit', compact('user', 'stats'));

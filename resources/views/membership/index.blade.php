@@ -219,6 +219,8 @@
 
 </div>
 
+@push('scripts')
+<script defer type="text/javascript" src="{{ config('midtrans.snap_js') }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
 <script>
     let currentCycle = 'monthly';
 
@@ -335,4 +337,5 @@
         }
     }
 </script>
+@endpush
 @endsection

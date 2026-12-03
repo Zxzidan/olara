@@ -11,13 +11,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Reenie+Beanie&display=swap" rel="stylesheet">
 
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
     <!-- Tailwind & Vite Assets -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Flowbite JS -->
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+    <!-- Lucide Icons (pinned + deferred) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script defer src="{{ asset('js/olara-nav.js') }}"></script>
 
     @stack('head')
     @stack('styles')
@@ -39,7 +40,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
                 <div class="md:col-span-5 space-y-3">
                     <div class="flex items-center gap-2.5">
-                        <img src="{{ asset('assets/img/LOGO ORALA.png') }}" alt="Logo OLARA" class="h-8 w-auto object-contain" />
+                        <img src="{{ asset('assets/img/LOGO ORALA.png') }}" alt="Logo OLARA" class="h-8 w-auto object-contain" loading="lazy" decoding="async" />
                         <span class="text-xs font-bold text-[#168A5B] bg-[#E8EFE8] border border-[#C8D7C8] px-2.5 py-0.5 rounded-full">
                             Sirkular Bumi
                         </span>
@@ -107,9 +108,18 @@
     </footer>
 
     <script>
-        if (window.lucide) {
-            lucide.createIcons();
-        }
+        (function () {
+            function renderPublicIcons() {
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', renderPublicIcons);
+            } else {
+                renderPublicIcons();
+            }
+        })();
     </script>
 
     @stack('scripts')

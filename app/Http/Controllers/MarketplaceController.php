@@ -76,39 +76,46 @@ class MarketplaceController extends Controller
             })->count();
         }
 
-        $query = MarketplaceProduct::query();
+        $hasFilters = $selectedCategories !== [] || $selectedPriceRanges !== [] || $searchTerm !== '';
 
-        if ($selectedCategories !== []) {
-            $query->whereIn('category', $selectedCategories);
+        if ($hasFilters) {
+            $query = MarketplaceProduct::query();
+
+            if ($selectedCategories !== []) {
+                $query->whereIn('category', $selectedCategories);
+            }
+
+            if ($selectedPriceRanges !== []) {
+                $query->where(function ($priceQuery) use ($selectedPriceRanges, $priceRangeDefinitions): void {
+                    foreach ($selectedPriceRanges as $rangeKey) {
+                        $bounds = $priceRangeDefinitions[$rangeKey];
+                        $priceQuery->orWhere(function ($rangeQuery) use ($bounds): void {
+                            if ($bounds['min'] !== null) {
+                                $rangeQuery->where('price_per_kg', '>', $bounds['min']);
+                            }
+                            if ($bounds['max'] !== null) {
+                                $rangeQuery->where('price_per_kg', '<=', $bounds['max']);
+                            }
+                        });
+                    }
+                });
+            }
+
+            if ($searchTerm !== '') {
+                $likeTerm = '%'.mb_strtolower($searchTerm).'%';
+                $query->where(function ($searchQuery) use ($likeTerm): void {
+                    $searchQuery->whereRaw('LOWER(name) LIKE ?', [$likeTerm])
+                        ->orWhereRaw('LOWER(description) LIKE ?', [$likeTerm])
+                        ->orWhereRaw('LOWER(grade) LIKE ?', [$likeTerm])
+                        ->orWhereRaw('LOWER(category) LIKE ?', [$likeTerm]);
+                });
+            }
+
+            $products = $query->orderBy('id')->get();
+        } else {
+            $products = $allProducts;
         }
 
-        if ($selectedPriceRanges !== []) {
-            $query->where(function ($priceQuery) use ($selectedPriceRanges, $priceRangeDefinitions): void {
-                foreach ($selectedPriceRanges as $rangeKey) {
-                    $bounds = $priceRangeDefinitions[$rangeKey];
-                    $priceQuery->orWhere(function ($rangeQuery) use ($bounds): void {
-                        if ($bounds['min'] !== null) {
-                            $rangeQuery->where('price_per_kg', '>', $bounds['min']);
-                        }
-                        if ($bounds['max'] !== null) {
-                            $rangeQuery->where('price_per_kg', '<=', $bounds['max']);
-                        }
-                    });
-                }
-            });
-        }
-
-        if ($searchTerm !== '') {
-            $likeTerm = '%'.mb_strtolower($searchTerm).'%';
-            $query->where(function ($searchQuery) use ($likeTerm): void {
-                $searchQuery->whereRaw('LOWER(name) LIKE ?', [$likeTerm])
-                    ->orWhereRaw('LOWER(description) LIKE ?', [$likeTerm])
-                    ->orWhereRaw('LOWER(grade) LIKE ?', [$likeTerm])
-                    ->orWhereRaw('LOWER(category) LIKE ?', [$likeTerm]);
-            });
-        }
-
-        $products = $query->orderBy('id')->get();
         $selectedCategory = count($selectedCategories) === 1 ? $selectedCategories[0] : 'all';
 
         $activeTab = $request->input('tab', 'overview');
@@ -480,13 +487,19 @@ class MarketplaceController extends Controller
         $orders = $query->paginate(10);
 
         // Counts for tab badges (Shopee style)
-        $allOrders = $user ? $user->marketplaceOrders()->get() : collect();
+        $statusCounts = $user
+            ? $user->marketplaceOrders()
+                ->selectRaw('shipping_status, COUNT(*) as aggregate')
+                ->groupBy('shipping_status')
+                ->pluck('aggregate', 'shipping_status')
+            : collect();
+
         $counts = [
-            'all' => $allOrders->count(),
-            'diproses' => $allOrders->where('shipping_status', 'diproses')->count(),
-            'dikirim' => $allOrders->where('shipping_status', 'dikirim')->count(),
-            'sampai' => $allOrders->where('shipping_status', 'sampai')->count(),
-            'selesai' => $allOrders->where('shipping_status', 'selesai')->count(),
+            'all' => (int) $statusCounts->sum(),
+            'diproses' => (int) ($statusCounts['diproses'] ?? 0),
+            'dikirim' => (int) ($statusCounts['dikirim'] ?? 0),
+            'sampai' => (int) ($statusCounts['sampai'] ?? 0),
+            'selesai' => (int) ($statusCounts['selesai'] ?? 0),
         ];
 
         return view('marketplace.orders', compact('orders', 'user', 'status', 'counts'));
