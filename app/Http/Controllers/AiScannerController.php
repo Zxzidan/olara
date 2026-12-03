@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreWasteAnalysisRequest;
 use App\Models\WasteAnalysis;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class AiScannerController extends Controller
@@ -17,8 +19,81 @@ class AiScannerController extends Controller
 
         $presetMaterials = self::getWasteMaterialsList();
         $wasteMaterials = $presetMaterials;
+        $aiConfig = self::getScannerAiConfig();
 
-        return view('scanner.index', compact('user', 'recentAnalyses', 'presetMaterials', 'wasteMaterials'));
+        return view('scanner.index', compact('user', 'recentAnalyses', 'presetMaterials', 'wasteMaterials', 'aiConfig'));
+    }
+
+    /**
+     * @return list<int>
+     */
+    public static function getOfficialMaterialIds(): array
+    {
+        return array_values(array_map(
+            static fn (array $item): int => (int) $item['id'],
+            self::getWasteMaterialsList()
+        ));
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function getAllowedCategories(): array
+    {
+        $categories = array_column(self::getWasteMaterialsList(), 'category');
+        $categories[] = 'Organik';
+
+        return array_values(array_unique($categories));
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    public static function findOfficialMaterial(?int $id, ?string $name = null): ?array
+    {
+        $materials = self::getWasteMaterialsList();
+
+        if ($id !== null) {
+            foreach ($materials as $item) {
+                if ((int) $item['id'] === $id) {
+                    return $item;
+                }
+            }
+        }
+
+        if ($name !== null && trim($name) !== '') {
+            $normalizedTarget = mb_strtolower(trim($name));
+            foreach ($materials as $item) {
+                if (mb_strtolower(trim((string) $item['name'])) === $normalizedTarget) {
+                    return $item;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function getScannerAiConfig(): array
+    {
+        $config = config('ai', []);
+        $models = is_array($config['models'] ?? null) ? $config['models'] : [];
+        $requestedVersion = (string) ($config['active_version'] ?? 'olara-waste-v1.0.0-option-a');
+        $activeVersion = array_key_exists($requestedVersion, $models)
+            ? $requestedVersion
+            : (string) (array_key_first($models) ?? 'legacy_mobilenet_coco');
+
+        return [
+            'active_version' => $activeVersion,
+            'model' => $models[$activeVersion] ?? null,
+            'models' => $models,
+            'thresholds' => $config['thresholds'] ?? ['high' => 0.70, 'medium' => 0.45],
+            'coco_crop_strategy' => (string) ($config['coco_crop_strategy'] ?? 'hybrid_multi_crop'),
+            'fallback_enabled' => (bool) ($config['fallback_enabled'] ?? true),
+            'max_upload_bytes' => (int) ($config['max_upload_bytes'] ?? (10 * 1024 * 1024)),
+        ];
     }
 
     public static function getWasteMaterialsList(): array
@@ -81,64 +156,92 @@ class AiScannerController extends Controller
         ];
     }
 
-    public function saveAnalysis(Request $request): RedirectResponse
+    public function saveAnalysis(StoreWasteAnalysisRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'material_name' => ['required', 'string'],
-            'category' => ['required', 'string'],
-            'confidence_rate' => ['required', 'integer'],
-            'contamination_rate' => ['required', 'integer'],
-            'estimated_price_per_kg' => ['required', 'numeric'],
-            'weight_kg' => ['required', 'numeric', 'min:0.1'],
-            'has_scale_photo' => ['nullable'],
-            'recommendation' => ['nullable', 'string'],
-            'action_type' => ['nullable', 'string'], // 'pickup', 'dropoff', or 'save'
-        ]);
+        $validated = $request->validated();
+        $user = Auth::user();
+
+        $submissionToken = trim((string) ($validated['submission_token'] ?? ''));
+        if ($submissionToken !== '' && $user !== null) {
+            $cacheKey = "scan_submit:{$user->id}:{$submissionToken}";
+            if (! Cache::add($cacheKey, true, now()->addMinutes(5))) {
+                return redirect()->route('scanner.index')->with('info', 'Hasil pemindaian ini sudah tersimpan sebelumnya.');
+            }
+        }
+
+        $materialId = isset($validated['material_id']) ? (int) $validated['material_id'] : null;
+        $officialMaterial = self::findOfficialMaterial($materialId, (string) $validated['material_name']);
+
+        if ($officialMaterial !== null) {
+            $materialName = (string) $officialMaterial['name'];
+            $category = (string) $officialMaterial['category'];
+            $price = (float) $officialMaterial['price_per_kg'];
+            $contaminationRate = (int) $officialMaterial['contamination'];
+            $defaultRecommendation = (string) $officialMaterial['recommendation'];
+        } else {
+            $materialName = strip_tags(trim((string) $validated['material_name']));
+            $category = (string) $validated['category'];
+            $price = (float) $validated['estimated_price_per_kg'];
+            $contaminationRate = (int) $validated['contamination_rate'];
+            $defaultRecommendation = 'Pastikan material kering dan bersih.';
+        }
+
+        $rawRecommendation = trim(strip_tags((string) ($validated['recommendation'] ?? '')));
+        $recommendation = $rawRecommendation !== '' ? $rawRecommendation : $defaultRecommendation;
 
         $hasScale = $request->boolean('has_scale_photo');
         $weight = (float) $validated['weight_kg'];
-        $price = (float) $validated['estimated_price_per_kg'];
         $totalVal = round($weight * $price, 2);
-
-        $user = Auth::user();
-
-        $analysis = WasteAnalysis::create([
-            'user_id' => $user?->id,
-            'material_name' => $validated['material_name'],
-            'category' => $validated['category'],
-            'confidence_rate' => (int) $validated['confidence_rate'],
-            'contamination_rate' => (int) $validated['contamination_rate'],
-            'estimated_price_per_kg' => $price,
-            'weight_kg' => $weight,
-            'has_scale_photo' => $hasScale,
-            'total_estimated_value' => $totalVal,
-            'recommendation' => $validated['recommendation'] ?? 'Pastikan material kering dan bersih.',
-            'status' => 'analyzed',
-        ]);
-
-        // Award Eco-Points on saving AI waste scan: 10 Eco-Points
         $pointsEarned = 10;
 
-        if ($user) {
-            $desc = "Hasil Scan AI Sampah: {$validated['material_name']} ({$weight} kg)";
-            if ($hasScale) {
-                $desc .= ' [+Bonus Timbangan]';
+        DB::transaction(function () use (
+            $user,
+            $materialName,
+            $category,
+            $validated,
+            $contaminationRate,
+            $price,
+            $weight,
+            $hasScale,
+            $totalVal,
+            $recommendation,
+            $pointsEarned
+        ): void {
+            WasteAnalysis::create([
+                'user_id' => $user?->id,
+                'material_name' => $materialName,
+                'category' => $category,
+                'confidence_rate' => (int) $validated['confidence_rate'],
+                'contamination_rate' => $contaminationRate,
+                'estimated_price_per_kg' => $price,
+                'weight_kg' => $weight,
+                'has_scale_photo' => $hasScale,
+                'total_estimated_value' => $totalVal,
+                'recommendation' => $recommendation,
+                'status' => 'analyzed',
+            ]);
+
+            if ($user !== null) {
+                $desc = "Hasil Scan AI Sampah: {$materialName} ({$weight} kg)";
+                if ($hasScale) {
+                    $desc .= ' [+Bonus Timbangan]';
+                }
+                $user->addPoints($pointsEarned, 'scan_bonus', $desc);
             }
-            $user->addPoints($pointsEarned, 'scan_bonus', $desc);
-        }
+        });
 
         $pointNotice = "+{$pointsEarned} Eco-Points ditambahkan ke dompet Anda!";
 
-        if ($request->input('action_type') === 'pickup') {
+        if (($validated['action_type'] ?? null) === 'pickup') {
             return redirect()->route('pickup.index', [
-                'category' => $validated['category'],
+                'category' => $category,
                 'weight' => $weight,
             ])->with('success', "Hasil analisis disimpan ({$pointNotice})! Lanjutkan pemesanan penjemputan sampah Anda.");
         }
 
-        if ($request->input('action_type') === 'dropoff') {
+        if (($validated['action_type'] ?? null) === 'dropoff') {
             return redirect()->route('dropoff.index', [
-                'category' => $validated['category'],
+                'category' => $category,
             ])->with('success', "Hasil analisis disimpan ({$pointNotice})! Temukan bank sampah atau mitra terdekat.");
         }
 

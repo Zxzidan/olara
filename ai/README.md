@@ -2,7 +2,7 @@
 
 Reproducible dataset curation, deduplication, training, evaluation, and TensorFlow.js export pipeline under **Option A (Strict Commercial Provenance)**.
 
-> **Scope Note:** Steps D–I are complete. Existing Laravel production files (`app/`, `resources/`, `routes/`, `database/`, `config/`, `tests/`) are untouched pending STEP J approval.
+> **Status:** Phases 9–14 Integration Ready (`READY WITH LIMITATIONS` pending physical smartphone camera & live Herd confirmation). Original training model (`olara-waste-v1.0.0-option-a`) preserved intact.
 
 ---
 
@@ -71,5 +71,40 @@ Run all scripts from the repository root (`c:\Users\Thinkpad\Downloads\olara`) i
 - Configuration: `ai/config/training_config.yaml`, `ai/requirements.txt`
 - Taxonomy & Provenance: `ai/labels/olara_label_mapping.json`, `ai/labels/LABEL_MAPPING_REPORT.md`, `ai/datasets/DATASET_CATALOG.md`, `ai/datasets/metadata/source_manifests.json`
 - Reports: `ai/AUDIT_REPORT.md`, `ai/reports/LOCAL_DATASET_INVENTORY.md`, `ai/reports/DATASET_REPORT.md`, `ai/reports/TRAINING_REPORT.md`, `ai/reports/MODEL_EVALUATION.md`, `ai/reports/DEPLOYMENT_REPORT.md`
-- Evaluation Outputs: `ai/evaluation/metrics.json`, `ai/evaluation/per_class_report.csv`, `ai/evaluation/confusion_matrix.png`, `ai/evaluation/browser_parity.json`
+- Evaluation Outputs: `ai/evaluation/metrics.json`, `ai/evaluation/per_class_report.csv`, `ai/evaluation/confusion_matrix.png`, `ai/evaluation/browser_parity.json`, `ai/evaluation/coco_crop_benchmark.json`, `ai/evaluation/real_world_e2e.json`
 - Exported Browser Model: `public/models/olara-waste-model/` (`model.json`, `group1-shard1of1.bin`, `metadata.json`)
+
+---
+
+## 5. Laravel Integration, Versioning & Rollback (`config/ai.php`)
+
+- **Configuration:** [`config/ai.php`](file:///c:/Users/Thinkpad/Downloads/olara/config/ai.php) registers available model versions and calibration thresholds (`high: 0.70`, `medium: 0.45`, `coco_crop_strategy: hybrid_multi_crop`, `max_upload_bytes: 10485760`).
+- **Frontend Engine:** [`public/js/olara-scanner.js`](file:///c:/Users/Thinkpad/Downloads/olara/public/js/olara-scanner.js) loaded by [`resources/views/scanner/index.blade.php`](file:///c:/Users/Thinkpad/Downloads/olara/resources/views/scanner/index.blade.php).
+- **Backend Guard:** [`StoreWasteAnalysisRequest`](file:///c:/Users/Thinkpad/Downloads/olara/app/Http/Requests/StoreWasteAnalysisRequest.php) + [`AiScannerController`](file:///c:/Users/Thinkpad/Downloads/olara/app/Http/Controllers/AiScannerController.php) enforce server-side price/category/contamination lookup from the 54-item official catalog, `submission_token` idempotency, and `throttle:30,1` rate limiting.
+
+### Switching Models or Performing Rollback
+1. Set `OLARA_AI_MODEL_VERSION` in `.env`:
+   - Active custom model: `OLARA_AI_MODEL_VERSION=olara-waste-v1.0.0-option-a`
+   - Instant rollback to legacy scanner without deleting custom artifacts: `OLARA_AI_MODEL_VERSION=legacy_mobilenet_coco`
+2. To deploy a future `v2` model without breaking rollback, place the new TFJS export in `public/models/olara-waste-model-v2/` and add a new entry in `config/ai.php`'s `models` array while leaving `olara-waste-v1.0.0-option-a` intact.
+3. Run `php artisan config:clear` and verify `GET /scan` (`#modelVersionPill`).
+
+---
+
+## 6. Verification & Re-Evaluation Commands
+
+```powershell
+# Laravel feature & security suite (Pest)
+php artisan test --compact
+
+# JS scanner unit tests (Node built-in runner)
+node --check public/js/olara-scanner.js
+node --test ai/scripts/test_scanner_logic.mjs
+
+# Browser WebGL COCO-SSD vs full-frame benchmark
+python ai/scripts/benchmark_coco_crop.py
+
+# Rendered Blade / Herd E2E Chromium verification
+python ai/scripts/verify_laravel_scanner_e2e.py
+```
+

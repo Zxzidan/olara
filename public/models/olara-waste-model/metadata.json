@@ -25,7 +25,7 @@
   },
   "calibration": {
     "temperature": 0.8623,
-    "high_confidence_threshold": 0.6,
+    "high_confidence_threshold": 0.7,
     "medium_confidence_threshold": 0.45,
     "policy": {
       "high": "Display supported prediction (prompt variant selection if requires_user_confirmation=true).",
