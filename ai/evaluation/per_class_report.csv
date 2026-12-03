@@ -1,0 +1,8 @@
+class_name,precision,recall,f1_score,support
+cardboard,0.8,0.8762,0.8364,105
+glass,0.87,0.9355,0.9016,93
+metal,0.8527,0.8397,0.8462,131
+organic,0.8966,0.963,0.9286,54
+paper,0.8915,0.8846,0.888,130
+plastic,0.907,0.8298,0.8667,141
+residual_trash,0.8367,0.7455,0.7885,55

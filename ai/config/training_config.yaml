@@ -1,0 +1,44 @@
+seed: 42
+image_size: 224
+batch_size: 16
+num_classes: 7
+
+data:
+  train_dir: ai/datasets/processed/train
+  val_dir: ai/datasets/processed/validation
+  test_dir: ai/datasets/processed/test
+  ood_dir: ai/datasets/processed/ood_textile_trash
+
+models:
+  - name: mobilenet_v2
+    backbone: MobileNetV2
+    alpha: 1.0
+    dropout: 0.3
+    warmup_epochs: 10
+    finetune_epochs: 10
+    warmup_lr: 0.001
+    finetune_lr: 0.0001
+    unfreeze_fraction: 0.30
+  - name: mobilenet_v3_small
+    backbone: MobileNetV3Small
+    alpha: 1.0
+    dropout: 0.3
+    warmup_epochs: 10
+    finetune_epochs: 10
+    warmup_lr: 0.001
+    finetune_lr: 0.0001
+    unfreeze_fraction: 0.30
+
+training:
+  use_class_weights: true
+  label_smoothing: 0.05
+  early_stopping_patience: 4
+  reduce_lr_patience: 2
+  min_lr: 0.00001
+
+augmentation:
+  horizontal_flip: true
+  rotation_factor: 0.08
+  zoom_factor: 0.12
+  contrast_factor: 0.15
+  brightness_factor: 0.12

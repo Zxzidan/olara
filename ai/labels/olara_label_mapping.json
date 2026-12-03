@@ -1,962 +1,192 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0-option-a",
   "generated_at": "2026-12-03",
+  "provenance_policy": "OPTION_A_STRICT_COMMERCIAL_PROVENANCE",
   "source_of_truth": "app/Http/Controllers/AiScannerController.php::getWasteMaterialsList",
   "total_official_materials": 54,
-  "approved_datasets_tier1": [
-    "TACO (CC BY 4.0)",
-    "TrashNet (MIT)"
+  "approved_local_sources": [
+    {
+      "id": "trash_net",
+      "name": "TrashNet (dataset-resized)",
+      "path": "C:\\Users\\Thinkpad\\Downloads\\Trash Net",
+      "license": "MIT",
+      "upstream": "https://github.com/garythung/trashnet",
+      "raw_count": 2527
+    },
+    {
+      "id": "realwaste_subset",
+      "name": "RealWaste Verified Subset (extracted by exact 524x524 dimensions + official RealWaste prefix regex from New Trash)",
+      "path": "C:\\Users\\Thinkpad\\Downloads\\New Trash\\new-dataset-trash-type-v2",
+      "license": "CC BY 4.0 (UCI ML Repository ID 908, DOI: 10.24432/C5SS4G)",
+      "upstream": "https://archive.ics.uci.edu/dataset/908/realwaste",
+      "raw_count_active": 2290,
+      "raw_count_ood_holdout": 55
+    }
   ],
-  "conditional_datasets_tier2": [
-    "TrashBusters/combined::household_garbage (MIT subset, deduplicated against TrashNet)"
-  ],
-  "excluded_datasets": [
-    "mostafaabla/garbage-classification (non-commercial web-scraped restrictions)",
-    "ZeroWaste (CC BY-NC 4.0 non-commercial)"
-  ],
-  "hold_datasets": [
-    "AIRI-Institute/WaRP (GitHub LICENSE missing/404; Kaggle mirror unverified without credentials)"
+  "excluded_local_sources": [
+    "mostafaabla/garbage-classification images embedded in New Trash (non-commercial web-scraped restrictions)",
+    "Pre-augmented aug_* files in New Trash (494 files, split leakage risk)",
+    "Unattributed legacy/mixed files in New Trash not matching verified TrashNet or RealWaste provenance",
+    "Recycling dataset (NawanolT/Garbage-Dataset — mixed public and social media provenance excluded under Option A)"
   ],
   "canonical_training_classes": [
     {
       "class_id": 0,
       "canonical_class": "cardboard",
+      "display_label_id": "Kardus / Karton",
+      "mapping_type": "direct",
       "primary_official_id": 1,
       "primary_official_name": "Kardus",
       "candidate_official_ids": [1],
       "requires_user_confirmation": false,
-      "tier": "TIER_1",
-      "verified_tier1_count": 467,
-      "verified_tier2_train_count": 724,
-      "notes": "TACO Corrugated carton (64) + TrashNet cardboard (403); Tier 2 adds household_garbage cardboard_boxes (366) + cardboard_packaging (358)."
+      "raw_counts_by_source": { "trash_net": 403, "realwaste": 305 },
+      "raw_total": 708,
+      "notes": "Direct semantic match for corrugated cardboard (Kardus ID 1)."
     },
     {
       "class_id": 1,
-      "canonical_class": "duplex_carton",
-      "primary_official_id": 2,
-      "primary_official_name": "Duplek",
-      "candidate_official_ids": [2],
-      "requires_user_confirmation": false,
-      "tier": "TIER_1",
-      "verified_tier1_count": 134,
-      "verified_tier2_train_count": 0,
-      "notes": "TACO Other carton (93) + Meal carton (30) + Egg carton (11). Excludes Drink carton (TetraPak) due to composite aluminum/PE lining."
-    },
-    {
-      "class_id": 2,
-      "canonical_class": "paper_white_office",
-      "primary_official_id": 3,
-      "primary_official_name": "Arsip (HVS) Putih",
-      "candidate_official_ids": [3],
-      "requires_user_confirmation": false,
-      "tier": "TIER_1",
-      "verified_tier1_count": 676,
-      "verified_tier2_train_count": 265,
-      "notes": "TACO Normal paper (82) + TrashNet paper (594, majority clean/printed white sheets; audited during prep); Tier 2 adds household_garbage office_paper (265 train)."
-    },
-    {
-      "class_id": 3,
-      "canonical_class": "newspaper",
-      "primary_official_id": 42,
-      "primary_official_name": "Koran",
-      "candidate_official_ids": [42],
-      "requires_user_confirmation": false,
-      "tier": "TIER_2_ONLY",
-      "verified_tier1_count": 0,
-      "verified_tier2_train_count": 266,
-      "notes": "Unlocked by Tier 2 household_garbage newspaper (266 train). Marked INSUFFICIENT_DATA if Tier 1 only is chosen."
-    },
-    {
-      "class_id": 4,
-      "canonical_class": "aluminum_beverage_can",
-      "primary_official_id": 9,
-      "primary_official_name": "Alma Kaleng",
-      "candidate_official_ids": [9],
-      "requires_user_confirmation": false,
-      "tier": "TIER_1",
-      "verified_tier1_count": 229,
-      "verified_tier2_train_count": 346,
-      "notes": "TACO Drink can (229); Tier 2 adds household_garbage aluminum_soda_cans (346 train). Deliberately kept separate from TrashNet coarse 'metal' (410) and Food Can (34)."
-    },
-    {
-      "class_id": 5,
-      "canonical_class": "steel_food_can",
-      "primary_official_id": 7,
-      "primary_official_name": "Kaleng",
-      "candidate_official_ids": [7],
-      "requires_user_confirmation": false,
-      "tier": "TIER_2_RECOMMENDED",
-      "verified_tier1_count": 34,
-      "verified_tier2_train_count": 664,
-      "notes": "TACO Food Can (34) alone is low-count; Tier 2 adds household_garbage steel_food_cans (336 train) + aluminum_food_cans (328 train, biscuit/food tin form factor) if audited, or steel_food_cans alone (336 train)."
-    },
-    {
-      "class_id": 6,
-      "canonical_class": "pet_bottle_clear",
-      "primary_official_id": 13,
-      "primary_official_name": "Pet Bening",
-      "candidate_official_ids": [13, 11],
-      "requires_user_confirmation": true,
-      "tier": "TIER_1",
-      "verified_tier1_count": 285,
-      "verified_tier2_train_count": 222,
-      "notes": "TACO Clear plastic bottle (285); Tier 2 adds household_garbage plastic_water_bottles (222 train). Confirmation prompts user if bottle has bluish tint (ID 11) or is dirty (ID 48)."
-    },
-    {
-      "class_id": 7,
-      "canonical_class": "plastic_cup_pp",
-      "primary_official_id": 17,
-      "primary_official_name": "Aqua Gelas PP A",
-      "candidate_official_ids": [17, 18, 49],
-      "requires_user_confirmation": true,
-      "tier": "TIER_1",
-      "verified_tier1_count": 104,
-      "verified_tier2_train_count": 0,
-      "notes": "Hierarchical cup family from TACO Disposable plastic cup (104). Public labels do not separate OLARA cleanliness grades (PP A vs PP B vs Gelas PP Mix Kotor); confirmation required."
-    },
-    {
-      "class_id": 8,
-      "canonical_class": "plastic_detergent_hdpe",
-      "primary_official_id": 30,
-      "primary_official_name": "Botol Kemasan B3",
-      "candidate_official_ids": [30],
-      "requires_user_confirmation": false,
-      "tier": "TIER_2_ONLY",
-      "verified_tier1_count": 0,
-      "verified_tier2_train_count": 239,
-      "notes": "Unlocked by Tier 2 household_garbage plastic_detergent_bottles (239 train). Explicitly NOT mapped to medical Jerigen Hemodialisa HDPE (ID 28)."
-    },
-    {
-      "class_id": 9,
-      "canonical_class": "plastic_straw",
-      "primary_official_id": 38,
-      "primary_official_name": "Sedotan / Pipet Bening",
-      "candidate_official_ids": [38, 47],
-      "requires_user_confirmation": true,
-      "tier": "TIER_1",
-      "verified_tier1_count": 157,
-      "verified_tier2_train_count": 242,
-      "notes": "Hierarchical straw family: TACO Plastic straw (157) + Tier 2 household_garbage plastic_straws (242 train). Public labels do not separate clear (ID 38) vs colored (ID 47) straws."
-    },
-    {
-      "class_id": 10,
-      "canonical_class": "plastic_mixed_film",
-      "primary_official_id": 19,
-      "primary_official_name": "P. Campur",
-      "candidate_official_ids": [19, 23],
-      "requires_user_confirmation": true,
-      "tier": "TIER_1",
-      "verified_tier1_count": 1190,
-      "verified_tier2_train_count": 466,
-      "notes": "ID 19 P. Campur (1,151 Tier 1: Plastic film 451 + Other plastic 273 + Other plastic wrapper 260 + Single-use carrier bag 61 + Disposable food container 38 + Plastic utensils 37 + Garbage bag 31) + ID 23 Multilayer candidate (39: Crisp packet), plus Tier 2 shopping/trash bags (466 train)."
-    },
-    {
-      "class_id": 11,
       "canonical_class": "glass",
+      "display_label_id": "Kaca / Beling",
+      "mapping_type": "direct",
       "primary_official_id": 24,
       "primary_official_name": "Beling / Kaca",
       "candidate_official_ids": [24],
       "requires_user_confirmation": false,
-      "tier": "TIER_1",
-      "verified_tier1_count": 755,
-      "verified_tier2_train_count": 982,
-      "notes": "TACO Glass bottle (104) + Broken glass (138) + Glass jar (6) + Glass cup (6) + TrashNet glass (501); Tier 2 adds glass_beverage_bottles (317) + glass_food_jars (341) + glass_cosmetic_containers (324)."
+      "raw_counts_by_source": { "trash_net": 501, "realwaste": 141 },
+      "raw_total": 642,
+      "notes": "Direct semantic match for glass bottles/jars/cullet (Beling / Kaca ID 24)."
     },
     {
-      "class_id": 12,
-      "canonical_class": "residual_mixed_waste",
+      "class_id": 2,
+      "canonical_class": "metal",
+      "display_label_id": "Logam (Kaleng / Besi / Aluminium)",
+      "mapping_type": "hierarchical_confirm_required",
+      "primary_official_id": null,
+      "primary_official_name": null,
+      "candidate_official_ids": [9, 7, 5, 6],
+      "requires_user_confirmation": true,
+      "raw_counts_by_source": { "trash_net": 410, "realwaste": 470 },
+      "raw_total": 880,
+      "notes": "TrashNet and RealWaste merge aluminum beverage cans (ID 9), steel food cans (ID 7), iron (ID 5), and scrap metal (ID 6) into one coarse Metal class; requires user confirmation of exact OLARA material."
+    },
+    {
+      "class_id": 3,
+      "canonical_class": "organic",
+      "display_label_id": "Sampah Organik (Non-Daur Ulang Anorganik)",
+      "mapping_type": "residual_non_buyback",
       "primary_official_id": 56,
       "primary_official_name": "Sampah Campur",
       "candidate_official_ids": [56],
       "requires_user_confirmation": true,
-      "tier": "TIER_1",
-      "verified_tier1_count": 1469,
-      "verified_tier2_train_count": 1307,
-      "notes": "Negative/residual/non-recyclable waste class combining TACO Cigarette (667) + Unlabeled litter (517) + Styrofoam piece (112) + Food waste (8) + Foam cup (13) + Foam food container (15) + TrashNet trash (137) and Tier 2 organic/styrofoam/tea_bags (1,307 train). Used to prevent false-positive recyclable material claims."
+      "raw_counts_by_source": { "trash_net": 0, "realwaste": 360 },
+      "raw_total": 360,
+      "notes": "RealWaste Food Organics (169) + Vegetation (191). No dedicated organic buyback ID exists in OLARA; triggers non-buyback organic/abstention handling or Sampah Campur (ID 56)."
+    },
+    {
+      "class_id": 4,
+      "canonical_class": "paper",
+      "display_label_id": "Kertas (HVS / Duplek / Koran / Buku)",
+      "mapping_type": "hierarchical_confirm_required",
+      "primary_official_id": null,
+      "primary_official_name": null,
+      "candidate_official_ids": [3, 2, 4, 42],
+      "requires_user_confirmation": true,
+      "raw_counts_by_source": { "trash_net": 594, "realwaste": 299 },
+      "raw_total": 893,
+      "notes": "TrashNet and RealWaste merge white office paper (ID 3), duplex carton (ID 2), printed books (ID 4), and newspaper (ID 42); requires user confirmation."
+    },
+    {
+      "class_id": 5,
+      "canonical_class": "plastic",
+      "display_label_id": "Plastik (PET / Campur / Kemasan / Gelas PP)",
+      "mapping_type": "hierarchical_confirm_required",
+      "primary_official_id": null,
+      "primary_official_name": null,
+      "candidate_official_ids": [13, 19, 14, 17, 30],
+      "requires_user_confirmation": true,
+      "raw_counts_by_source": { "trash_net": 482, "realwaste": 476 },
+      "raw_total": 958,
+      "notes": "TrashNet and RealWaste merge clear PET (ID 13), colored PET (ID 14), mixed plastic (ID 19), PP cups (ID 17), and HDPE bottles (ID 30); requires user confirmation."
+    },
+    {
+      "class_id": 6,
+      "canonical_class": "residual_trash",
+      "display_label_id": "Sampah Campur / Residu",
+      "mapping_type": "residual_non_buyback",
+      "primary_official_id": 56,
+      "primary_official_name": "Sampah Campur",
+      "candidate_official_ids": [56],
+      "requires_user_confirmation": true,
+      "raw_counts_by_source": { "trash_net": 137, "realwaste": 239 },
+      "raw_total": 376,
+      "notes": "TrashNet trash (137) + RealWaste Miscellaneous Trash (239). Represents non-recyclable/mixed residual waste (Sampah Campur ID 56 / abstention)."
+    }
+  ],
+  "ood_holdout_classes": [
+    {
+      "source_dataset": "realwaste_subset",
+      "original_label": "Textile Trash",
+      "raw_count": 55,
+      "related_official_id": 45,
+      "related_official_name": "Baju Bekas",
+      "status": "INSUFFICIENT_DATA",
+      "usage": "Reserved strictly as out-of-distribution (OOD) unsupported-material evaluation set; NEVER used in training."
     }
   ],
   "official_materials": [
-    {
-      "official_id": 1,
-      "official_name": "Kardus",
-      "official_category": "Kertas",
-      "training_eligibility": "TRAINING_ELIGIBLE",
-      "canonical_class": "cardboard",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Corrugated carton", "count_verified": 64, "mapping_type": "direct", "notes": "Corrugated shipping boxes in wild scenes" },
-        { "dataset": "TrashNet", "original_label": "cardboard", "count_verified": 403, "mapping_type": "direct", "notes": "Studio corrugated cardboard sheets and boxes" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "cardboard_boxes", "count_verified": 366, "mapping_type": "direct_tier2_train", "notes": "Train split count; household corrugated boxes" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "cardboard_packaging", "count_verified": 358, "mapping_type": "direct_tier2_train", "notes": "Train split count; corrugated/shipping packaging" }
-      ],
-      "available_images_tier1": 467,
-      "available_images_tier2_train": 724,
-      "missing_data_status": "COVERED",
-      "justification": "Direct semantic match for corrugated cardboard across Tier 1 and Tier 2."
-    },
-    {
-      "official_id": 2,
-      "official_name": "Duplek",
-      "official_category": "Kertas",
-      "training_eligibility": "TRAINING_ELIGIBLE",
-      "canonical_class": "duplex_carton",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Other carton", "count_verified": 93, "mapping_type": "direct", "notes": "Non-corrugated paperboard boxes (cereal/tissue cartons)" },
-        { "dataset": "TACO", "original_label": "Meal carton", "count_verified": 30, "mapping_type": "direct", "notes": "Paperboard food/takeout cartons" },
-        { "dataset": "TACO", "original_label": "Egg carton", "count_verified": 11, "mapping_type": "grouped_paperboard", "notes": "Molded pulp/duplex paperboard carton" }
-      ],
-      "available_images_tier1": 134,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "COVERED_LOW_COUNT",
-      "justification": "Mapped to TACO non-corrugated paperboard cartons; Drink carton (TetraPak) is excluded because laminated foil/PE beverage cartons are not plain duplex."
-    },
-    {
-      "official_id": 3,
-      "official_name": "Arsip (HVS) Putih",
-      "official_category": "Kertas",
-      "training_eligibility": "TRAINING_ELIGIBLE",
-      "canonical_class": "paper_white_office",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Normal paper", "count_verified": 82, "mapping_type": "direct", "notes": "White/printed sheets in wild scenes" },
-        { "dataset": "TrashNet", "original_label": "paper", "count_verified": 594, "mapping_type": "broad_audited", "notes": "Majority white/office sheets; audited to exclude heavy contamination" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "office_paper", "count_verified": 265, "mapping_type": "direct_tier2_train", "notes": "Train split count; clean office paper" }
-      ],
-      "available_images_tier1": 676,
-      "available_images_tier2_train": 265,
-      "missing_data_status": "COVERED",
-      "justification": "Strong coverage in TrashNet + TACO Normal paper, reinforced by clean office_paper in Tier 2."
-    },
-    {
-      "official_id": 4,
-      "official_name": "Buku Cetak Bersih Tanpa Kulit",
-      "official_category": "Kertas",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "magazines", "count_verified": 272, "mapping_type": "excluded_semantic_mismatch", "notes": "Glossy magazines are NOT coverless printed books (Buku Cetak Tanpa Kulit)" },
-        { "dataset": "TACO", "original_label": "Magazine paper", "count_verified": 12, "mapping_type": "excluded_semantic_mismatch", "notes": "Glossy magazine paper != coverless book" }
-      ],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "No approved dataset isolates coverless printed books; glossy magazines have different paper grade and price."
-    },
-    {
-      "official_id": 5,
-      "official_name": "Besi",
-      "official_category": "Logam",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Scrap metal", "count_verified": 20, "mapping_type": "ambiguous_low_count", "notes": "Only 20 crops; mixes ferrous iron and non-ferrous scrap" },
-        { "dataset": "TrashNet", "original_label": "metal", "count_verified": 410, "mapping_type": "excluded_coarse", "notes": "Predominantly beverage/food cans, cannot separate Besi vs Kaleng vs Alma" }
-      ],
-      "available_images_tier1": 20,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Only 20 ambiguous Scrap metal boxes in TACO; insufficient to distinguish structural iron (Besi) from Rongsok or Kaleng."
-    },
-    {
-      "official_id": 6,
-      "official_name": "Rongsok",
-      "official_category": "Logam",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Scrap metal", "count_verified": 20, "mapping_type": "ambiguous_low_count", "notes": "Mixed light scrap metal, only 20 crops" }
-      ],
-      "available_images_tier1": 20,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Only 20 scrap metal crops available in approved datasets; below minimum training threshold."
-    },
-    {
-      "official_id": 7,
-      "official_name": "Kaleng",
-      "official_category": "Logam",
-      "training_eligibility": "TRAINING_ELIGIBLE_TIER2",
-      "canonical_class": "steel_food_can",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Food Can", "count_verified": 34, "mapping_type": "direct", "notes": "Tin/steel food and milk cans" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "steel_food_cans", "count_verified": 336, "mapping_type": "direct_tier2_train", "notes": "Train split count; steel tin cans" }
-      ],
-      "available_images_tier1": 34,
-      "available_images_tier2_train": 336,
-      "missing_data_status": "TIER2_REQUIRED",
-      "justification": "TACO Food Can alone (34) is too small; Tier 2 household_garbage steel_food_cans (336 train) makes steel/tin cans trainable separately from aluminum soda cans."
-    },
-    {
-      "official_id": 8,
-      "official_name": "Alma Panci",
-      "official_category": "Logam",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero approved waste dataset images of cast/thick aluminum cookware (panci)."
-    },
-    {
-      "official_id": 9,
-      "official_name": "Alma Kaleng",
-      "official_category": "Logam",
-      "training_eligibility": "TRAINING_ELIGIBLE",
-      "canonical_class": "aluminum_beverage_can",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Drink can", "count_verified": 229, "mapping_type": "direct", "notes": "Aluminum UBC beverage cans" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "aluminum_soda_cans", "count_verified": 346, "mapping_type": "direct_tier2_train", "notes": "Train split count; aluminum soda cans" }
-      ],
-      "available_images_tier1": 229,
-      "available_images_tier2_train": 346,
-      "missing_data_status": "COVERED",
-      "justification": "Direct visual match for Used Beverage Cans (UBC) with high economic value (Rp 7.000/kg)."
-    },
-    {
-      "official_id": 10,
-      "official_name": "Seng",
-      "official_category": "Logam",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero approved waste dataset images of corrugated zinc/galvanized roofing sheets (seng)."
-    },
-    {
-      "official_id": 11,
-      "official_name": "Pet Bening Mix +Blues",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [
-        { "dataset": "WaRP (HOLD)", "original_label": "bottle-blue / bottle-blue-full / bottle-transp", "count_verified": 0, "mapping_type": "hold_unverified_license", "notes": "Blocked pending WaRP license & Kaggle verification" }
-      ],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Approved datasets do not separate clear PET from light-blue tint PET mix; surfaced only as user confirmation option under pet_bottle_clear."
-    },
-    {
-      "official_id": 12,
-      "official_name": "Pet Biru Mix",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [
-        { "dataset": "WaRP (HOLD)", "original_label": "bottle-blue / bottle-blue-full", "count_verified": 0, "mapping_type": "hold_unverified_license", "notes": "Blocked pending WaRP license & Kaggle verification" }
-      ],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "No approved Tier 1/Tier 2 dataset separates blue PET bottles cleanly (household_garbage plastic_soda_bottles mixes green/blue/clear)."
-    },
-    {
-      "official_id": 13,
-      "official_name": "Pet Bening",
-      "official_category": "Plastik",
-      "training_eligibility": "TRAINING_ELIGIBLE",
-      "canonical_class": "pet_bottle_clear",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Clear plastic bottle", "count_verified": 285, "mapping_type": "direct", "notes": "Clear PET beverage/water bottles in wild scenes" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "plastic_water_bottles", "count_verified": 222, "mapping_type": "direct_tier2_train", "notes": "Train split count; predominantly clear PET water bottles" }
-      ],
-      "available_images_tier1": 285,
-      "available_images_tier2_train": 222,
-      "missing_data_status": "COVERED",
-      "justification": "TACO explicitly annotates Clear plastic bottle (285); Tier 2 plastic_water_bottles adds clean + real-world samples."
-    },
-    {
-      "official_id": 14,
-      "official_name": "Pet Warna",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Other plastic bottle", "count_verified": 50, "mapping_type": "ambiguous_mixed_resin", "notes": "Mixes opaque HDPE, colored PET, and detergent bottles" }
-      ],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "TACO Other plastic bottle (50) mixes HDPE and colored PET; WaRP colored bottle subsets remain on hold."
-    },
-    {
-      "official_id": 15,
-      "official_name": "Lasegar",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Indonesian brand-specific bottle (Lasegar); zero examples in public international datasets."
-    },
-    {
-      "official_id": 16,
-      "official_name": "Ember Warna",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "No approved dataset contains colored PP/HDPE household buckets/basins (ember/baskom)."
-    },
-    {
-      "official_id": 17,
-      "official_name": "Aqua Gelas PP A",
-      "official_category": "Plastik",
-      "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED",
-      "canonical_class": "plastic_cup_pp",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Disposable plastic cup", "count_verified": 104, "mapping_type": "hierarchical_family", "notes": "Plastic cup family; cannot distinguish clean Grade A (ID 17) vs Grade B (ID 18) vs dirty (ID 49) from label alone" }
-      ],
-      "available_images_tier1": 104,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "HIERARCHICAL_ONLY",
-      "justification": "Visual detector can identify disposable plastic cups, but OLARA's cleanliness/ring-removal subgrades (17, 18, 49) require user confirmation."
-    },
-    {
-      "official_id": 18,
-      "official_name": "Aqua Gelas PP B",
-      "official_category": "Plastik",
-      "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED",
-      "canonical_class": "plastic_cup_pp",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Disposable plastic cup", "count_verified": 104, "mapping_type": "hierarchical_family", "notes": "Shares parent visual class plastic_cup_pp with IDs 17 and 49" }
-      ],
-      "available_images_tier1": 104,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "HIERARCHICAL_ONLY",
-      "justification": "Subgrade of plastic_cup_pp; selected via user confirmation prompt."
-    },
-    {
-      "official_id": 19,
-      "official_name": "P. Campur",
-      "official_category": "Plastik",
-      "training_eligibility": "TRAINING_ELIGIBLE",
-      "canonical_class": "plastic_mixed_film",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Plastic film", "count_verified": 451, "mapping_type": "grouped_mixed_plastic", "notes": "Mixed plastic films/bags" },
-        { "dataset": "TACO", "original_label": "Other plastic", "count_verified": 273, "mapping_type": "grouped_mixed_plastic", "notes": "Unsorted miscellaneous plastics" },
-        { "dataset": "TACO", "original_label": "Other plastic wrapper", "count_verified": 260, "mapping_type": "grouped_mixed_plastic", "notes": "Mixed plastic packaging wrappers" },
-        { "dataset": "TACO", "original_label": "Single-use carrier bag", "count_verified": 61, "mapping_type": "grouped_mixed_plastic", "notes": "HDPE/LDPE carrier bags" },
-        { "dataset": "TACO", "original_label": "Garbage bag", "count_verified": 31, "mapping_type": "grouped_mixed_plastic", "notes": "Plastic trash bags" },
-        { "dataset": "TACO", "original_label": "Disposable food container", "count_verified": 38, "mapping_type": "grouped_mixed_plastic", "notes": "Mixed rigid plastic food trays" },
-        { "dataset": "TACO", "original_label": "Plastic utensils", "count_verified": 37, "mapping_type": "grouped_mixed_plastic", "notes": "PS/PP plastic cutlery" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "plastic_shopping_bags", "count_verified": 236, "mapping_type": "grouped_tier2_train", "notes": "Train split count" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "plastic_trash_bags", "count_verified": 230, "mapping_type": "grouped_tier2_train", "notes": "Train split count" }
-      ],
-      "available_images_tier1": 1151,
-      "available_images_tier2_train": 466,
-      "missing_data_status": "COVERED",
-      "justification": "Broad unsorted plastic films, bags, wrappers, and mixed household plastics align directly with P. Campur (unsorted mixed plastic)."
-    },
-    {
-      "official_id": 20,
-      "official_name": "Mountea PP SABLON/ Ale - Ale",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Indonesian brand-specific printed PP cups (Mountea/Ale-Ale); zero labeled examples in approved datasets."
-    },
-    {
-      "official_id": 22,
-      "official_name": "Jelantah",
-      "official_category": "Minyak & Khusus",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero approved dataset images of used cooking oil (minyak jelantah)."
-    },
-    {
-      "official_id": 23,
-      "official_name": "Multilayer",
-      "official_category": "Plastik",
-      "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED",
-      "canonical_class": "plastic_mixed_film",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Crisp packet", "count_verified": 39, "mapping_type": "related_low_count", "notes": "Metalized multilayer snack foil/plastic sachets; too few (39) for standalone class without augmentation/confirmation" }
-      ],
-      "available_images_tier1": 39,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_STANDALONE",
-      "justification": "Only 39 Crisp packet instances in TACO; grouped under plastic_mixed_film with confirmation option until more sachet/multilayer data is collected."
-    },
-    {
-      "official_id": 24,
-      "official_name": "Beling / Kaca",
-      "official_category": "Kaca",
-      "training_eligibility": "TRAINING_ELIGIBLE",
-      "canonical_class": "glass",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Glass bottle", "count_verified": 104, "mapping_type": "direct", "notes": "Glass beverage/condiment bottles" },
-        { "dataset": "TACO", "original_label": "Broken glass", "count_verified": 138, "mapping_type": "direct", "notes": "Broken glass shards (beling)" },
-        { "dataset": "TACO", "original_label": "Glass jar", "count_verified": 6, "mapping_type": "direct", "notes": "Glass food jars" },
-        { "dataset": "TACO", "original_label": "Glass cup", "count_verified": 6, "mapping_type": "direct", "notes": "Glass tumblers/cups" },
-        { "dataset": "TrashNet", "original_label": "glass", "count_verified": 501, "mapping_type": "direct", "notes": "Studio glass bottles and jars" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "glass_beverage_bottles", "count_verified": 317, "mapping_type": "direct_tier2_train", "notes": "Train split count" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "glass_food_jars", "count_verified": 341, "mapping_type": "direct_tier2_train", "notes": "Train split count" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "glass_cosmetic_containers", "count_verified": 324, "mapping_type": "direct_tier2_train", "notes": "Train split count" }
-      ],
-      "available_images_tier1": 755,
-      "available_images_tier2_train": 982,
-      "missing_data_status": "COVERED",
-      "justification": "Direct 1:1 coverage across TACO, TrashNet, and Tier 2 household_garbage."
-    },
-    {
-      "official_id": 25,
-      "official_name": "Karung PP",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Polypropylene bag", "count_verified": 3, "mapping_type": "direct_too_small", "notes": "Only 3 instances in TACO" }
-      ],
-      "available_images_tier1": 3,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Only 3 Polypropylene bag crops in TACO — far below minimum training requirement."
-    },
-    {
-      "official_id": 26,
-      "official_name": "Karung Pet",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero labeled examples of woven PET sacks in approved datasets."
-    },
-    {
-      "official_id": 27,
-      "official_name": "Botol Infus LDPE",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Specialized medical LDPE infusion bottles; zero examples in approved consumer waste datasets."
-    },
-    {
-      "official_id": 28,
-      "official_name": "Jerigen Hemodialisa HDPE",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Medical hemodialysis HDPE jerrycans; deliberately NOT merged with household detergent bottles (ID 30)."
-    },
-    {
-      "official_id": 29,
-      "official_name": "Spruit PP",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero labeled examples of PP spruit/syrup-grade plastic in approved datasets."
-    },
-    {
-      "official_id": 30,
-      "official_name": "Botol Kemasan B3",
-      "official_category": "Plastik",
-      "training_eligibility": "TRAINING_ELIGIBLE_TIER2",
-      "canonical_class": "plastic_detergent_hdpe",
-      "external_mappings": [
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "plastic_detergent_bottles", "count_verified": 239, "mapping_type": "direct_tier2_train", "notes": "Train split count; household chemical/detergent HDPE bottles" }
-      ],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 239,
-      "missing_data_status": "TIER2_REQUIRED",
-      "justification": "Household chemical/detergent bottles match OLARA Botol Kemasan B3 (Rp 1.000/kg); available only if Tier 2 household_garbage subset is approved."
-    },
-    {
-      "official_id": 31,
-      "official_name": "Tutup Galon",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Plastic bottle cap", "count_verified": 209, "mapping_type": "excluded_semantic_mismatch", "notes": "TACO bottle caps are small soda/water caps, NOT 19L gallon caps (Tutup Galon LDPE/HDPE)" }
-      ],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "TACO Plastic bottle cap (209) depicts small beverage caps, not Indonesian 19L gallon caps (Tutup Galon)."
-    },
-    {
-      "official_id": 32,
-      "official_name": "Tabung Gas",
-      "official_category": "Logam & Khusus",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero LPG cylinder images in approved datasets (note: high-value item Rp 150.000/kg must never be mispredicted)."
-    },
-    {
-      "official_id": 33,
-      "official_name": "Tali Plastik",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Rope & strings", "count_verified": 29, "mapping_type": "ambiguous_low_count", "notes": "Mixes natural rope and plastic strapping; only 29 instances" }
-      ],
-      "available_images_tier1": 29,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Only 29 Rope & strings boxes in TACO, mixing fiber rope and plastic strapping."
-    },
-    {
-      "official_id": 34,
-      "official_name": "Sepatu Bekas",
-      "official_category": "Lainnya",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Shoe", "count_verified": 7, "mapping_type": "direct_too_small", "notes": "Only 7 instances in TACO; mostafaabla shoes excluded due to non-commercial license" }
-      ],
-      "available_images_tier1": 7,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Only 7 Shoe instances in TACO; mostafaabla/garbage-classification shoes excluded due to license."
-    },
-    {
-      "official_id": 35,
-      "official_name": "Sepatu Safety Bekas",
-      "official_category": "Lainnya",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero labeled industrial steel-toe safety boot images in approved datasets."
-    },
-    {
-      "official_id": 36,
-      "official_name": "Plastik Mika",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "No approved dataset isolates transparent food/cake mica trays separately."
-    },
-    {
-      "official_id": 37,
-      "official_name": "PVC & Banner Spanduk",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero PVC pipe or flexi banner images in approved datasets."
-    },
-    {
-      "official_id": 38,
-      "official_name": "Sedotan / Pipet Bening",
-      "official_category": "Plastik",
-      "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED",
-      "canonical_class": "plastic_straw",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Plastic straw", "count_verified": 157, "mapping_type": "hierarchical_family", "notes": "Includes both clear and colored plastic straws" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "plastic_straws", "count_verified": 242, "mapping_type": "hierarchical_tier2_train", "notes": "Train split count; mixed clear & colored straws" }
-      ],
-      "available_images_tier1": 157,
-      "available_images_tier2_train": 242,
-      "missing_data_status": "HIERARCHICAL_ONLY",
-      "justification": "Public datasets label plastic straws without separating clear (ID 38) vs colored (ID 47); mapped to hierarchical plastic_straw class requiring confirmation."
-    },
-    {
-      "official_id": 39,
-      "official_name": "Mainan",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero labeled broken plastic toy images in approved datasets."
-    },
-    {
-      "official_id": 40,
-      "official_name": "PCB TV",
-      "official_category": "E-Waste",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero TV circuit board / e-waste images in approved datasets."
-    },
-    {
-      "official_id": 41,
-      "official_name": "Kabel",
-      "official_category": "E-Waste",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero electrical cable / copper wire waste images in approved datasets."
-    },
-    {
-      "official_id": 42,
-      "official_name": "Koran",
-      "official_category": "Kertas",
-      "training_eligibility": "TRAINING_ELIGIBLE_TIER2",
-      "canonical_class": "newspaper",
-      "external_mappings": [
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "newspaper", "count_verified": 266, "mapping_type": "direct_tier2_train", "notes": "Train split count; old newspapers" }
-      ],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 266,
-      "missing_data_status": "TIER2_REQUIRED",
-      "justification": "Directly mapped to household_garbage::newspaper (266 train) if Tier 2 is approved."
-    },
-    {
-      "official_id": 43,
-      "official_name": "Kornis Roll",
-      "official_category": "Kertas",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Toilet tube", "count_verified": 5, "mapping_type": "excluded_semantic_mismatch_and_low", "notes": "Only 5 toilet roll tubes; not industrial cornice roll cores" }
-      ],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "No approved dataset contains industrial thick paper roll cores (kornis roll)."
-    },
-    {
-      "official_id": 45,
-      "official_name": "Baju Bekas",
-      "official_category": "Tekstil",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "mostafaabla/garbage-classification clothes excluded due to non-commercial license; zero textile images in approved datasets."
-    },
-    {
-      "official_id": 46,
-      "official_name": "Ban Bekas",
-      "official_category": "Karet",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero used rubber tire images in approved datasets."
-    },
-    {
-      "official_id": 47,
-      "official_name": "Sedotan pipet Warna",
-      "official_category": "Plastik",
-      "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED",
-      "canonical_class": "plastic_straw",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Plastic straw", "count_verified": 157, "mapping_type": "hierarchical_family", "notes": "Shares parent class plastic_straw with ID 38" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "plastic_straws", "count_verified": 242, "mapping_type": "hierarchical_tier2_train", "notes": "Train split count; mixed clear & colored straws" }
-      ],
-      "available_images_tier1": 157,
-      "available_images_tier2_train": 242,
-      "missing_data_status": "HIERARCHICAL_ONLY",
-      "justification": "Sub-variant of plastic_straw; requires user confirmation between clear (Rp 500/kg) and colored (Rp 400/kg)."
-    },
-    {
-      "official_id": 48,
-      "official_name": "Pet mix kotor",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "No approved dataset explicitly grades soil/liquid contamination level on PET bottles as dirty vs clean; offered as confirmation choice under pet_bottle_clear."
-    },
-    {
-      "official_id": 49,
-      "official_name": "Gelas PP Mix Kotor",
-      "official_category": "Plastik",
-      "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED",
-      "canonical_class": "plastic_cup_pp",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Disposable plastic cup", "count_verified": 104, "mapping_type": "hierarchical_family", "notes": "Shares parent visual class plastic_cup_pp; cleanliness subgrade requires confirmation" }
-      ],
-      "available_images_tier1": 104,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "HIERARCHICAL_ONLY",
-      "justification": "Subgrade of plastic_cup_pp; cannot reliably grade soil contamination without user confirmation."
-    },
-    {
-      "official_id": 50,
-      "official_name": "Botol Soya",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Indonesian product-specific bottle; zero examples in approved datasets."
-    },
-    {
-      "official_id": 51,
-      "official_name": "Botol Milku",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Indonesian brand-specific bottle (Milku); zero examples in approved datasets."
-    },
-    {
-      "official_id": 52,
-      "official_name": "AKRILIK",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero rigid acrylic/PMMA sheet waste images in approved datasets."
-    },
-    {
-      "official_id": 53,
-      "official_name": "micca",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero thin packaging mica film images in approved datasets."
-    },
-    {
-      "official_id": 54,
-      "official_name": "Kerasan / Hitaman",
-      "official_category": "Plastik",
-      "training_eligibility": "INSUFFICIENT_DATA",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "INSUFFICIENT_DATA",
-      "justification": "Zero black rigid industrial plastic scrap images in approved datasets."
-    },
-    {
-      "official_id": 55,
-      "official_name": "Jasa pengangkutan, pemilahan, pengolahan",
-      "official_category": "Jasa",
-      "training_eligibility": "NON_VISUAL_SERVICE",
-      "canonical_class": null,
-      "external_mappings": [],
-      "available_images_tier1": 0,
-      "available_images_tier2_train": 0,
-      "missing_data_status": "NON_VISUAL_SERVICE",
-      "justification": "Service fee tariff item (not a physical visual waste object); only selectable manually."
-    },
-    {
-      "official_id": 56,
-      "official_name": "Sampah Campur",
-      "official_category": "Campuran",
-      "training_eligibility": "TRAINING_ELIGIBLE",
-      "canonical_class": "residual_mixed_waste",
-      "external_mappings": [
-        { "dataset": "TACO", "original_label": "Unlabeled litter", "count_verified": 517, "mapping_type": "residual", "notes": "Mixed/unclassifiable litter" },
-        { "dataset": "TACO", "original_label": "Cigarette", "count_verified": 667, "mapping_type": "residual", "notes": "Non-recyclable residual waste" },
-        { "dataset": "TACO", "original_label": "Styrofoam piece", "count_verified": 112, "mapping_type": "residual", "notes": "Expanded polystyrene not in recyclable buyback list" },
-        { "dataset": "TACO", "original_label": "Foam food container", "count_verified": 15, "mapping_type": "residual", "notes": "Foam packaging" },
-        { "dataset": "TACO", "original_label": "Foam cup", "count_verified": 13, "mapping_type": "residual", "notes": "Foam cup" },
-        { "dataset": "TACO", "original_label": "Food waste", "count_verified": 8, "mapping_type": "residual", "notes": "Organic food scrap" },
-        { "dataset": "TrashNet", "original_label": "trash", "count_verified": 137, "mapping_type": "residual", "notes": "General non-recyclable residual waste" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "food_waste", "count_verified": 271, "mapping_type": "residual_tier2_train", "notes": "Train split count" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "eggshells", "count_verified": 263, "mapping_type": "residual_tier2_train", "notes": "Train split count" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "tea_bags", "count_verified": 254, "mapping_type": "residual_tier2_train", "notes": "Train split count" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "styrofoam_food_containers", "count_verified": 265, "mapping_type": "residual_tier2_train", "notes": "Train split count" },
-        { "dataset": "TrashBusters/combined::household_garbage", "original_label": "styrofoam_cups", "count_verified": 254, "mapping_type": "residual_tier2_train", "notes": "Train split count" }
-      ],
-      "available_images_tier1": 1469,
-      "available_images_tier2_train": 1307,
-      "missing_data_status": "COVERED",
-      "justification": "Serves as the negative/residual class so organic waste, styrofoam, and mixed non-recyclable trash trigger abstention or Sampah Campur instead of false recyclable predictions."
-    }
-  ],
-  "unmapped_or_excluded_external_labels": [
-    {
-      "dataset": "TACO",
-      "original_label": "Drink carton",
-      "count_verified": 45,
-      "reason": "TetraPak aseptic multi-material beverage cartons are neither plain Kardus (ID 1) nor plain Duplek (ID 2) and have no official OLARA ID."
-    },
-    {
-      "dataset": "TACO",
-      "original_label": "Plastic bottle cap",
-      "count_verified": 209,
-      "reason": "Small PP/HDPE bottle caps are distinct from Indonesian 19L Tutup Galon (ID 31)."
-    },
-    {
-      "dataset": "TACO",
-      "original_label": "Metal bottle cap / Pop tab / Aerosol / Aluminium foil / Battery",
-      "count_verified": 253,
-      "reason": "Too small/ambiguous or insufficient count (Battery = 2) to map reliably to an OLARA buyback ID without contamination."
-    },
-    {
-      "dataset": "TrashBusters/combined::household_garbage",
-      "original_label": "plastic_soda_bottles",
-      "count_verified": 229,
-      "reason": "Mixes clear, green, and blue PET bottles; excluded from pure Pet Bening (ID 13) unless visually audited or placed in a generic PET bucket."
-    },
-    {
-      "dataset": "TrashBusters/combined::household_garbage",
-      "original_label": "aerosol_cans",
-      "count_verified": 325,
-      "reason": "Pressurized aerosol canisters are hazardous/distinct from standard food tins (ID 7) and aluminum UBC cans (ID 9)."
-    },
-    {
-      "dataset": "TrashBusters/combined::tricascade & garbage_dataset",
-      "original_label": "B_Animal Dead Body / Z_A_Diaper / W_Masks / X_Bandai / Y_Medicine and Medicine Strip",
-      "count_verified": 861,
-      "reason": "Subsets tricascade and garbage_dataset are excluded by default pending provenance audit, and these labels have no OLARA material IDs."
-    }
+    { "official_id": 1, "official_name": "Kardus", "official_category": "Kertas", "training_eligibility": "TRAINING_ELIGIBLE", "canonical_class": "cardboard", "external_mappings": ["trash_net:cardboard (403)", "realwaste:Cardboard (305)"], "raw_images_available": 708, "missing_data_status": "COVERED", "justification": "Direct 1:1 visual match for corrugated cardboard." },
+    { "official_id": 2, "official_name": "Duplek", "official_category": "Kertas", "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED", "canonical_class": "paper", "external_mappings": ["trash_net:paper (subset)", "realwaste:Paper (subset)"], "raw_images_available": 893, "missing_data_status": "HIERARCHICAL_ONLY", "justification": "Coarse paper class includes paperboard/duplex items; requires user confirmation." },
+    { "official_id": 3, "official_name": "Arsip (HVS) Putih", "official_category": "Kertas", "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED", "canonical_class": "paper", "external_mappings": ["trash_net:paper (subset)", "realwaste:Paper (subset)"], "raw_images_available": 893, "missing_data_status": "HIERARCHICAL_ONLY", "justification": "Coarse paper class cannot isolate clean HVS from mixed paper without confirmation." },
+    { "official_id": 4, "official_name": "Buku Cetak Bersih Tanpa Kulit", "official_category": "Kertas", "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED", "canonical_class": "paper", "external_mappings": ["trash_net:paper (subset)", "realwaste:Paper (subset)"], "raw_images_available": 893, "missing_data_status": "HIERARCHICAL_ONLY", "justification": "No standalone book label in TrashNet/RealWaste; offered via paper confirmation." },
+    { "official_id": 5, "official_name": "Besi", "official_category": "Logam", "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED", "canonical_class": "metal", "external_mappings": ["trash_net:metal (subset)", "realwaste:Metal (subset)"], "raw_images_available": 880, "missing_data_status": "HIERARCHICAL_ONLY", "justification": "Metal class mixes ferrous and aluminum items; requires user confirmation." },
+    { "official_id": 6, "official_name": "Rongsok", "official_category": "Logam", "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED", "canonical_class": "metal", "external_mappings": ["trash_net:metal (subset)", "realwaste:Metal (subset)"], "raw_images_available": 880, "missing_data_status": "HIERARCHICAL_ONLY", "justification": "Metal class includes mixed metal scrap; requires user confirmation." },
+    { "official_id": 7, "official_name": "Kaleng", "official_category": "Logam", "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED", "canonical_class": "metal", "external_mappings": ["trash_net:metal (subset)", "realwaste:Metal (subset)"], "raw_images_available": 880, "missing_data_status": "HIERARCHICAL_ONLY", "justification": "Metal class mixes tin food cans and aluminum beverage cans; requires user confirmation." },
+    { "official_id": 8, "official_name": "Alma Panci", "official_category": "Logam", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No dedicated cast-aluminum cookware samples." },
+    { "official_id": 9, "official_name": "Alma Kaleng", "official_category": "Logam", "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED", "canonical_class": "metal", "external_mappings": ["trash_net:metal (subset)", "realwaste:Metal (subset)"], "raw_images_available": 880, "missing_data_status": "HIERARCHICAL_ONLY", "justification": "Metal class includes beverage cans alongside tin cans and foil; requires user confirmation." },
+    { "official_id": 10, "official_name": "Seng", "official_category": "Logam", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No zinc roofing sheet samples in TrashNet or RealWaste." },
+    { "official_id": 11, "official_name": "Pet Bening Mix +Blues", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "Option A datasets do not separate PET tints." },
+    { "official_id": 12, "official_name": "Pet Biru Mix", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "Option A datasets do not separate blue PET bottles." },
+    { "official_id": 13, "official_name": "Pet Bening", "official_category": "Plastik", "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED", "canonical_class": "plastic", "external_mappings": ["trash_net:plastic (subset)", "realwaste:Plastic (subset)"], "raw_images_available": 958, "missing_data_status": "HIERARCHICAL_ONLY", "justification": "TrashNet/RealWaste Plastic mixes PET bottles, HDPE jugs, cups, and bags; cannot guarantee pure Pet Bening without user confirmation." },
+    { "official_id": 14, "official_name": "Pet Warna", "official_category": "Plastik", "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED", "canonical_class": "plastic", "external_mappings": ["trash_net:plastic (subset)", "realwaste:Plastic (subset)"], "raw_images_available": 958, "missing_data_status": "HIERARCHICAL_ONLY", "justification": "Included under coarse plastic family confirmation." },
+    { "official_id": 15, "official_name": "Lasegar", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "Indonesian brand-specific bottle not present in Option A datasets." },
+    { "official_id": 16, "official_name": "Ember Warna", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No colored PP/HDPE bucket dataset." },
+    { "official_id": 17, "official_name": "Aqua Gelas PP A", "official_category": "Plastik", "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED", "canonical_class": "plastic", "external_mappings": ["trash_net:plastic (subset)", "realwaste:Plastic (subset)"], "raw_images_available": 958, "missing_data_status": "HIERARCHICAL_ONLY", "justification": "Plastic cups appear inside coarse plastic; user must confirm cup grade." },
+    { "official_id": 18, "official_name": "Aqua Gelas PP B", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "Cleanliness subgrade B cannot be visually separated with Option A labels." },
+    { "official_id": 19, "official_name": "P. Campur", "official_category": "Plastik", "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED", "canonical_class": "plastic", "external_mappings": ["trash_net:plastic (482)", "realwaste:Plastic (476)"], "raw_images_available": 958, "missing_data_status": "HIERARCHICAL_ONLY", "justification": "Coarse plastic predictions default safely to confirmation within Plastik family (with P. Campur as mixed fallback)." },
+    { "official_id": 20, "official_name": "Mountea PP SABLON/ Ale - Ale", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "Indonesian brand-specific cup not present in Option A datasets." },
+    { "official_id": 22, "official_name": "Jelantah", "official_category": "Minyak & Khusus", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No used cooking oil images." },
+    { "official_id": 23, "official_name": "Multilayer", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No dedicated multilayer sachet class in TrashNet or RealWaste." },
+    { "official_id": 24, "official_name": "Beling / Kaca", "official_category": "Kaca", "training_eligibility": "TRAINING_ELIGIBLE", "canonical_class": "glass", "external_mappings": ["trash_net:glass (501)", "realwaste:Glass (141)"], "raw_images_available": 642, "missing_data_status": "COVERED", "justification": "Direct 1:1 visual match for glass bottles, jars, and cullet." },
+    { "official_id": 25, "official_name": "Karung PP", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No woven PP sack images." },
+    { "official_id": 26, "official_name": "Karung Pet", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No woven PET sack images." },
+    { "official_id": 27, "official_name": "Botol Infus LDPE", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "Medical LDPE infusion bottles unavailable." },
+    { "official_id": 28, "official_name": "Jerigen Hemodialisa HDPE", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "Medical hemodialysis HDPE jerrycans unavailable." },
+    { "official_id": 29, "official_name": "Spruit PP", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "Medical/industrial PP spruit unavailable." },
+    { "official_id": 30, "official_name": "Botol Kemasan B3", "official_category": "Plastik", "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED", "canonical_class": "plastic", "external_mappings": ["trash_net:plastic (subset)", "realwaste:Plastic (subset)"], "raw_images_available": 958, "missing_data_status": "HIERARCHICAL_ONLY", "justification": "Rigid HDPE chemical/detergent jugs appear inside coarse plastic; requires confirmation." },
+    { "official_id": 31, "official_name": "Tutup Galon", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No 19L gallon cap images." },
+    { "official_id": 32, "official_name": "Tabung Gas", "official_category": "Logam & Khusus", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No LPG cylinder images (high-value Rp 150.000/kg item must never be guessed)." },
+    { "official_id": 33, "official_name": "Tali Plastik", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No plastic strapping/raffia images." },
+    { "official_id": 34, "official_name": "Sepatu Bekas", "official_category": "Lainnya", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "mostafaabla shoes excluded for non-commercial restrictions." },
+    { "official_id": 35, "official_name": "Sepatu Safety Bekas", "official_category": "Lainnya", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No safety boot images." },
+    { "official_id": 36, "official_name": "Plastik Mika", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No dedicated mica tray labels." },
+    { "official_id": 37, "official_name": "PVC & Banner Spanduk", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No PVC pipe/banner images." },
+    { "official_id": 38, "official_name": "Sedotan / Pipet Bening", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No dedicated straw labels in TrashNet or RealWaste." },
+    { "official_id": 39, "official_name": "Mainan", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No plastic toy dataset." },
+    { "official_id": 40, "official_name": "PCB TV", "official_category": "E-Waste", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "E-waste images in New Trash contained unverified/augmented aug_* files and were excluded under Option A." },
+    { "official_id": 41, "official_name": "Kabel", "official_category": "E-Waste", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No electrical cable images in Option A sources." },
+    { "official_id": 42, "official_name": "Koran", "official_category": "Kertas", "training_eligibility": "HIERARCHICAL_CONFIRM_REQUIRED", "canonical_class": "paper", "external_mappings": ["trash_net:paper (subset)", "realwaste:Paper (subset)"], "raw_images_available": 893, "missing_data_status": "HIERARCHICAL_ONLY", "justification": "Offered via coarse paper confirmation." },
+    { "official_id": 43, "official_name": "Kornis Roll", "official_category": "Kertas", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No paper roll core images." },
+    { "official_id": 45, "official_name": "Baju Bekas", "official_category": "Tekstil", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": ["realwaste:Textile Trash (55 — OOD holdout only)"], "raw_images_available": 55, "missing_data_status": "INSUFFICIENT_DATA", "justification": "Only 55 RealWaste Textile Trash images available (mostafaabla clothes excluded); held out for unsupported-material abstention testing." },
+    { "official_id": 46, "official_name": "Ban Bekas", "official_category": "Karet", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No tire images." },
+    { "official_id": 47, "official_name": "Sedotan pipet Warna", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No dedicated straw labels." },
+    { "official_id": 48, "official_name": "Pet mix kotor", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No soil-grade annotations on PET." },
+    { "official_id": 49, "official_name": "Gelas PP Mix Kotor", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No dirty PP cup annotations." },
+    { "official_id": 50, "official_name": "Botol Soya", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "Indonesian product-specific bottle." },
+    { "official_id": 51, "official_name": "Botol Milku", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "Indonesian brand-specific bottle." },
+    { "official_id": 52, "official_name": "AKRILIK", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No acrylic scrap images." },
+    { "official_id": 53, "official_name": "micca", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No mica film images." },
+    { "official_id": 54, "official_name": "Kerasan / Hitaman", "official_category": "Plastik", "training_eligibility": "INSUFFICIENT_DATA", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "INSUFFICIENT_DATA", "justification": "No black industrial rigid plastic images." },
+    { "official_id": 55, "official_name": "Jasa pengangkutan, pemilahan, pengolahan", "official_category": "Jasa", "training_eligibility": "NON_VISUAL_SERVICE", "canonical_class": null, "external_mappings": [], "raw_images_available": 0, "missing_data_status": "NON_VISUAL_SERVICE", "justification": "Service tariff item, not a visual object." },
+    { "official_id": 56, "official_name": "Sampah Campur", "official_category": "Campuran", "training_eligibility": "TRAINING_ELIGIBLE", "canonical_class": "residual_trash", "external_mappings": ["trash_net:trash (137)", "realwaste:Miscellaneous Trash (239)", "realwaste:Food Organics (169, via organic class)", "realwaste:Vegetation (191, via organic class)"], "raw_images_available": 736, "missing_data_status": "COVERED", "justification": "Both organic and residual_trash act as non-buyback / mixed residual classes mapped safely to Sampah Campur (ID 56) or abstention." }
   ]
 }

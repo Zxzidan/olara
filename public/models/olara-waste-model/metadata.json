@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0.0",
+  "model_version": "olara-waste-v1.0.0-option-a",
+  "architecture": "MobileNetV3Small",
+  "model_name": "mobilenet_v3_small",
+  "format": "graph_model",
+  "model_url": "/models/olara-waste-model/model.json",
+  "input_shape": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "preprocessing": {
+    "color_space": "RGB",
+    "resize_method": "bilinear",
+    "dtype": "float32",
+    "scale": 0.00784313725490196,
+    "offset": -1.0,
+    "range": [
+      -1.0,
+      1.0
+    ],
+    "formula": "(pixel / 127.5) - 1.0"
+  },
+  "calibration": {
+    "temperature": 0.8623,
+    "high_confidence_threshold": 0.6,
+    "medium_confidence_threshold": 0.45,
+    "policy": {
+      "high": "Display supported prediction (prompt variant selection if requires_user_confirmation=true).",
+      "medium": "Display tentative prediction + top alternatives and request manual confirmation.",
+      "low": "Return unknown/unsupported abstention; never fabricate material or price."
+    }
+  },
+  "classes": [
+    {
+      "index": 0,
+      "canonical_class": "cardboard",
+      "display_label_id": "Kardus / Karton",
+      "mapping_type": "direct",
+      "primary_official_id": 1,
+      "primary_official_name": "Kardus",
+      "candidate_official_ids": [
+        1
+      ],
+      "requires_user_confirmation": false,
+      "notes": "Direct semantic match for corrugated cardboard (Kardus ID 1)."
+    },
+    {
+      "index": 1,
+      "canonical_class": "glass",
+      "display_label_id": "Kaca / Beling",
+      "mapping_type": "direct",
+      "primary_official_id": 24,
+      "primary_official_name": "Beling / Kaca",
+      "candidate_official_ids": [
+        24
+      ],
+      "requires_user_confirmation": false,
+      "notes": "Direct semantic match for glass bottles/jars/cullet (Beling / Kaca ID 24)."
+    },
+    {
+      "index": 2,
+      "canonical_class": "metal",
+      "display_label_id": "Logam (Kaleng / Besi / Aluminium)",
+      "mapping_type": "hierarchical_confirm_required",
+      "primary_official_id": null,
+      "primary_official_name": null,
+      "candidate_official_ids": [
+        9,
+        7,
+        5,
+        6
+      ],
+      "requires_user_confirmation": true,
+      "notes": "TrashNet and RealWaste merge aluminum beverage cans (ID 9), steel food cans (ID 7), iron (ID 5), and scrap metal (ID 6) into one coarse Metal class; requires user confirmation of exact OLARA material."
+    },
+    {
+      "index": 3,
+      "canonical_class": "organic",
+      "display_label_id": "Sampah Organik (Non-Daur Ulang Anorganik)",
+      "mapping_type": "residual_non_buyback",
+      "primary_official_id": 56,
+      "primary_official_name": "Sampah Campur",
+      "candidate_official_ids": [
+        56
+      ],
+      "requires_user_confirmation": true,
+      "notes": "RealWaste Food Organics (169) + Vegetation (191). No dedicated organic buyback ID exists in OLARA; triggers non-buyback organic/abstention handling or Sampah Campur (ID 56)."
+    },
+    {
+      "index": 4,
+      "canonical_class": "paper",
+      "display_label_id": "Kertas (HVS / Duplek / Koran / Buku)",
+      "mapping_type": "hierarchical_confirm_required",
+      "primary_official_id": null,
+      "primary_official_name": null,
+      "candidate_official_ids": [
+        3,
+        2,
+        4,
+        42
+      ],
+      "requires_user_confirmation": true,
+      "notes": "TrashNet and RealWaste merge white office paper (ID 3), duplex carton (ID 2), printed books (ID 4), and newspaper (ID 42); requires user confirmation."
+    },
+    {
+      "index": 5,
+      "canonical_class": "plastic",
+      "display_label_id": "Plastik (PET / Campur / Kemasan / Gelas PP)",
+      "mapping_type": "hierarchical_confirm_required",
+      "primary_official_id": null,
+      "primary_official_name": null,
+      "candidate_official_ids": [
+        13,
+        19,
+        14,
+        17,
+        30
+      ],
+      "requires_user_confirmation": true,
+      "notes": "TrashNet and RealWaste merge clear PET (ID 13), colored PET (ID 14), mixed plastic (ID 19), PP cups (ID 17), and HDPE bottles (ID 30); requires user confirmation."
+    },
+    {
+      "index": 6,
+      "canonical_class": "residual_trash",
+      "display_label_id": "Sampah Campur / Residu",
+      "mapping_type": "residual_non_buyback",
+      "primary_official_id": 56,
+      "primary_official_name": "Sampah Campur",
+      "candidate_official_ids": [
+        56
+      ],
+      "requires_user_confirmation": true,
+      "notes": "TrashNet trash (137) + RealWaste Miscellaneous Trash (239). Represents non-recyclable/mixed residual waste (Sampah Campur ID 56 / abstention)."
+    }
+  ],
+  "unsupported_policy": {
+    "total_official_olara_materials": 54,
+    "insufficient_data_official_ids_count": 37,
+    "insufficient_data_official_ids": [
+      8,
+      10,
+      11,
+      12,
+      15,
+      16,
+      18,
+      20,
+      22,
+      23,
+      25,
+      26,
+      27,
+      28,
+      29,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      43,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "non_visual_service_id": 55,
+    "note": "Materials marked INSUFFICIENT_DATA are selectable manually in OLARA UI and are never fabricated by the vision model."
+  },
+  "provenance": {
+    "policy": "OPTION_A_STRICT_COMMERCIAL_PROVENANCE",
+    "datasets": [
+      {
+        "id": "trash_net",
+        "name": "TrashNet (dataset-resized)",
+        "path": "C:\\Users\\Thinkpad\\Downloads\\Trash Net",
+        "license": "MIT",
+        "upstream": "https://github.com/garythung/trashnet",
+        "raw_count": 2527
+      },
+      {
+        "id": "realwaste_subset",
+        "name": "RealWaste Verified Subset (extracted by exact 524x524 dimensions + official RealWaste prefix regex from New Trash)",
+        "path": "C:\\Users\\Thinkpad\\Downloads\\New Trash\\new-dataset-trash-type-v2",
+        "license": "CC BY 4.0 (UCI ML Repository ID 908, DOI: 10.24432/C5SS4G)",
+        "upstream": "https://archive.ics.uci.edu/dataset/908/realwaste",
+        "raw_count_active": 2290,
+        "raw_count_ood_holdout": 55
+      }
+    ],
+    "excluded_datasets": [
+      "mostafaabla/garbage-classification images embedded in New Trash (non-commercial web-scraped restrictions)",
+      "Pre-augmented aug_* files in New Trash (494 files, split leakage risk)",
+      "Unattributed legacy/mixed files in New Trash not matching verified TrashNet or RealWaste provenance",
+      "Recycling dataset (NawanolT/Garbage-Dataset \u2014 mixed public and social media provenance excluded under Option A)"
+    ],
+    "total_clean_images": 4715,
+    "splits": {
+      "train": 3292,
+      "validation": 714,
+      "test": 709
+    }
+  },
+  "evaluation_summary": {
+    "test_accuracy": 0.866,
+    "test_macro_f1": 0.8651,
+    "test_weighted_f1": 0.8655,
+    "test_ece_calibrated": 0.02234,
+    "tfjs_bundle_size_mb": 3.7
+  }
+}
