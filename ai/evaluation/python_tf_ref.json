@@ -1,0 +1,290 @@
+[
+  {
+    "rel_path": "/ai/datasets/processed/test/cardboard/realwaste_subset__Cardboard_108__df298af7.jpg",
+    "expected_class": "cardboard",
+    "is_ood": false,
+    "python_probs": [
+      0.8892971277236938,
+      0.0022523400839418173,
+      0.0018758968217298388,
+      0.01129844132810831,
+      0.00506283575668931,
+      0.04379125311970711,
+      0.046422116458415985
+    ],
+    "python_top1_idx": 0,
+    "python_top1_class": "cardboard"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/test/cardboard/realwaste_subset__Cardboard_123__5c048aa2.jpg",
+    "expected_class": "cardboard",
+    "is_ood": false,
+    "python_probs": [
+      0.3070102632045746,
+      0.014423341490328312,
+      0.28439563512802124,
+      0.04461445286870003,
+      0.2135925143957138,
+      0.12505708634853363,
+      0.01090671494603157
+    ],
+    "python_top1_idx": 0,
+    "python_top1_class": "cardboard"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/test/glass/realwaste_subset__Glass_131__ecb88df4.jpg",
+    "expected_class": "glass",
+    "is_ood": false,
+    "python_probs": [
+      0.00021088284847792238,
+      0.9895936250686646,
+      0.0026576637756079435,
+      0.0024814342614263296,
+      8.093956239463296e-06,
+      0.004866624716669321,
+      0.00018152336997445673
+    ],
+    "python_top1_idx": 1,
+    "python_top1_class": "glass"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/test/glass/realwaste_subset__Glass_137__4c2fbe63.jpg",
+    "expected_class": "glass",
+    "is_ood": false,
+    "python_probs": [
+      0.015398481860756874,
+      0.7516429424285889,
+      0.059022676199674606,
+      0.0075922515243291855,
+      0.006302711553871632,
+      0.13281962275505066,
+      0.027221351861953735
+    ],
+    "python_top1_idx": 1,
+    "python_top1_class": "glass"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/test/metal/realwaste_subset__Metal_101__585326a5.jpg",
+    "expected_class": "metal",
+    "is_ood": false,
+    "python_probs": [
+      0.002839505672454834,
+      0.0040225381962955,
+      0.959470808506012,
+      0.0007512668962590396,
+      0.0013027694076299667,
+      0.01504979096353054,
+      0.016563264653086662
+    ],
+    "python_top1_idx": 2,
+    "python_top1_class": "metal"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/test/metal/realwaste_subset__Metal_112__8426e0b2.jpg",
+    "expected_class": "metal",
+    "is_ood": false,
+    "python_probs": [
+      0.015194657258689404,
+      0.000821216031908989,
+      0.8932956457138062,
+      0.0008539853733964264,
+      0.006822774186730385,
+      0.028636619448661804,
+      0.05437508970499039
+    ],
+    "python_top1_idx": 2,
+    "python_top1_class": "metal"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/test/organic/realwaste_subset__Food Organics_109__5080655b.jpg",
+    "expected_class": "organic",
+    "is_ood": false,
+    "python_probs": [
+      0.013413136824965477,
+      0.002340915147215128,
+      0.0010891708079725504,
+      0.9651180505752563,
+      0.00034798981505446136,
+      0.013715201988816261,
+      0.003975564613938332
+    ],
+    "python_top1_idx": 3,
+    "python_top1_class": "organic"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/test/organic/realwaste_subset__Food Organics_142__f9dfe342.jpg",
+    "expected_class": "organic",
+    "is_ood": false,
+    "python_probs": [
+      0.0008181457524187863,
+      0.008994631469249725,
+      0.00031004310585558414,
+      0.9881752729415894,
+      3.887593629769981e-05,
+      0.0014992268988862634,
+      0.0001638359244680032
+    ],
+    "python_top1_idx": 3,
+    "python_top1_class": "organic"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/test/paper/realwaste_subset__Paper_103__392b6408.jpg",
+    "expected_class": "paper",
+    "is_ood": false,
+    "python_probs": [
+      0.23512302339076996,
+      0.003775882301852107,
+      0.026743358001112938,
+      0.0045621623285114765,
+      0.6894914507865906,
+      0.018519988283514977,
+      0.021784091368317604
+    ],
+    "python_top1_idx": 4,
+    "python_top1_class": "paper"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/test/paper/realwaste_subset__Paper_10__7a75f3d6.jpg",
+    "expected_class": "paper",
+    "is_ood": false,
+    "python_probs": [
+      0.007598349824547768,
+      0.0031657160725444555,
+      0.017345601692795753,
+      0.003266038605943322,
+      0.9600273966789246,
+      0.0009072862449102104,
+      0.0076895770616829395
+    ],
+    "python_top1_idx": 4,
+    "python_top1_class": "paper"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/test/plastic/realwaste_subset__Plastic_105__4f6f5544.jpg",
+    "expected_class": "plastic",
+    "is_ood": false,
+    "python_probs": [
+      0.0010351450182497501,
+      0.0009876118274405599,
+      0.037222929298877716,
+      0.00039926456520333886,
+      0.0020576277747750282,
+      0.9451684355735779,
+      0.013128972612321377
+    ],
+    "python_top1_idx": 5,
+    "python_top1_class": "plastic"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/test/plastic/realwaste_subset__Plastic_116__229b8080.jpg",
+    "expected_class": "plastic",
+    "is_ood": false,
+    "python_probs": [
+      0.017081651836633682,
+      0.002165410667657852,
+      0.008129197172820568,
+      0.008356036618351936,
+      0.013932069763541222,
+      0.9202430248260498,
+      0.030092520639300346
+    ],
+    "python_top1_idx": 5,
+    "python_top1_class": "plastic"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/test/residual_trash/realwaste_subset__Miscellaneous Trash_106__be6fab16.jpg",
+    "expected_class": "residual_trash",
+    "is_ood": false,
+    "python_probs": [
+      0.014936075545847416,
+      0.004370698239654303,
+      0.14010867476463318,
+      0.011600298807024956,
+      0.008696586824953556,
+      0.3583371639251709,
+      0.46195048093795776
+    ],
+    "python_top1_idx": 6,
+    "python_top1_class": "residual_trash"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/test/residual_trash/realwaste_subset__Miscellaneous Trash_116__e2bb7226.jpg",
+    "expected_class": "residual_trash",
+    "is_ood": false,
+    "python_probs": [
+      0.10568241775035858,
+      0.0016189152374863625,
+      0.0598517507314682,
+      0.030187392607331276,
+      0.16086623072624207,
+      0.02729635126888752,
+      0.6144969463348389
+    ],
+    "python_top1_idx": 6,
+    "python_top1_class": "residual_trash"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/ood_textile_trash/realwaste_subset__Textile Trash_102.jpg",
+    "expected_class": "OOD_textile_trash",
+    "is_ood": true,
+    "python_probs": [
+      0.006615284364670515,
+      1.7190088328788988e-05,
+      0.009561874903738499,
+      0.7998378872871399,
+      0.002045857487246394,
+      0.0011746484087780118,
+      0.18074719607830048
+    ],
+    "python_top1_idx": 3,
+    "python_top1_class": "organic"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/ood_textile_trash/realwaste_subset__Textile Trash_120.jpg",
+    "expected_class": "OOD_textile_trash",
+    "is_ood": true,
+    "python_probs": [
+      0.15599988400936127,
+      0.018214145675301552,
+      0.04618644714355469,
+      0.001066797529347241,
+      0.4872218668460846,
+      0.17911794781684875,
+      0.11219292134046555
+    ],
+    "python_top1_idx": 4,
+    "python_top1_class": "paper"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/ood_textile_trash/realwaste_subset__Textile Trash_13.jpg",
+    "expected_class": "OOD_textile_trash",
+    "is_ood": true,
+    "python_probs": [
+      0.0032488794531673193,
+      0.0004328052746132016,
+      0.0025377890560775995,
+      0.04437202587723732,
+      0.00035046625998802483,
+      0.29683881998062134,
+      0.6522192358970642
+    ],
+    "python_top1_idx": 6,
+    "python_top1_class": "residual_trash"
+  },
+  {
+    "rel_path": "/ai/datasets/processed/ood_textile_trash/realwaste_subset__Textile Trash_130.jpg",
+    "expected_class": "OOD_textile_trash",
+    "is_ood": true,
+    "python_probs": [
+      0.015179737471044064,
+      0.0006219482165761292,
+      0.002258114516735077,
+      0.01480117067694664,
+      0.0134952487424016,
+      0.006143444683402777,
+      0.9475003480911255
+    ],
+    "python_top1_idx": 6,
+    "python_top1_class": "residual_trash"
+  }
+]

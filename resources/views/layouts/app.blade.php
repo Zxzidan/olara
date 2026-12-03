@@ -11,23 +11,25 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Reenie+Beanie&display=swap" rel="stylesheet">
 
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+    <script>
+        try {
+            if (window.innerWidth >= 768 && localStorage.getItem('olara_sidebar_collapsed') === 'true') {
+                document.documentElement.classList.add('olara-sidebar-collapsed');
+            }
+        } catch (e) {}
+    </script>
 
     <!-- Tailwind & Vite Assets -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Flowbite JS -->
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
-    <!-- Midtrans Snap JS SDK -->
-    <script type="text/javascript" src="{{ config('midtrans.snap_js') }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
+    <!-- Global Deferred UI Scripts -->
+    <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+    <script defer src="{{ asset('js/olara-nav.js') }}"></script>
 
+    @stack('head')
     @stack('styles')
 </head>
 <body class="font-sans antialiased bg-[#FDFCF8] dark:bg-stone-900 text-stone-800 dark:text-stone-100 min-h-screen flex flex-col">
@@ -57,6 +59,7 @@
             <img
               src="{{ asset('assets/img/logo-emblem.png') }}"
               alt="OLARA — Sirkular Bumi"
+              decoding="async"
               class="h-7 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105"
             />
             <div class="flex flex-col">
@@ -282,7 +285,7 @@
         <!-- Mobile Sidebar Close Header -->
         <div class="flex items-center justify-between pb-3 mb-3 border-b border-stone-200/60 dark:border-stone-800 md:hidden">
           <div class="flex items-center gap-2">
-            <img src="{{ asset('assets/img/logo-emblem.png') }}" alt="OLARA" class="h-6 w-auto object-contain" />
+            <img src="{{ asset('assets/img/logo-emblem.png') }}" alt="OLARA" decoding="async" class="h-6 w-auto object-contain" />
             <span class="font-outfit font-extrabold text-sm text-stone-900 dark:text-white tracking-tight">Menu OLARA</span>
           </div>
           <button id="sidebar-close-btn" type="button" onclick="closeMobileSidebar()" class="p-1.5 text-stone-500 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 cursor-pointer" title="Tutup Menu">
@@ -500,7 +503,7 @@
     <div id="sidebar-backdrop" onclick="closeMobileSidebar()" class="mobile-drawer-backdrop cursor-pointer" aria-hidden="true"></div>
 
     <!-- Main View Content Container -->
-    <main id="main-content" class="p-3 sm:p-4 h-auto pt-16 sm:pt-20 flex-grow transition-all duration-300 ease-in-out">
+    <main id="main-content" class="p-3 sm:p-4 h-auto pt-16 sm:pt-20 flex-grow">
       <!-- Global Alert / Toast Notifications -->
       @if(session('success'))
         <div id="flashToast" class="mb-4">
@@ -607,8 +610,17 @@
 
   <!-- Scripts -->
   <script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
+    // Initialize Lucide Icons once deferred bundle executes
+    function renderOlaraIcons() {
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderOlaraIcons);
+    } else {
+        renderOlaraIcons();
+    }
 
     // Onboarding Carousel Logic
     let currentSlide = 0;
@@ -689,6 +701,7 @@
         document.body.classList.remove('overflow-hidden');
     };
 
+    let sidebarAnimTimer = null;
     window.toggleSidebar = function(e) {
         if (e) {
             e.preventDefault();
@@ -697,15 +710,21 @@
         if (!sidebar) return;
 
         if (isDesktop()) {
-            const isCollapsed = sidebar.classList.contains('is-collapsed');
+            document.documentElement.classList.add('olara-sidebar-animating');
+            if (sidebarAnimTimer) clearTimeout(sidebarAnimTimer);
+            sidebarAnimTimer = setTimeout(function() {
+                document.documentElement.classList.remove('olara-sidebar-animating');
+            }, 300);
+
+            const isCollapsed = document.documentElement.classList.contains('olara-sidebar-collapsed') || sidebar.classList.contains('is-collapsed');
             if (isCollapsed) {
                 sidebar.classList.remove('is-collapsed');
-                if (mainContent) mainContent.style.marginLeft = '16rem';
+                document.documentElement.classList.remove('olara-sidebar-collapsed');
                 sidebarToggleBtn?.classList.add('is-active');
                 localStorage.setItem('olara_sidebar_collapsed', 'false');
             } else {
                 sidebar.classList.add('is-collapsed');
-                if (mainContent) mainContent.style.marginLeft = '0px';
+                document.documentElement.classList.add('olara-sidebar-collapsed');
                 sidebarToggleBtn?.classList.remove('is-active');
                 localStorage.setItem('olara_sidebar_collapsed', 'true');
             }
@@ -723,18 +742,12 @@
         if (isDesktop()) {
             window.closeMobileSidebar();
             const isCollapsed = localStorage.getItem('olara_sidebar_collapsed') === 'true';
-            if (isCollapsed) {
-                sidebar.classList.add('is-collapsed');
-                if (mainContent) mainContent.style.marginLeft = '0px';
-                sidebarToggleBtn?.classList.remove('is-active');
-            } else {
-                sidebar.classList.remove('is-collapsed');
-                if (mainContent) mainContent.style.marginLeft = '16rem';
-                sidebarToggleBtn?.classList.add('is-active');
-            }
+            document.documentElement.classList.toggle('olara-sidebar-collapsed', isCollapsed);
+            sidebar.classList.toggle('is-collapsed', isCollapsed);
+            sidebarToggleBtn?.classList.toggle('is-active', !isCollapsed);
         } else {
             window.closeMobileSidebar();
-            if (mainContent) mainContent.style.marginLeft = '0px';
+            document.documentElement.classList.remove('olara-sidebar-collapsed');
         }
     }
 
@@ -766,8 +779,10 @@
 
     // Initialize sidebar state on page load
     initSidebarState();
+    let resizeTimer = null;
     window.addEventListener('resize', function() {
-        initSidebarState();
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(initSidebarState, 100);
     });
   </script>
 

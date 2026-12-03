@@ -11,11 +11,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Reenie+Beanie&display=swap" rel="stylesheet">
 
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
     <!-- Tailwind & Vite Assets -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Lucide Icons (pinned + deferred) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script defer src="{{ asset('js/olara-nav.js') }}"></script>
 
     <style>
         /* Reveal on scroll styling */
@@ -189,6 +192,8 @@
                             src="{{ asset('assets/img/IKON.png') }}"
                             alt="Maskot Ramah OLARA"
                             class="w-full h-auto drop-shadow-2xl animate-float-slow select-none pointer-events-none"
+                            fetchpriority="high"
+                            decoding="async"
                         />
                     </div>
 
@@ -272,7 +277,7 @@
                             <span class="text-xs font-bold text-[#cb3930] bg-[#FFB7B2]/20 px-2.5 py-0.5 rounded-full">01</span>
                         </div>
                         <div class="w-full h-36 sm:h-40 mb-4 rounded-2xl bg-gradient-to-b from-stone-50 to-stone-100/60 flex items-center justify-center overflow-hidden border border-stone-100 p-2">
-                            <img src="{{ asset('assets/img/IKON2.png') }}" alt="Pindai material sampah" class="h-28 sm:h-32 w-auto object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300 pointer-events-none select-none" />
+                            <img src="{{ asset('assets/img/IKON2.png') }}" alt="Pindai material sampah" class="h-28 sm:h-32 w-auto object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300 pointer-events-none select-none" loading="lazy" decoding="async" />
                         </div>
                         <h3 class="font-outfit text-lg font-bold text-[#292524] mb-2">Pindai Material Sampah</h3>
                         <p class="text-xs sm:text-sm text-[#78716C] leading-relaxed">
@@ -291,7 +296,7 @@
                             <span class="text-xs font-bold text-[#cb3930] bg-[#FFB7B2]/20 px-2.5 py-0.5 rounded-full">02</span>
                         </div>
                         <div class="w-full h-36 sm:h-40 mb-4 rounded-2xl bg-gradient-to-b from-stone-50 to-stone-100/60 flex items-center justify-center overflow-hidden border border-stone-100 p-2">
-                            <img src="{{ asset('assets/img/IKON1.png') }}" alt="Penjemputan armada jemput" class="h-28 sm:h-32 w-auto object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300 pointer-events-none select-none" />
+                            <img src="{{ asset('assets/img/IKON1.png') }}" alt="Penjemputan armada jemput" class="h-28 sm:h-32 w-auto object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300 pointer-events-none select-none" loading="lazy" decoding="async" />
                         </div>
                         <h3 class="font-outfit text-lg font-bold text-[#292524] mb-2">Penjemputan ke Lokasi</h3>
                         <p class="text-xs sm:text-sm text-[#78716C] leading-relaxed">
@@ -310,7 +315,7 @@
                             <span class="text-xs font-bold text-[#cb3930] bg-[#FFB7B2]/20 px-2.5 py-0.5 rounded-full">03</span>
                         </div>
                         <div class="w-full h-36 sm:h-40 mb-4 rounded-2xl bg-gradient-to-b from-stone-50 to-stone-100/60 flex items-center justify-center overflow-hidden border border-stone-100 p-2">
-                            <img src="{{ asset('assets/img/IKON3.png') }}" alt="Cairkan poin dan manfaat" class="h-28 sm:h-32 w-auto object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300 pointer-events-none select-none" />
+                            <img src="{{ asset('assets/img/IKON3.png') }}" alt="Cairkan poin dan manfaat" class="h-28 sm:h-32 w-auto object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300 pointer-events-none select-none" loading="lazy" decoding="async" />
                         </div>
                         <h3 class="font-outfit text-lg font-bold text-[#292524] mb-2">Cairkan Poin & Manfaat</h3>
                         <p class="text-xs sm:text-sm text-[#78716C] leading-relaxed">
@@ -763,6 +768,8 @@
                             src="{{ asset('assets/img/IKON2.png') }}"
                             alt="Maskot Mengolah Botol Daur Ulang"
                             class="w-full h-auto drop-shadow-md group-hover:scale-105 transition-transform duration-500 select-none pointer-events-none"
+                            loading="lazy"
+                            decoding="async"
                         />
                         <div class="mt-4 p-3 rounded-2xl bg-stone-50 border border-stone-100">
                             <p class="text-xs font-bold text-stone-800">Biji Pelet Daur Ulang</p>
@@ -780,6 +787,8 @@
                             src="{{ asset('assets/img/IKON1.png') }}"
                             alt="Maskot Menyapu Sampah Pilahan"
                             class="w-full h-auto drop-shadow-md group-hover:scale-105 transition-transform duration-500 select-none pointer-events-none"
+                            loading="lazy"
+                            decoding="async"
                         />
                         <div class="mt-4 p-3 rounded-2xl bg-white border border-stone-100">
                             <p class="text-xs font-bold text-stone-800">Armada Ramah Lingkungan</p>
@@ -1006,6 +1015,8 @@
                             src="{{ asset('assets/img/IKON3.png') }}"
                             alt="Maskot Sahabat Daur Ulang dan Tetes Air"
                             class="w-full h-auto drop-shadow-md group-hover:scale-105 transition-transform duration-500 select-none pointer-events-none"
+                            loading="lazy"
+                            decoding="async"
                         />
                         <div class="mt-4 p-3 rounded-2xl bg-white border border-stone-100">
                             <p class="text-xs font-bold text-stone-800">Jaga Ekosistem Bumi</p>
@@ -1248,6 +1259,8 @@
                     src="{{ asset('assets/img/LOGO ORALA.png') }}"
                     alt="Logo Olara"
                     class="h-8 w-auto object-contain"
+                    loading="lazy"
+                    decoding="async"
                 />
                 <span class="text-[11px]">© 2026 PT Olara Ekosistem Digital. Seluruh hak cipta dilindungi.</span>
             </div>
@@ -1266,8 +1279,19 @@
 
     <!-- Interactive Scripts -->
     <script>
-        // 1. Initialize Lucide Icons
-        lucide.createIcons();
+        // 1. Initialize Lucide Icons safely once deferred script runs
+        (function () {
+            function renderLandingIcons() {
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', renderLandingIcons);
+            } else {
+                renderLandingIcons();
+            }
+        })();
 
         // 2. Character-by-character Heading Animation without splitting words mid-line
         function initHeadingAnimation() {

@@ -2,6 +2,10 @@
 
 @section('title', 'Lacak Penjemputan ' . $pickup->pickup_code . ' — OLARA')
 
+@push('styles')
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+@endpush
+
 @section('content')
 @php
     $isPaid = ($pickup->payment_status === 'paid' || (float) $pickup->total_fee == 0);
@@ -165,7 +169,7 @@
                 
                 @if($isPaid)
                     <div class="flex items-center gap-3.5">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80" alt="{{ $pickup->courier_name }}" class="w-14 h-14 rounded-2xl object-cover border border-gray-200" />
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80" alt="{{ $pickup->courier_name }}" loading="lazy" decoding="async" class="w-14 h-14 rounded-2xl object-cover border border-gray-200" />
                         <div>
                             <div class="flex items-center gap-1.5">
                                 <h5 class="text-base font-extrabold text-[#1B211E]">{{ $pickup->courier_name ?? 'Dedi Kurniawan' }}</h5>
@@ -267,6 +271,8 @@
 </div>
 
 @push('scripts')
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script defer type="text/javascript" src="{{ config('midtrans.snap_js') }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const isPaid = {{ $isPaid ? 'true' : 'false' }};

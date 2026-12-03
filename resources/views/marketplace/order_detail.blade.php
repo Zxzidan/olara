@@ -379,6 +379,8 @@
 
 </div>
 
+@push('scripts')
+<script defer type="text/javascript" src="{{ config('midtrans.snap_js') }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
 <script>
     const orderNumber = "{{ $order->order_number }}";
     const initialSnapToken = "{{ session('snap_token', $order->snap_token) }}";
@@ -450,4 +452,5 @@
         });
     @endif
 </script>
+@endpush
 @endsection

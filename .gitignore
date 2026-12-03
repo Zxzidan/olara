@@ -24,3 +24,12 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+/ai/.venv/
+/ai/datasets/raw/
+/ai/datasets/processed/
+/ai/models/checkpoints/
+/ai/models/tensorflow/
+/ai/models/tensorflowjs/
+**/__pycache__/
+*.pyc
+

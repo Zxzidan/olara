@@ -51,6 +51,7 @@
                             id="preview-avatar"
                             src="{{ $user->avatar_url ?? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&auto=format&fit=crop&q=80' }}" 
                             alt="{{ $user->name }}" 
+                            decoding="async"
                             class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-4 border-white dark:border-stone-900 shadow-md ring-2 ring-emerald-500/30"
                         />
                         <button 
@@ -169,7 +170,7 @@
                                     onclick="selectPresetAvatar('{{ $presetUrl }}')"
                                     class="w-12 h-12 rounded-full overflow-hidden border-2 border-transparent hover:border-emerald-500 focus:ring-2 focus:ring-emerald-500 shrink-0 transition transform hover:scale-105"
                                 >
-                                    <img src="{{ $presetUrl }}" alt="Avatar Preset" class="w-full h-full object-cover">
+                                    <img src="{{ $presetUrl }}" alt="Avatar Preset" loading="lazy" decoding="async" class="w-full h-full object-cover">
                                 </button>
                             @endforeach
                             <button 

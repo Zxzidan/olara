@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-03",
+  "policy": "Original Downloads directories are read-only sources. Do not modify, rename, move, or delete originals. Avoid redundant raw duplication until dataset subset approval.",
+  "sources": [
+    {
+      "id": "recycling_dataset",
+      "display_name": "Recycling Dataset (Garbage-Dataset / NawanolT)",
+      "source_path": "C:\\Users\\Thinkpad\\Downloads\\Recycling dataset",
+      "local_raw_mirror": "ai/datasets/raw/recycling-dataset/",
+      "mirror_status": "POINTER_ONLY_NOT_COPIED",
+      "readme_path": "C:\\Users\\Thinkpad\\Downloads\\Recycling dataset\\README.md",
+      "upstream_repo": "https://github.com/NawanolT/Garbage-Dataset",
+      "citation": "N. Theera-Ampornpunt, P. Treepong, P. Jannu, and A. Sritongkul, 'Sustainable Waste Management Through Deep Learning: A Knowledge Distillation Framework for Real-Time Garbage Classification,' Sustainability, vol. 18, no. 13, Art. no. 6392, Jun. 2026, doi: 10.3390/su18136392"
+    },
+    {
+      "id": "new_trash",
+      "display_name": "New Trash Classification (new-dataset-trash-type-v2)",
+      "source_path": "C:\\Users\\Thinkpad\\Downloads\\New Trash",
+      "local_raw_mirror": "ai/datasets/raw/new-trash/",
+      "mirror_status": "POINTER_ONLY_NOT_COPIED",
+      "readme_path": "C:\\Users\\Thinkpad\\Downloads\\New Trash\\new-dataset-trash-type-v2\\README.md",
+      "upstream_repo": "Unattributed local compilation (contains mostafaabla, RealWaste, TrashNet, and aug_* samples)",
+      "citation": null
+    },
+    {
+      "id": "trash_net",
+      "display_name": "TrashNet (dataset-resized)",
+      "source_path": "C:\\Users\\Thinkpad\\Downloads\\Trash Net",
+      "local_raw_mirror": "ai/datasets/raw/trashnet/",
+      "mirror_status": "POINTER_ONLY_NOT_COPIED",
+      "readme_path": null,
+      "upstream_repo": "https://github.com/garythung/trashnet",
+      "citation": "Gary Thung & Mindy Yang, TrashNet (MIT License)"
+    }
+  ]
+}

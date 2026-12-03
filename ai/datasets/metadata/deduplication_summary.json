@@ -1,0 +1,241 @@
+{
+  "input_validated_count": 4817,
+  "sha256_cross_class_conflict_clusters": 3,
+  "sha256_cross_class_conflict_details": [
+    {
+      "sha256": "81546d1362d75fc6",
+      "classes": [
+        "glass",
+        "metal"
+      ],
+      "files": [
+        "trash_net/glass/glass115.jpg",
+        "trash_net/metal/metal91.jpg"
+      ]
+    },
+    {
+      "sha256": "c41b99aec8a3257c",
+      "classes": [
+        "glass",
+        "plastic"
+      ],
+      "files": [
+        "trash_net/glass/glass176.jpg",
+        "trash_net/plastic/plastic152.jpg"
+      ]
+    },
+    {
+      "sha256": "e971f4f8f50e960e",
+      "classes": [
+        "glass",
+        "plastic"
+      ],
+      "files": [
+        "trash_net/glass/glass389.jpg",
+        "trash_net/plastic/plastic332.jpg"
+      ]
+    }
+  ],
+  "sha256_same_class_duplicates_removed": 0,
+  "perceptual_cross_class_conflicts_removed": 96,
+  "perceptual_cross_class_conflict_samples": [
+    {
+      "phash_dist": 30,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard110.jpg",
+      "b": "paper:paper277.jpg"
+    },
+    {
+      "phash_dist": 28,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard110.jpg",
+      "b": "paper:paper444.jpg"
+    },
+    {
+      "phash_dist": 24,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard110.jpg",
+      "b": "paper:paper54.jpg"
+    },
+    {
+      "phash_dist": 20,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard151.jpg",
+      "b": "glass:glass155.jpg"
+    },
+    {
+      "phash_dist": 22,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard151.jpg",
+      "b": "plastic:plastic256.jpg"
+    },
+    {
+      "phash_dist": 22,
+      "dhash_dist": 3,
+      "a": "cardboard:cardboard151.jpg",
+      "b": "plastic:plastic348.jpg"
+    },
+    {
+      "phash_dist": 26,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard151.jpg",
+      "b": "glass:Glass_346.jpg"
+    },
+    {
+      "phash_dist": 34,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard2.jpg",
+      "b": "glass:glass147.jpg"
+    },
+    {
+      "phash_dist": 30,
+      "dhash_dist": 3,
+      "a": "cardboard:cardboard2.jpg",
+      "b": "paper:paper110.jpg"
+    },
+    {
+      "phash_dist": 32,
+      "dhash_dist": 2,
+      "a": "cardboard:cardboard2.jpg",
+      "b": "paper:paper132.jpg"
+    },
+    {
+      "phash_dist": 26,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard2.jpg",
+      "b": "paper:paper361.jpg"
+    },
+    {
+      "phash_dist": 30,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard2.jpg",
+      "b": "paper:paper383.jpg"
+    },
+    {
+      "phash_dist": 28,
+      "dhash_dist": 3,
+      "a": "cardboard:cardboard2.jpg",
+      "b": "paper:paper385.jpg"
+    },
+    {
+      "phash_dist": 26,
+      "dhash_dist": 3,
+      "a": "cardboard:cardboard2.jpg",
+      "b": "paper:paper50.jpg"
+    },
+    {
+      "phash_dist": 34,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard2.jpg",
+      "b": "paper:paper582.jpg"
+    },
+    {
+      "phash_dist": 30,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard208.jpg",
+      "b": "paper:paper110.jpg"
+    },
+    {
+      "phash_dist": 24,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard208.jpg",
+      "b": "paper:paper151.jpg"
+    },
+    {
+      "phash_dist": 28,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard208.jpg",
+      "b": "paper:paper385.jpg"
+    },
+    {
+      "phash_dist": 24,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard208.jpg",
+      "b": "paper:paper50.jpg"
+    },
+    {
+      "phash_dist": 24,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard208.jpg",
+      "b": "residual_trash:Miscellaneous Trash_281.jpg"
+    },
+    {
+      "phash_dist": 30,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard221.jpg",
+      "b": "glass:glass183.jpg"
+    },
+    {
+      "phash_dist": 30,
+      "dhash_dist": 1,
+      "a": "cardboard:cardboard221.jpg",
+      "b": "paper:paper110.jpg"
+    },
+    {
+      "phash_dist": 34,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard221.jpg",
+      "b": "paper:paper119.jpg"
+    },
+    {
+      "phash_dist": 22,
+      "dhash_dist": 3,
+      "a": "cardboard:cardboard221.jpg",
+      "b": "paper:paper239.jpg"
+    },
+    {
+      "phash_dist": 30,
+      "dhash_dist": 3,
+      "a": "cardboard:cardboard221.jpg",
+      "b": "paper:paper277.jpg"
+    },
+    {
+      "phash_dist": 34,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard221.jpg",
+      "b": "paper:paper361.jpg"
+    },
+    {
+      "phash_dist": 30,
+      "dhash_dist": 4,
+      "a": "cardboard:cardboard221.jpg",
+      "b": "paper:paper383.jpg"
+    },
+    {
+      "phash_dist": 34,
+      "dhash_dist": 1,
+      "a": "cardboard:cardboard221.jpg",
+      "b": "paper:paper385.jpg"
+    },
+    {
+      "phash_dist": 26,
+      "dhash_dist": 3,
+      "a": "cardboard:cardboard221.jpg",
+      "b": "paper:paper444.jpg"
+    },
+    {
+      "phash_dist": 30,
+      "dhash_dist": 3,
+      "a": "cardboard:cardboard221.jpg",
+      "b": "paper:paper493.jpg"
+    }
+  ],
+  "same_class_exact_perceptual_clones_removed": 0,
+  "final_clean_count": 4715,
+  "total_unique_groups": 4537,
+  "multi_item_near_duplicate_groups": 83,
+  "same_class_near_duplicate_links": 259,
+  "final_counts_by_class": {
+    "cardboard": 691,
+    "glass": 622,
+    "metal": 870,
+    "organic": 360,
+    "paper": 863,
+    "plastic": 939,
+    "residual_trash": 370
+  },
+  "final_counts_by_source": {
+    "realwaste_subset": 2279,
+    "trash_net": 2436
+  }
+}

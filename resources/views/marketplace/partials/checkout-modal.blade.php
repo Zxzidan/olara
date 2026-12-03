@@ -97,10 +97,12 @@
 </div>
 @endauth
 
+@auth
 @pushOnce('head')
     <!-- Midtrans Snap JS SDK -->
-    <script type="text/javascript" src="{{ config('midtrans.snap_js') }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
+    <script defer type="text/javascript" src="{{ config('midtrans.snap_js') }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
 @endPushOnce
+@endauth
 
 @pushOnce('scripts')
 <script>

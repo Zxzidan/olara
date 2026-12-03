@@ -1,0 +1,455 @@
+{
+  "target_mode": "rendered_blade_static_harness",
+  "live_herd_available": false,
+  "scan_url": "rendered_blade_static_harness",
+  "desktop": {
+    "viewport": "1280x800",
+    "nav_plus_model_ready_ms": 51960.71,
+    "init_debug_state": {
+      "activeEngineMode": "custom",
+      "modelVersion": "olara-waste-v1.0.0-option-a",
+      "tensorCount": 376,
+      "isInferring": false
+    },
+    "version_pill": "olara-waste-v1.0.0-option-a",
+    "dropdown_material_count": 54,
+    "tensors_before": 376,
+    "tensors_after_13_inferences": 376,
+    "tensor_delta": 0,
+    "console_errors": [
+      "Executing inline script violates the following Content Security Policy directive 'script-src 'self' https://snap-assets.sandbox.midtrans.com https://api.sandbox.midtrans.com https://pay.google.com https://gwk.gopayapi.com/sdk/stable/gp-container.min.js https://www.googletagmanager.com https://o.alicdn.com https://g.alicdn.com'. Either the 'unsafe-inline' keyword, a hash ('sha256-DueWcbxgRVJl6J5x2OBGlMjJ0RI9aTrwDoqaA4GHDhs='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+    ],
+    "page_errors": [],
+    "scenarios": {
+      "cardboard": {
+        "debug": {
+          "activeEngineMode": "custom",
+          "modelVersion": "olara-waste-v1.0.0-option-a",
+          "tensorCount": 376,
+          "isInferring": false
+        },
+        "title": "Kardus",
+        "category": "Kategori: Kertas \u2022 Standar Harga Resmi OLARA (olara-waste-v1.0.0-option-a)",
+        "badge": "93%",
+        "hudTag": "Kardus",
+        "hudConf": "CONF: 93%",
+        "advisoryVisible": true,
+        "advisoryText": "Terdeteksi Otomatis (Kardus / Karton)Prediksi confidence tinggi (>= 70%). Harap tetap cek kesesuaian material fisik sebelum menyimpan (model belum mengenali kain/e-waste).",
+        "confirmPanelVisible": false,
+        "confirmOptionsCount": 0,
+        "formMaterialId": "1",
+        "formMaterialName": "Kardus",
+        "actionDisabled": false,
+        "priceText": "Rp 1.000 / kg",
+        "totalText": "Rp 5.000",
+        "ui_elapsed_ms": 1673.55
+      },
+      "paper": {
+        "debug": {
+          "activeEngineMode": "custom",
+          "modelVersion": "olara-waste-v1.0.0-option-a",
+          "tensorCount": 376,
+          "isInferring": false
+        },
+        "title": "Kandidat Famili: Kertas (HVS / Duplek / Koran / Buku)",
+        "category": "Memerlukan konfirmasi sub-material resmi OLARA (75%).",
+        "badge": "75% (Perlu Konfirmasi)",
+        "hudTag": "Kertas (HVS / Duplek / Koran / Buku)",
+        "hudConf": "CONF: 75%",
+        "advisoryVisible": true,
+        "advisoryText": "Konfirmasi Diperlukan (Material Hierarkis & Batas OOD)Confidence tinggi menandakan kemiripan famili material, bukan jaminan mutlak (mis. tekstil/kertas tebal dapat terlihat mirip). Pastikan sub-material sesuai barang fisik Anda.",
+        "confirmPanelVisible": true,
+        "confirmOptionsCount": 4,
+        "formMaterialId": "",
+        "formMaterialName": "",
+        "actionDisabled": true,
+        "priceText": "Pilih sub-material",
+        "totalText": "Rp \u2014",
+        "ui_elapsed_ms": 893.94,
+        "after_confirm": {
+          "formMaterialId": "3",
+          "formMaterialName": "Arsip (HVS) Putih",
+          "actionDisabledAfterClick": false,
+          "totalAfterClick": "Rp 5.000"
+        }
+      },
+      "plastic": {
+        "debug": {
+          "activeEngineMode": "custom",
+          "modelVersion": "olara-waste-v1.0.0-option-a",
+          "tensorCount": 376,
+          "isInferring": false
+        },
+        "title": "Kandidat Famili: Plastik (PET / Campur / Kemasan / Gelas PP)",
+        "category": "Memerlukan konfirmasi sub-material resmi OLARA (97%).",
+        "badge": "97% (Perlu Konfirmasi)",
+        "hudTag": "Plastik (PET / Campur / Kemasan / Gelas PP)",
+        "hudConf": "CONF: 97%",
+        "advisoryVisible": true,
+        "advisoryText": "Konfirmasi Diperlukan (Material Hierarkis & Batas OOD)Confidence tinggi menandakan kemiripan famili material, bukan jaminan mutlak (mis. tekstil/kertas tebal dapat terlihat mirip). Pastikan sub-material sesuai barang fisik Anda.",
+        "confirmPanelVisible": true,
+        "confirmOptionsCount": 5,
+        "formMaterialId": "",
+        "formMaterialName": "",
+        "actionDisabled": true,
+        "priceText": "Pilih sub-material",
+        "totalText": "Rp \u2014",
+        "ui_elapsed_ms": 456.75,
+        "after_confirm": {
+          "formMaterialId": "13",
+          "formMaterialName": "Pet Bening",
+          "actionDisabledAfterClick": false,
+          "totalAfterClick": "Rp 15.000"
+        }
+      },
+      "glass": {
+        "debug": {
+          "activeEngineMode": "custom",
+          "modelVersion": "olara-waste-v1.0.0-option-a",
+          "tensorCount": 376,
+          "isInferring": false
+        },
+        "title": "Beling / Kaca",
+        "category": "Kategori: Kaca \u2022 Standar Harga Resmi OLARA (olara-waste-v1.0.0-option-a)",
+        "badge": "100%",
+        "hudTag": "Beling / Kaca",
+        "hudConf": "CONF: 100%",
+        "advisoryVisible": true,
+        "advisoryText": "Terdeteksi Otomatis (Kaca / Beling)Prediksi confidence tinggi (>= 70%). Harap tetap cek kesesuaian material fisik sebelum menyimpan (model belum mengenali kain/e-waste).",
+        "confirmPanelVisible": false,
+        "confirmOptionsCount": 5,
+        "formMaterialId": "24",
+        "formMaterialName": "Beling / Kaca",
+        "actionDisabled": false,
+        "priceText": "Rp 150 / kg",
+        "totalText": "Rp 750",
+        "ui_elapsed_ms": 421.23
+      },
+      "metal": {
+        "debug": {
+          "activeEngineMode": "custom",
+          "modelVersion": "olara-waste-v1.0.0-option-a",
+          "tensorCount": 376,
+          "isInferring": false
+        },
+        "title": "Kandidat Famili: Logam (Kaleng / Besi / Aluminium)",
+        "category": "Memerlukan konfirmasi sub-material resmi OLARA (98%).",
+        "badge": "98% (Perlu Konfirmasi)",
+        "hudTag": "Logam (Kaleng / Besi / Aluminium)",
+        "hudConf": "CONF: 98%",
+        "advisoryVisible": true,
+        "advisoryText": "Konfirmasi Diperlukan (Material Hierarkis & Batas OOD)Confidence tinggi menandakan kemiripan famili material, bukan jaminan mutlak (mis. tekstil/kertas tebal dapat terlihat mirip). Pastikan sub-material sesuai barang fisik Anda.",
+        "confirmPanelVisible": true,
+        "confirmOptionsCount": 4,
+        "formMaterialId": "",
+        "formMaterialName": "",
+        "actionDisabled": true,
+        "priceText": "Pilih sub-material",
+        "totalText": "Rp \u2014",
+        "ui_elapsed_ms": 338.69,
+        "after_confirm": {
+          "formMaterialId": "9",
+          "formMaterialName": "Alma Kaleng",
+          "actionDisabledAfterClick": false,
+          "totalAfterClick": "Rp 35.000"
+        }
+      },
+      "organic": {
+        "debug": {
+          "activeEngineMode": "custom",
+          "modelVersion": "olara-waste-v1.0.0-option-a",
+          "tensorCount": 376,
+          "isInferring": false
+        },
+        "title": "Sampah Organik (Non-Daur Ulang Anorganik)",
+        "category": "Sampah organik tidak memiliki kategori beli terpisah di OLARA (konfirmasi ke Sampah Campur atau pilih manual).",
+        "badge": "98% (Organik)",
+        "hudTag": "Sampah Organik (Non-Daur Ulang Anorganik)",
+        "hudConf": "CONF: 98%",
+        "advisoryVisible": true,
+        "advisoryText": "Terdeteksi Sampah OrganikOLARA AI v1 belum memisahkan komoditas buyback spesifik dari organik/residu. Konfirmasi manual diperlukan sebelum menyimpan.",
+        "confirmPanelVisible": true,
+        "confirmOptionsCount": 1,
+        "formMaterialId": "",
+        "formMaterialName": "",
+        "actionDisabled": true,
+        "priceText": "Konfirmasi tujuan",
+        "totalText": "Rp \u2014",
+        "ui_elapsed_ms": 406.21,
+        "after_confirm": {
+          "formMaterialId": "56",
+          "formMaterialName": "Sampah Campur",
+          "actionDisabledAfterClick": false,
+          "totalAfterClick": "Rp 12.500"
+        }
+      },
+      "residual_trash": {
+        "debug": {
+          "activeEngineMode": "custom",
+          "modelVersion": "olara-waste-v1.0.0-option-a",
+          "tensorCount": 376,
+          "isInferring": false
+        },
+        "title": "Dugaan Awal: Sampah Campur / Residu",
+        "category": "Confidence sedang (50%). Harap verifikasi dari opsi di bawah.",
+        "badge": "50% (Sedang \u2014 Verifikasi)",
+        "hudTag": "Dugaan: Sampah Campur / Residu",
+        "hudConf": "CONF: 50%",
+        "advisoryVisible": true,
+        "advisoryText": "Confidence Sedang \u2014 Mohon KonfirmasiObjek mungkin kurang jelas, tertutup bayangan, atau berbeda sudut dari data latih. Pilih material yang sesuai secara eksplisit.",
+        "confirmPanelVisible": true,
+        "confirmOptionsCount": 10,
+        "formMaterialId": "",
+        "formMaterialName": "",
+        "actionDisabled": true,
+        "priceText": "Menunggu pilihan",
+        "totalText": "Rp \u2014",
+        "ui_elapsed_ms": 352.94,
+        "after_confirm": {
+          "formMaterialId": "56",
+          "formMaterialName": "Sampah Campur",
+          "actionDisabledAfterClick": false,
+          "totalAfterClick": "Rp 12.500"
+        }
+      },
+      "ood_textile": {
+        "debug": {
+          "activeEngineMode": "custom",
+          "modelVersion": "olara-waste-v1.0.0-option-a",
+          "tensorCount": 376,
+          "isInferring": false
+        },
+        "title": "Sampah Organik (Non-Daur Ulang Anorganik)",
+        "category": "Sampah organik tidak memiliki kategori beli terpisah di OLARA (konfirmasi ke Sampah Campur atau pilih manual).",
+        "badge": "84% (Organik)",
+        "hudTag": "Sampah Organik (Non-Daur Ulang Anorganik)",
+        "hudConf": "CONF: 84%",
+        "advisoryVisible": true,
+        "advisoryText": "Terdeteksi Sampah OrganikOLARA AI v1 belum memisahkan komoditas buyback spesifik dari organik/residu. Konfirmasi manual diperlukan sebelum menyimpan.",
+        "confirmPanelVisible": true,
+        "confirmOptionsCount": 1,
+        "formMaterialId": "",
+        "formMaterialName": "",
+        "actionDisabled": true,
+        "priceText": "Konfirmasi tujuan",
+        "totalText": "Rp \u2014",
+        "ui_elapsed_ms": 449.44,
+        "after_confirm": {
+          "formMaterialId": "56",
+          "formMaterialName": "Sampah Campur",
+          "actionDisabledAfterClick": false,
+          "totalAfterClick": "Rp 12.500"
+        }
+      },
+      "non_waste_synthetic": {
+        "debug": {
+          "activeEngineMode": "custom",
+          "modelVersion": "olara-waste-v1.0.0-option-a",
+          "tensorCount": 376,
+          "isInferring": false
+        },
+        "title": "Belum Teridentifikasi Otomatis",
+        "category": "Keyakinan model rendah (< 45%) atau objek berada di luar cakupan 7 kelas AI.",
+        "badge": "43% (Rendah \u2014 Abstain)",
+        "hudTag": "Tidak Dikenal / Pilih Manual",
+        "hudConf": "CONF: 43%",
+        "advisoryVisible": true,
+        "advisoryText": "Material Tidak Dapat Dipastikan Secara OtomatisAI tidak memaksakan prediksi jika keyakinan < 45%. Jika ini kain/tekstil, elektronik, minyak jelantah, atau objek non-sampah, pilih manual di dropdown atau ambil foto ulang.",
+        "confirmPanelVisible": false,
+        "confirmOptionsCount": 1,
+        "formMaterialId": "",
+        "formMaterialName": "",
+        "actionDisabled": true,
+        "priceText": "Rp \u2014 / kg",
+        "totalText": "Rp \u2014",
+        "ui_elapsed_ms": 364.97
+      },
+      "low_light_cardboard": {
+        "debug": {
+          "activeEngineMode": "custom",
+          "modelVersion": "olara-waste-v1.0.0-option-a",
+          "tensorCount": 376,
+          "isInferring": false
+        },
+        "title": "Dugaan Awal: Sampah Campur / Residu",
+        "category": "Confidence sedang (48%). Harap verifikasi dari opsi di bawah.",
+        "badge": "48% (Sedang \u2014 Verifikasi)",
+        "hudTag": "Dugaan: Sampah Campur / Residu",
+        "hudConf": "CONF: 48%",
+        "advisoryVisible": true,
+        "advisoryText": "Kualitas Citra Kurang OptimalTerdeteksi gambar tampak blur. Pertimbangkan foto ulang di tempat terang jika kandidat kurang tepat.",
+        "confirmPanelVisible": true,
+        "confirmOptionsCount": 7,
+        "formMaterialId": "",
+        "formMaterialName": "",
+        "actionDisabled": true,
+        "priceText": "Menunggu pilihan",
+        "totalText": "Rp \u2014",
+        "ui_elapsed_ms": 313.3,
+        "after_confirm": {
+          "formMaterialId": "56",
+          "formMaterialName": "Sampah Campur",
+          "actionDisabledAfterClick": false,
+          "totalAfterClick": "Rp 12.500"
+        }
+      },
+      "blurred_plastic": {
+        "debug": {
+          "activeEngineMode": "custom",
+          "modelVersion": "olara-waste-v1.0.0-option-a",
+          "tensorCount": 376,
+          "isInferring": false
+        },
+        "title": "Kandidat Famili: Plastik (PET / Campur / Kemasan / Gelas PP)",
+        "category": "Memerlukan konfirmasi sub-material resmi OLARA (79%).",
+        "badge": "79% (Perlu Konfirmasi)",
+        "hudTag": "Plastik (PET / Campur / Kemasan / Gelas PP)",
+        "hudConf": "CONF: 79%",
+        "advisoryVisible": true,
+        "advisoryText": "Kualitas Citra Kurang OptimalTerdeteksi gambar tampak blur. Pertimbangkan foto ulang di tempat terang jika kandidat kurang tepat.",
+        "confirmPanelVisible": true,
+        "confirmOptionsCount": 5,
+        "formMaterialId": "",
+        "formMaterialName": "",
+        "actionDisabled": true,
+        "priceText": "Pilih sub-material",
+        "totalText": "Rp \u2014",
+        "ui_elapsed_ms": 386.19,
+        "after_confirm": {
+          "formMaterialId": "13",
+          "formMaterialName": "Pet Bening",
+          "actionDisabledAfterClick": false,
+          "totalAfterClick": "Rp 15.000"
+        }
+      },
+      "dark_bg_metal": {
+        "debug": {
+          "activeEngineMode": "custom",
+          "modelVersion": "olara-waste-v1.0.0-option-a",
+          "tensorCount": 376,
+          "isInferring": false
+        },
+        "title": "Dugaan Awal: Sampah Campur / Residu",
+        "category": "Confidence sedang (50%). Harap verifikasi dari opsi di bawah.",
+        "badge": "50% (Sedang \u2014 Verifikasi)",
+        "hudTag": "Dugaan: Sampah Campur / Residu",
+        "hudConf": "CONF: 50%",
+        "advisoryVisible": true,
+        "advisoryText": "Peringatan Objek Non-Sampah (tv)COCO-SSD mendeteksi objek non-sampah (tv, 61%). Pastikan kamera mengarah ke sampah material yang valid.",
+        "confirmPanelVisible": true,
+        "confirmOptionsCount": 6,
+        "formMaterialId": "",
+        "formMaterialName": "",
+        "actionDisabled": true,
+        "priceText": "Menunggu pilihan",
+        "totalText": "Rp \u2014",
+        "ui_elapsed_ms": 1165.89,
+        "after_confirm": {
+          "formMaterialId": "56",
+          "formMaterialName": "Sampah Campur",
+          "actionDisabledAfterClick": false,
+          "totalAfterClick": "Rp 12.500"
+        }
+      },
+      "multi_object_collage": {
+        "debug": {
+          "activeEngineMode": "custom",
+          "modelVersion": "olara-waste-v1.0.0-option-a",
+          "tensorCount": 376,
+          "isInferring": false
+        },
+        "title": "Belum Teridentifikasi Otomatis",
+        "category": "Keyakinan model rendah (< 45%) atau objek berada di luar cakupan 7 kelas AI.",
+        "badge": "34% (Rendah \u2014 Abstain)",
+        "hudTag": "Tidak Dikenal / Pilih Manual",
+        "hudConf": "CONF: 34%",
+        "advisoryVisible": true,
+        "advisoryText": "Material Tidak Dapat Dipastikan Secara OtomatisAI tidak memaksakan prediksi jika keyakinan < 45%. Jika ini kain/tekstil, elektronik, minyak jelantah, atau objek non-sampah, pilih manual di dropdown atau ambil foto ulang.",
+        "confirmPanelVisible": false,
+        "confirmOptionsCount": 6,
+        "formMaterialId": "",
+        "formMaterialName": "",
+        "actionDisabled": true,
+        "priceText": "Rp \u2014 / kg",
+        "totalText": "Rp \u2014",
+        "ui_elapsed_ms": 1674.88
+      }
+    },
+    "spoofed_upload_rejection": {
+      "advisoryVisible": true,
+      "advisoryText": "File DitolakSignature biner file tidak cocok dengan JPEG, PNG, atau WebP yang sah."
+    }
+  },
+  "mobile": {
+    "viewport": "390x844",
+    "init_debug_state": {
+      "activeEngineMode": "custom",
+      "modelVersion": "olara-waste-v1.0.0-option-a",
+      "tensorCount": 376,
+      "isInferring": false
+    },
+    "layout": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowX": false
+    },
+    "cardboard_upload": {
+      "debug": {
+        "activeEngineMode": "custom",
+        "modelVersion": "olara-waste-v1.0.0-option-a",
+        "tensorCount": 376,
+        "isInferring": false
+      },
+      "title": "Kardus",
+      "category": "Kategori: Kertas \u2022 Standar Harga Resmi OLARA (olara-waste-v1.0.0-option-a)",
+      "badge": "93%",
+      "hudTag": "Kardus",
+      "hudConf": "CONF: 93%",
+      "advisoryVisible": true,
+      "advisoryText": "Terdeteksi Otomatis (Kardus / Karton)Prediksi confidence tinggi (>= 70%). Harap tetap cek kesesuaian material fisik sebelum menyimpan (model belum mengenali kain/e-waste).",
+      "confirmPanelVisible": false,
+      "confirmOptionsCount": 0,
+      "formMaterialId": "1",
+      "formMaterialName": "Kardus",
+      "actionDisabled": false,
+      "priceText": "Rp 1.000 / kg",
+      "totalText": "Rp 5.000",
+      "ui_elapsed_ms": 427.41
+    }
+  },
+  "fallback_simulation": {
+    "init_debug_state": {
+      "activeEngineMode": "legacy",
+      "modelVersion": "olara-waste-v1.0.0-option-a",
+      "tensorCount": 310,
+      "isInferring": false
+    },
+    "ui": {
+      "statusBadge": "Mode Alternatif (Legacy)",
+      "advisoryText": "Menggunakan Metode Alternatif (Legacy)Model kustom gagal dimuat (Request to /models/olara-waste-model/model.json failed with status code 500. Please verify this URL points to the model JSON of the model to load.). Menggunakan metode alternatif Legacy."
+    },
+    "cardboard_upload": {
+      "debug": {
+        "activeEngineMode": "legacy",
+        "modelVersion": "olara-waste-v1.0.0-option-a",
+        "tensorCount": 310,
+        "isInferring": false
+      },
+      "title": "Kardus",
+      "category": "Kategori: Kertas \u2022 Standar Harga Resmi OLARA (Fallback Legacy)",
+      "badge": "30%",
+      "hudTag": "Kardus",
+      "hudConf": "CONF: 30%",
+      "advisoryVisible": true,
+      "advisoryText": "Menggunakan Metode Alternatif (Legacy)Model kustom gagal dimuat (Request to /models/olara-waste-model/model.json failed with status code 500. Please verify this URL points to the model JSON of the model to load.). Menggunakan metode alternatif Legacy.",
+      "confirmPanelVisible": false,
+      "confirmOptionsCount": 0,
+      "formMaterialId": "1",
+      "formMaterialName": "Kardus",
+      "actionDisabled": false,
+      "priceText": "Rp 1.000 / kg",
+      "totalText": "Rp 5.000",
+      "ui_elapsed_ms": 1067.81
+    }
+  }
+}

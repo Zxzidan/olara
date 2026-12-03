@@ -39,7 +39,9 @@ Route::middleware('auth')->group(function () {
 
     // AI Waste Recognition Camera
     Route::get('/scan', [AiScannerController::class, 'index'])->name('scanner.index');
-    Route::post('/scan/save', [AiScannerController::class, 'saveAnalysis'])->name('scanner.save');
+    Route::post('/scan/save', [AiScannerController::class, 'saveAnalysis'])
+        ->middleware('throttle:30,1')
+        ->name('scanner.save');
 
     // On-Demand Pickup Service
     Route::get('/pickup', [PickupController::class, 'index'])->name('pickup.index');

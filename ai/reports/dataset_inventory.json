@@ -1,0 +1,764 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-03T06:58:17Z",
+  "inspection_duration_sec": 72.05,
+  "disk_c_summary": {
+    "total_gb": 237.83,
+    "free_gb": 103.3,
+    "total_raw_datasets_mb": 578.34
+  },
+  "total_images_across_all_datasets": 26615,
+  "datasets": {
+    "recycling_dataset": {
+      "display_name": "Recycling Dataset (NawanolT/Garbage-Dataset)",
+      "source_path": "C:\\Users\\Thinkpad\\Downloads\\Recycling dataset",
+      "upstream_repo": "https://github.com/NawanolT/Garbage-Dataset",
+      "license_summary": "GitHub repository licensed under MIT; README states images originate from 12 public datasets, social media platforms, and original author photos.",
+      "commercial_status": "REVIEW_REQUIRED_MIXED_PROVENANCE",
+      "exists": true,
+      "top_level_entries": [
+        "README.md",
+        "test",
+        "train",
+        "val"
+      ],
+      "total_files": 15682,
+      "total_image_files": 15681,
+      "total_size_mb": 146.5,
+      "extensions": {
+        ".md": 1,
+        ".jpg": 15681
+      },
+      "non_image_files": [
+        {
+          "rel_path": "README.md",
+          "size_bytes": 1090
+        }
+      ],
+      "has_annotation_files": false,
+      "annotation_format": "pre_split_train_val_test_folder_per_class",
+      "class_count": 13,
+      "class_counts": {
+        "Appliance": 875,
+        "Cardboard": 822,
+        "Construction-Metal": 257,
+        "Construction-Nonmetal": 208,
+        "Foam": 1283,
+        "Food": 879,
+        "Glass": 926,
+        "Metal": 1093,
+        "Other": 558,
+        "Paper-Milk_Carton": 243,
+        "Paper-Other": 788,
+        "Paper-White": 607,
+        "Plastic": 7142
+      },
+      "split_class_counts": {
+        "test": {
+          "Appliance": 175,
+          "Cardboard": 164,
+          "Construction-Metal": 51,
+          "Construction-Nonmetal": 42,
+          "Foam": 257,
+          "Food": 176,
+          "Glass": 185,
+          "Metal": 219,
+          "Other": 112,
+          "Paper-Milk_Carton": 49,
+          "Paper-Other": 158,
+          "Paper-White": 121,
+          "Plastic": 1428
+        },
+        "train": {
+          "Appliance": 569,
+          "Cardboard": 534,
+          "Construction-Metal": 167,
+          "Construction-Nonmetal": 135,
+          "Foam": 834,
+          "Food": 571,
+          "Glass": 602,
+          "Metal": 710,
+          "Other": 363,
+          "Paper-Milk_Carton": 158,
+          "Paper-Other": 512,
+          "Paper-White": 395,
+          "Plastic": 4642
+        },
+        "val": {
+          "Appliance": 131,
+          "Cardboard": 124,
+          "Construction-Metal": 39,
+          "Construction-Nonmetal": 31,
+          "Foam": 192,
+          "Food": 132,
+          "Glass": 139,
+          "Metal": 164,
+          "Other": 83,
+          "Paper-Milk_Carton": 36,
+          "Paper-Other": 118,
+          "Paper-White": 91,
+          "Plastic": 1072
+        }
+      },
+      "corrupted_count": 0,
+      "corrupted_samples": [],
+      "pil_formats": {
+        "JPEG": 15681
+      },
+      "color_modes": {
+        "RGB": 15681
+      },
+      "dimensions_summary": {
+        "min_width": 224,
+        "median_width": 224,
+        "max_width": 224,
+        "min_height": 224,
+        "median_height": 224,
+        "max_height": 224,
+        "top_10_dimensions": [
+          {
+            "width": 224,
+            "height": 224,
+            "count": 15681
+          }
+        ]
+      },
+      "file_size_kb_summary": {
+        "min_kb": 2.68,
+        "median_kb": 9.17,
+        "mean_kb": 9.57,
+        "max_kb": 26.85
+      },
+      "within_dataset_duplicates": {
+        "exact_sha256_clusters": 16,
+        "exact_sha256_extra_copies": 16,
+        "exact_dhash_clusters": 24,
+        "exact_dhash_extra_copies": 31,
+        "cross_class_exact_conflicts": [],
+        "cross_class_exact_conflict_count": 0,
+        "cross_class_dhash_conflict_count": 2
+      },
+      "readme_excerpt": "# Garbage-Dataset\nDataset of garbage images for the garbage classification task\n\nThis dataset contains 15,681 images of solid waste categorized into 13 classes by recycling and disposal pathway. Dataset sources include public datasets, social media platforms, and original photographs taken by the authors.\n\n## Citation\nIf you use this dataset in your work, please appropriately cite our work.\n\nN. Theera-Ampornpunt, P. Treepong, P. Jannu, and A. Sritongkul, \"Sustainable Waste Management Through Deep Learning: A Knowledge Distillation Framework for Real-Time Garbage Classification,\" Sustainability, vol. 18, no. 13, Jun. 2026, Art. no. 6392, doi: 10.3390/su18136392.\n\n```\n@article{theera2026sustainable,\n  title={Sustainable Waste Management Through Deep Learning: A Knowledge Distillation Framework for Real-Time Garbage Classification},\n  author={Theera-Ampornpunt, Nawanol and Treepong, Panisa and Jannu, Panuwat and Sritongkul, Apimet},\n  journal={Sustainability},\n  volume={18},\n  number={13},\n  year={2026},\n  publisher={MDPI},\n  doi={10.3390/su18136392}\n}\n```"
+    },
+    "new_trash": {
+      "display_name": "New Trash Classification (new-dataset-trash-type-v2)",
+      "source_path": "C:\\Users\\Thinkpad\\Downloads\\New Trash",
+      "upstream_repo": "Unattributed local compilation (contains mostafaabla, RealWaste, TrashNet, and aug_* files)",
+      "license_summary": "No LICENSE file in local folder. Contains non-commercial web-scraped mostafaabla images (clothes, shoes, glass, biological, battery), RealWaste-prefixed items, TrashNet-style items, and 494 aug_* pre-augmented files.",
+      "commercial_status": "CONTAINS_NON_COMMERCIAL_AND_AUGMENTED_LEAKAGE",
+      "exists": true,
+      "top_level_entries": [
+        "new-dataset-trash-type-v2"
+      ],
+      "total_files": 8408,
+      "total_image_files": 8407,
+      "total_size_mb": 390.56,
+      "extensions": {
+        ".md": 1,
+        ".jpg": 7913,
+        ".jpeg": 494
+      },
+      "non_image_files": [
+        {
+          "rel_path": "new-dataset-trash-type-v2/README.md",
+          "size_bytes": 750
+        }
+      ],
+      "has_annotation_files": false,
+      "annotation_format": "folder_per_class",
+      "class_count": 9,
+      "class_counts": {
+        "cardboard": 893,
+        "e-waste": 993,
+        "glass": 948,
+        "metal": 901,
+        "organic": 967,
+        "paper": 853,
+        "plastic": 891,
+        "textile": 985,
+        "trash": 976
+      },
+      "split_class_counts": {},
+      "corrupted_count": 0,
+      "corrupted_samples": [],
+      "pil_formats": {
+        "JPEG": 8392,
+        "PNG": 15
+      },
+      "color_modes": {
+        "RGB": 8392,
+        "P": 15
+      },
+      "dimensions_summary": {
+        "min_width": 51,
+        "median_width": 400,
+        "max_width": 865,
+        "min_height": 88,
+        "median_height": 384,
+        "max_height": 867,
+        "top_10_dimensions": [
+          {
+            "width": 524,
+            "height": 524,
+            "count": 2345
+          },
+          {
+            "width": 512,
+            "height": 384,
+            "count": 1646
+          },
+          {
+            "width": 150,
+            "height": 150,
+            "count": 995
+          },
+          {
+            "width": 225,
+            "height": 225,
+            "count": 637
+          },
+          {
+            "width": 400,
+            "height": 533,
+            "count": 352
+          },
+          {
+            "width": 275,
+            "height": 183,
+            "count": 272
+          },
+          {
+            "width": 259,
+            "height": 194,
+            "count": 213
+          },
+          {
+            "width": 400,
+            "height": 534,
+            "count": 117
+          },
+          {
+            "width": 300,
+            "height": 168,
+            "count": 80
+          },
+          {
+            "width": 533,
+            "height": 400,
+            "count": 58
+          }
+        ]
+      },
+      "file_size_kb_summary": {
+        "min_kb": 1.21,
+        "median_kb": 13.62,
+        "mean_kb": 47.57,
+        "max_kb": 237.57
+      },
+      "within_dataset_duplicates": {
+        "exact_sha256_clusters": 3,
+        "exact_sha256_extra_copies": 3,
+        "exact_dhash_clusters": 26,
+        "exact_dhash_extra_copies": 28,
+        "cross_class_exact_conflicts": [
+          {
+            "sha256": "81546d1362d75fc6",
+            "classes": [
+              "glass",
+              "metal"
+            ],
+            "sample_paths": [
+              "new-dataset-trash-type-v2/glass/glass115.jpg",
+              "new-dataset-trash-type-v2/metal/metal91.jpg"
+            ]
+          },
+          {
+            "sha256": "c41b99aec8a3257c",
+            "classes": [
+              "glass",
+              "plastic"
+            ],
+            "sample_paths": [
+              "new-dataset-trash-type-v2/glass/glass176.jpg",
+              "new-dataset-trash-type-v2/plastic/plastic152.jpg"
+            ]
+          },
+          {
+            "sha256": "e971f4f8f50e960e",
+            "classes": [
+              "glass",
+              "plastic"
+            ],
+            "sample_paths": [
+              "new-dataset-trash-type-v2/glass/glass389.jpg",
+              "new-dataset-trash-type-v2/plastic/plastic332.jpg"
+            ]
+          }
+        ],
+        "cross_class_exact_conflict_count": 3,
+        "cross_class_dhash_conflict_count": 15
+      },
+      "readme_excerpt": "# Updated Dataset Balancing Method\n\nThis update introduces a more robust and representative dataset balancing strategy using **cluster-based downsampling**.\n\n### Method:\n- Each class is processed through a **ResNet50 pretrained feature extractor** on ImageNet.\n- Images are converted into 2048-dimensional feature vectors.\n- **MiniBatchKMeans** clustering is applied to select **1,000 representative images per class**.\n- This avoids bias introduced by naive random sampling, which can preserve outliers or duplicates.\n\n### Objective:\n- Prevent overfitting on majority classes.\n- Ensure the dataset is **visually balanced**, not just numerically equal.\n- Improve the fairness and overall performance of CNN-based and SVM-based classification models.\n",
+      "provenance_filename_prefixes": {
+        "cardboard": {
+          "cardboard": 588,
+          "Cardboard": 305
+        },
+        "e-waste": {
+          "aug": 397,
+          "pcb": 75,
+          "Mouse": 71,
+          "Player": 64,
+          "Printer": 62,
+          "Television": 61,
+          "Washing_Machine": 60,
+          "Mobile": 57,
+          "Keyboard": 53,
+          "Microwave": 49,
+          "battery": 44
+        },
+        "glass": {
+          "white-glass": 248,
+          "brown-glass": 218,
+          "green-glass": 202,
+          "Glass": 141,
+          "glass": 139
+        },
+        "metal": {
+          "Metal": 470,
+          "metal": 431
+        },
+        "organic": {
+          "biological": 413,
+          "organic": 194,
+          "Vegetation": 191,
+          "Food Organics": 169
+        },
+        "paper": {
+          "paper": 554,
+          "Paper": 299
+        },
+        "plastic": {
+          "Plastic": 476,
+          "plastic": 415
+        },
+        "textile": {
+          "clothes": 700,
+          "shoes": 230,
+          "Textile Trash": 55
+        },
+        "trash": {
+          "battery": 368,
+          "trash": 272,
+          "Miscellaneous Trash": 239,
+          "aug": 97
+        }
+      },
+      "aug_prefixed_count": 494
+    },
+    "trash_net": {
+      "display_name": "TrashNet (dataset-resized)",
+      "source_path": "C:\\Users\\Thinkpad\\Downloads\\Trash Net",
+      "upstream_repo": "https://github.com/garythung/trashnet",
+      "license_summary": "MIT License (Gary Thung, 2017). Studio images on white posterboard; no brand/model releases on photographed packaging.",
+      "commercial_status": "APPROVED_MIT_WITH_ATTRIBUTION",
+      "exists": true,
+      "top_level_entries": [
+        "dataset-resized"
+      ],
+      "total_files": 2527,
+      "total_image_files": 2527,
+      "total_size_mb": 41.28,
+      "extensions": {
+        ".jpg": 2527
+      },
+      "non_image_files": [],
+      "has_annotation_files": false,
+      "annotation_format": "folder_per_class",
+      "class_count": 6,
+      "class_counts": {
+        "cardboard": 403,
+        "glass": 501,
+        "metal": 410,
+        "paper": 594,
+        "plastic": 482,
+        "trash": 137
+      },
+      "split_class_counts": {},
+      "corrupted_count": 0,
+      "corrupted_samples": [],
+      "pil_formats": {
+        "JPEG": 2527
+      },
+      "color_modes": {
+        "RGB": 2527
+      },
+      "dimensions_summary": {
+        "min_width": 512,
+        "median_width": 512,
+        "max_width": 512,
+        "min_height": 384,
+        "median_height": 384,
+        "max_height": 384,
+        "top_10_dimensions": [
+          {
+            "width": 512,
+            "height": 384,
+            "count": 2527
+          }
+        ]
+      },
+      "file_size_kb_summary": {
+        "min_kb": 5.47,
+        "median_kb": 15.02,
+        "mean_kb": 16.73,
+        "max_kb": 56.51
+      },
+      "within_dataset_duplicates": {
+        "exact_sha256_clusters": 3,
+        "exact_sha256_extra_copies": 3,
+        "exact_dhash_clusters": 6,
+        "exact_dhash_extra_copies": 8,
+        "cross_class_exact_conflicts": [
+          {
+            "sha256": "81546d1362d75fc6",
+            "classes": [
+              "glass",
+              "metal"
+            ],
+            "sample_paths": [
+              "dataset-resized/glass/glass115.jpg",
+              "dataset-resized/metal/metal91.jpg"
+            ]
+          },
+          {
+            "sha256": "c41b99aec8a3257c",
+            "classes": [
+              "glass",
+              "plastic"
+            ],
+            "sample_paths": [
+              "dataset-resized/glass/glass176.jpg",
+              "dataset-resized/plastic/plastic152.jpg"
+            ]
+          },
+          {
+            "sha256": "e971f4f8f50e960e",
+            "classes": [
+              "glass",
+              "plastic"
+            ],
+            "sample_paths": [
+              "dataset-resized/glass/glass389.jpg",
+              "dataset-resized/plastic/plastic332.jpg"
+            ]
+          }
+        ],
+        "cross_class_exact_conflict_count": 3,
+        "cross_class_dhash_conflict_count": 4
+      },
+      "readme_excerpt": null
+    }
+  },
+  "cross_dataset_overlap": {
+    "pairwise_exact_sha256_clusters": {
+      "new_trash__vs__trash_net": 1546
+    },
+    "pairwise_exact_dhash_clusters": {
+      "new_trash__vs__recycling_dataset": 21,
+      "new_trash__vs__trash_net": 1544,
+      "recycling_dataset__vs__trash_net": 7
+    },
+    "cross_dataset_coarse_label_conflict_samples": [
+      {
+        "hash_type": "sha256",
+        "hash": "81546d1362d75fc6",
+        "entries": [
+          {
+            "dataset": "new_trash",
+            "class": "glass",
+            "rel_path": "new-dataset-trash-type-v2/glass/glass115.jpg"
+          },
+          {
+            "dataset": "new_trash",
+            "class": "metal",
+            "rel_path": "new-dataset-trash-type-v2/metal/metal91.jpg"
+          },
+          {
+            "dataset": "trash_net",
+            "class": "glass",
+            "rel_path": "dataset-resized/glass/glass115.jpg"
+          },
+          {
+            "dataset": "trash_net",
+            "class": "metal",
+            "rel_path": "dataset-resized/metal/metal91.jpg"
+          }
+        ]
+      },
+      {
+        "hash_type": "sha256",
+        "hash": "c41b99aec8a3257c",
+        "entries": [
+          {
+            "dataset": "new_trash",
+            "class": "glass",
+            "rel_path": "new-dataset-trash-type-v2/glass/glass176.jpg"
+          },
+          {
+            "dataset": "new_trash",
+            "class": "plastic",
+            "rel_path": "new-dataset-trash-type-v2/plastic/plastic152.jpg"
+          },
+          {
+            "dataset": "trash_net",
+            "class": "glass",
+            "rel_path": "dataset-resized/glass/glass176.jpg"
+          },
+          {
+            "dataset": "trash_net",
+            "class": "plastic",
+            "rel_path": "dataset-resized/plastic/plastic152.jpg"
+          }
+        ]
+      },
+      {
+        "hash_type": "sha256",
+        "hash": "e971f4f8f50e960e",
+        "entries": [
+          {
+            "dataset": "new_trash",
+            "class": "glass",
+            "rel_path": "new-dataset-trash-type-v2/glass/glass389.jpg"
+          },
+          {
+            "dataset": "new_trash",
+            "class": "plastic",
+            "rel_path": "new-dataset-trash-type-v2/plastic/plastic332.jpg"
+          },
+          {
+            "dataset": "trash_net",
+            "class": "glass",
+            "rel_path": "dataset-resized/glass/glass389.jpg"
+          },
+          {
+            "dataset": "trash_net",
+            "class": "plastic",
+            "rel_path": "dataset-resized/plastic/plastic332.jpg"
+          }
+        ]
+      },
+      {
+        "hash_type": "dhash",
+        "hash": "e49293bb93829a96",
+        "entries": [
+          {
+            "dataset": "recycling_dataset",
+            "class": "Appliance",
+            "rel_path": "test/Appliance/00169.jpg"
+          },
+          {
+            "dataset": "new_trash",
+            "class": "trash",
+            "rel_path": "new-dataset-trash-type-v2/trash/battery756.jpg"
+          }
+        ]
+      },
+      {
+        "hash_type": "dhash",
+        "hash": "0000000000000000",
+        "entries": [
+          {
+            "dataset": "recycling_dataset",
+            "class": "Paper-Other",
+            "rel_path": "test/Paper-Other/00147.jpg"
+          },
+          {
+            "dataset": "recycling_dataset",
+            "class": "Paper-White",
+            "rel_path": "test/Paper-White/00111.jpg"
+          },
+          {
+            "dataset": "recycling_dataset",
+            "class": "Paper-White",
+            "rel_path": "test/Paper-White/00109.jpg"
+          },
+          {
+            "dataset": "recycling_dataset",
+            "class": "Cardboard",
+            "rel_path": "train/Cardboard/00247.jpg"
+          },
+          {
+            "dataset": "recycling_dataset",
+            "class": "Cardboard",
+            "rel_path": "train/Cardboard/00297.jpg"
+          },
+          {
+            "dataset": "recycling_dataset",
+            "class": "Paper-White",
+            "rel_path": "train/Paper-White/00300.jpg"
+          }
+        ]
+      },
+      {
+        "hash_type": "dhash",
+        "hash": "0000000000000080",
+        "entries": [
+          {
+            "dataset": "recycling_dataset",
+            "class": "Paper-White",
+            "rel_path": "test/Paper-White/00097.jpg"
+          },
+          {
+            "dataset": "trash_net",
+            "class": "cardboard",
+            "rel_path": "dataset-resized/cardboard/cardboard221.jpg"
+          }
+        ]
+      },
+      {
+        "hash_type": "dhash",
+        "hash": "9fcf67b1d4dcecd6",
+        "entries": [
+          {
+            "dataset": "recycling_dataset",
+            "class": "Appliance",
+            "rel_path": "train/Appliance/00536.jpg"
+          },
+          {
+            "dataset": "new_trash",
+            "class": "trash",
+            "rel_path": "new-dataset-trash-type-v2/trash/battery496.jpg"
+          }
+        ]
+      },
+      {
+        "hash_type": "dhash",
+        "hash": "00c0c4c4aa821729",
+        "entries": [
+          {
+            "dataset": "recycling_dataset",
+            "class": "Appliance",
+            "rel_path": "train/Appliance/00547.jpg"
+          },
+          {
+            "dataset": "new_trash",
+            "class": "trash",
+            "rel_path": "new-dataset-trash-type-v2/trash/battery766.jpg"
+          }
+        ]
+      },
+      {
+        "hash_type": "dhash",
+        "hash": "6cd3b070cce1728c",
+        "entries": [
+          {
+            "dataset": "recycling_dataset",
+            "class": "Appliance",
+            "rel_path": "train/Appliance/00554.jpg"
+          },
+          {
+            "dataset": "new_trash",
+            "class": "trash",
+            "rel_path": "new-dataset-trash-type-v2/trash/battery695.jpg"
+          }
+        ]
+      },
+      {
+        "hash_type": "dhash",
+        "hash": "6969696969696969",
+        "entries": [
+          {
+            "dataset": "recycling_dataset",
+            "class": "Plastic",
+            "rel_path": "train/Plastic/04479.jpg"
+          },
+          {
+            "dataset": "new_trash",
+            "class": "trash",
+            "rel_path": "new-dataset-trash-type-v2/trash/battery179.jpg"
+          }
+        ]
+      },
+      {
+        "hash_type": "dhash",
+        "hash": "2931333333331313",
+        "entries": [
+          {
+            "dataset": "new_trash",
+            "class": "glass",
+            "rel_path": "new-dataset-trash-type-v2/glass/glass115.jpg"
+          },
+          {
+            "dataset": "new_trash",
+            "class": "metal",
+            "rel_path": "new-dataset-trash-type-v2/metal/metal91.jpg"
+          },
+          {
+            "dataset": "trash_net",
+            "class": "glass",
+            "rel_path": "dataset-resized/glass/glass115.jpg"
+          },
+          {
+            "dataset": "trash_net",
+            "class": "metal",
+            "rel_path": "dataset-resized/metal/metal91.jpg"
+          }
+        ]
+      },
+      {
+        "hash_type": "dhash",
+        "hash": "3e1d262626627061",
+        "entries": [
+          {
+            "dataset": "new_trash",
+            "class": "glass",
+            "rel_path": "new-dataset-trash-type-v2/glass/glass176.jpg"
+          },
+          {
+            "dataset": "new_trash",
+            "class": "plastic",
+            "rel_path": "new-dataset-trash-type-v2/plastic/plastic152.jpg"
+          },
+          {
+            "dataset": "trash_net",
+            "class": "glass",
+            "rel_path": "dataset-resized/glass/glass176.jpg"
+          },
+          {
+            "dataset": "trash_net",
+            "class": "plastic",
+            "rel_path": "dataset-resized/plastic/plastic152.jpg"
+          }
+        ]
+      },
+      {
+        "hash_type": "dhash",
+        "hash": "392968e0c0a0c040",
+        "entries": [
+          {
+            "dataset": "new_trash",
+            "class": "glass",
+            "rel_path": "new-dataset-trash-type-v2/glass/glass389.jpg"
+          },
+          {
+            "dataset": "new_trash",
+            "class": "plastic",
+            "rel_path": "new-dataset-trash-type-v2/plastic/plastic332.jpg"
+          },
+          {
+            "dataset": "trash_net",
+            "class": "glass",
+            "rel_path": "dataset-resized/glass/glass389.jpg"
+          },
+          {
+            "dataset": "trash_net",
+            "class": "plastic",
+            "rel_path": "dataset-resized/plastic/plastic332.jpg"
+          }
+        ]
+      }
+    ],
+    "cross_dataset_coarse_label_conflict_sample_count": 13
+  }
+}

@@ -11,7 +11,7 @@
     <nav class="w-full max-w-5xl bg-white/85 backdrop-blur-[20px] border border-stone-200/70 rounded-full px-4 sm:px-6 py-2 sm:py-2.5 shadow-soft flex items-center justify-between gap-4 transition-all">
         <!-- Brand & Official Logo -->
         <a href="{{ route('landing') }}" class="flex items-center gap-2 sm:gap-2.5 group shrink-0 whitespace-nowrap">
-            <img src="{{ asset('assets/img/logo-emblem.png') }}" class="h-7 sm:h-8 w-auto object-contain group-hover:scale-105 transition-transform" alt="Logo OLARA">
+            <img src="{{ asset('assets/img/logo-emblem.png') }}" class="h-7 sm:h-8 w-auto object-contain group-hover:scale-105 transition-transform" alt="Logo OLARA" decoding="async">
             <div class="flex flex-col">
                 <span class="font-outfit font-extrabold text-base md:text-lg tracking-tight text-[#292524] leading-none">OLARA</span>
                 <span class="text-[8px] sm:text-[9px] font-semibold text-stone-500 tracking-widest uppercase mt-0.5 hidden xs:inline-block">Sirkular Bumi</span>
@@ -67,7 +67,7 @@
 <div id="landing-mobile-drawer" class="fixed top-16 sm:top-20 inset-x-3 sm:inset-x-4 max-w-md mx-auto bg-white/95 backdrop-blur-xl border border-stone-200/90 shadow-2xl rounded-3xl p-5 z-[70] hidden transition-all duration-300 transform -translate-y-4 opacity-0 lg:hidden">
     <div class="flex items-center justify-between pb-3 border-b border-stone-100">
         <div class="flex items-center gap-2">
-            <img src="{{ asset('assets/img/logo-emblem.png') }}" class="h-6 w-auto object-contain" alt="OLARA">
+            <img src="{{ asset('assets/img/logo-emblem.png') }}" class="h-6 w-auto object-contain" alt="OLARA" decoding="async">
             <span class="font-outfit font-extrabold text-sm text-[#292524]">Navigasi OLARA</span>
         </div>
         <button type="button" onclick="closeLandingMobileMenu()" class="p-1.5 text-stone-400 hover:text-stone-700 rounded-lg hover:bg-stone-100 transition" aria-label="Tutup Menu">
