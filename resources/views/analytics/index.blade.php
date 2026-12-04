@@ -181,66 +181,92 @@
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // 1. Weekly Trend Bar Chart
-        const weeklyCtx = document.getElementById('weeklyChart').getContext('2d');
-        const weeklyData = @json($weeklyTrend);
+    (function () {
+        function initAnalyticsCharts() {
+            if (typeof Chart === 'undefined') {
+                return;
+            }
+            var weeklyCanvas = document.getElementById('weeklyChart');
+            var compCanvas = document.getElementById('compositionChart');
+            if (!weeklyCanvas || !compCanvas) {
+                return;
+            }
 
-        new Chart(weeklyCtx, {
-            type: 'bar',
-            data: {
-                labels: weeklyData.map(d => d.day),
-                datasets: [{
-                    label: 'Berat Sampah (kg)',
-                    data: weeklyData.map(d => d.weight),
-                    backgroundColor: '#168A5B',
-                    borderRadius: 8,
-                    hoverBackgroundColor: '#0F6B47',
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false }
+            var existingWeekly = Chart.getChart('weeklyChart');
+            if (existingWeekly) {
+                existingWeekly.destroy();
+            }
+            var existingComp = Chart.getChart('compositionChart');
+            if (existingComp) {
+                existingComp.destroy();
+            }
+
+            // 1. Weekly Trend Bar Chart
+            var weeklyCtx = weeklyCanvas.getContext('2d');
+            var weeklyData = @json($weeklyTrend);
+
+            new Chart(weeklyCtx, {
+                type: 'bar',
+                data: {
+                    labels: weeklyData.map(function (d) { return d.day; }),
+                    datasets: [{
+                        label: 'Berat Sampah (kg)',
+                        data: weeklyData.map(function (d) { return d.weight; }),
+                        backgroundColor: '#168A5B',
+                        borderRadius: 8,
+                        hoverBackgroundColor: '#0F6B47',
+                    }]
                 },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: { color: '#F1F5F3' }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
                     },
-                    x: {
-                        grid: { display: false }
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#F1F5F3' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
                     }
                 }
-            }
-        });
+            });
 
-        // 2. Composition Donut Chart
-        const compCtx = document.getElementById('compositionChart').getContext('2d');
-        const compData = @json($composition);
+            // 2. Composition Donut Chart
+            var compCtx = compCanvas.getContext('2d');
+            var compData = @json($composition);
 
-        new Chart(compCtx, {
-            type: 'doughnut',
-            data: {
-                labels: compData.map(d => d.name),
-                datasets: [{
-                    data: compData.map(d => d.percent),
-                    backgroundColor: compData.map(d => d.color),
-                    borderWidth: 2,
-                    borderColor: '#FFFFFF'
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                cutout: '70%',
-                plugins: {
-                    legend: { display: false }
+            new Chart(compCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: compData.map(function (d) { return d.name; }),
+                    datasets: [{
+                        data: compData.map(function (d) { return d.percent; }),
+                        backgroundColor: compData.map(function (d) { return d.color; }),
+                        borderWidth: 2,
+                        borderColor: '#FFFFFF'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: { display: false }
+                    }
                 }
-            }
-        });
-    });
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAnalyticsCharts);
+        } else {
+            initAnalyticsCharts();
+        }
+    })();
 </script>
 @endpush
 @endsection

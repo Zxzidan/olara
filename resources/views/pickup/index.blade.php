@@ -270,7 +270,7 @@
 </div>
 
 <script>
-    const isPremium = {{ ($user && $user->membership_tier === 'premium') ? 'true' : 'false' }};
+    var isPremium = {{ ($user && $user->membership_tier === 'premium') ? 'true' : 'false' }};
 
     function updatePointsPreview(weight) {
         const w = parseFloat(weight) || 5;

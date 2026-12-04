@@ -309,8 +309,8 @@
 
 @push('scripts')
 <script>
-    const detailUnitPrice = {{ (float) $product->price_per_kg }};
-    const detailMinOrder = {{ (int) $product->min_order_kg }};
+    var detailUnitPrice = {{ (float) $product->price_per_kg }};
+    var detailMinOrder = {{ (int) $product->min_order_kg }};
 
     function stepDetailQty(delta) {
         const input = document.getElementById('detailQtyInput');

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="olara-layout" content="app">
     <title>@yield('title', 'OLARA — Olah Kembali, Jaga Bumi')</title>
 
     <!-- Google Fonts: Plus Jakarta Sans, Outfit, Reenie Beanie -->
@@ -89,7 +90,7 @@
         <!-- Right Cluster (Single Row, Never Wraps) -->
         <div class="flex items-center gap-1 sm:gap-2 shrink-0">
           <!-- Eco-Points Pill -->
-          <a href="{{ route('rewards.index') }}" class="flex items-center gap-1 sm:gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full transition group shrink-0" title="Saldo Eco-Points Anda">
+          <a id="navbar-eco-points" href="{{ route('rewards.index') }}" class="flex items-center gap-1 sm:gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full transition group shrink-0" title="Saldo Eco-Points Anda">
             <span class="text-xs sm:text-sm font-extrabold text-emerald-800 tabular-nums">{{ number_format(Auth::user()?->eco_points ?? 0) }}</span>
             <span class="text-[10px] sm:text-[11px] font-bold text-emerald-600">Pts</span>
           </a>
@@ -162,7 +163,7 @@
               Ekosistem Fitur OLARA
             </div>
             <div class="grid grid-cols-3 gap-2 p-3">
-              <a href="{{ route('scanner.index') }}" class="block p-3 text-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 group">
+              <a href="{{ route('scanner.index') }}" data-no-pjax class="block p-3 text-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 group">
                 <i data-lucide="scan-line" class="mx-auto mb-1 w-6 h-6 text-primary-600 dark:text-primary-400 group-hover:scale-110 transition-transform"></i>
                 <div class="text-xs font-semibold text-gray-900 dark:text-white">Scan AI</div>
               </a>
@@ -178,7 +179,7 @@
                 <i data-lucide="gift" class="mx-auto mb-1 w-6 h-6 text-pink-600 dark:text-pink-400 group-hover:scale-110 transition-transform"></i>
                 <div class="text-xs font-semibold text-gray-900 dark:text-white">Tukar Poin</div>
               </a>
-              <a href="{{ route('marketplace.index') }}" class="block p-3 text-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 group">
+              <a href="{{ route('marketplace.index') }}" data-no-pjax class="block p-3 text-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 group">
                 <i data-lucide="shopping-bag" class="mx-auto mb-1 w-6 h-6 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform"></i>
                 <div class="text-xs font-semibold text-gray-900 dark:text-white">Marketplace</div>
               </a>
@@ -332,6 +333,7 @@
           <li>
             <a
               href="{{ route('scanner.index') }}"
+              data-no-pjax
               onclick="closeMobileSidebar()"
               class="flex items-center p-2 text-sm rounded-xl transition-colors group {{ request()->routeIs('scanner.*') ? 'bg-[#FFE4E1]/50 text-stone-900 dark:bg-stone-800 dark:text-white font-bold shadow-xs' : 'text-stone-700 dark:text-stone-300 hover:bg-stone-100/70 dark:hover:bg-stone-800 hover:text-stone-900 dark:hover:text-white' }}"
             >
@@ -401,6 +403,7 @@
             <div id="marketplace-submenu" class="{{ request()->routeIs('marketplace.*') ? '' : 'hidden' }} py-1 pl-6 space-y-1">
               <a
                 href="{{ route('marketplace.index') }}"
+                data-no-pjax
                 onclick="closeMobileSidebar()"
                 class="flex items-center gap-2 p-2 text-xs rounded-lg transition-colors {{ request()->routeIs('marketplace.index') ? 'text-[#cb3930] font-bold dark:text-[#ffb7b2] bg-[#FFE4E1]/40 dark:bg-stone-800' : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 hover:bg-stone-100 dark:hover:bg-stone-800 dark:hover:text-white' }}"
               >
@@ -453,6 +456,7 @@
           <li>
             <a
               href="{{ route('profile.edit') }}"
+              onclick="closeMobileSidebar()"
               class="flex items-center p-2 text-sm rounded-xl transition-colors group {{ request()->routeIs('profile.*') ? 'bg-[#FFE4E1]/60 text-stone-900 dark:bg-stone-800 dark:text-white font-bold shadow-xs' : 'text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-stone-900 dark:hover:text-white' }}"
             >
               <i data-lucide="user-pen" class="w-5 h-5 {{ request()->routeIs('profile.*') ? 'text-[#cb3930] dark:text-[#ffb7b2]' : 'text-stone-400 group-hover:text-stone-700 dark:group-hover:text-stone-200' }}"></i>
@@ -488,7 +492,7 @@
       <!-- Bottom Sticky Sidenav Toolbar -->
       <div class="hidden absolute bottom-0 left-0 justify-between items-center px-4 py-3 w-full lg:flex bg-[#FDFCF8] dark:bg-stone-900 border-t border-stone-200/80 dark:border-stone-800 z-20">
         <div class="flex items-center gap-2">
-          <a href="{{ route('profile.edit') }}" class="p-1.5 text-stone-500 rounded hover:text-stone-900 dark:text-stone-400 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-stone-800" title="Edit Profil & Pengaturan Akun">
+          <a href="{{ route('profile.edit') }}" onclick="closeMobileSidebar()" class="p-1.5 text-stone-500 rounded hover:text-stone-900 dark:text-stone-400 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-stone-800" title="Edit Profil & Pengaturan Akun">
             <i data-lucide="settings" class="w-4 h-4"></i>
           </a>
           <button type="button" onclick="openOnboardingModal()" class="p-1.5 text-stone-500 rounded hover:text-stone-900 dark:text-stone-400 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-stone-800" title="Bantuan">
@@ -786,6 +790,8 @@
     });
   </script>
 
-  @stack('scripts')
+  <div id="olara-page-scripts">
+    @stack('scripts')
+  </div>
 </body>
 </html>

@@ -38,14 +38,17 @@
         }
 
         .dashboard-3d {
-            transform: rotateX(12deg) rotateY(-8deg) rotateZ(1deg);
-            box-shadow: -30px 50px 100px -20px rgba(41, 37, 36, 0.12), 
-                        0 10px 30px -5px rgba(41, 37, 36, 0.04);
-            transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transform: translateY(0);
+            box-shadow: 0 28px 70px -18px rgba(41, 37, 36, 0.12),
+                        0 8px 24px -6px rgba(41, 37, 36, 0.04);
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+                        box-shadow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
         .dashboard-3d:hover {
-            transform: rotateX(4deg) rotateY(-2deg) rotateZ(0deg);
+            transform: translateY(-4px);
+            box-shadow: 0 36px 80px -18px rgba(41, 37, 36, 0.16),
+                        0 12px 28px -6px rgba(41, 37, 36, 0.05);
         }
 
         .floating {
@@ -53,8 +56,8 @@
         }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0) scale(1); }
-            50% { transform: translateY(-30px) rotate(6deg) scale(1.04); }
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-18px) scale(1.02); }
         }
 
         /* Dynamic Mouse Cursor Animation */
@@ -327,7 +330,8 @@
         </section>
 
 
-        <section id="preview" style="scroll-margin-top: 90px;" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 reveal-item overflow-hidden">
+        <section id="preview" style="scroll-margin-top: 90px; overflow-x: clip;" class="py-16 md:py-24 w-full relative reveal-item">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="text-center max-w-2xl mx-auto mb-10 md:mb-14">
                 <span class="text-xs font-bold uppercase tracking-wider text-[#cb3930] bg-[#FFB7B2]/20 border border-[#FFB7B2]/40 px-3.5 py-1 rounded-full">
                     Preview Aplikasi & Dashboard
@@ -704,6 +708,7 @@
                     </div>
 
                 </div>
+            </div>
             </div>
         </section>
 
@@ -1544,8 +1549,8 @@
             ];
 
             window.addEventListener('scroll', () => {
+                dashboard.style.transform = '';
                 if (window.innerWidth < 768) {
-                    dashboard.style.transform = 'none';
                     return;
                 }
                 const rect = dashboard.getBoundingClientRect();
@@ -1553,9 +1558,6 @@
                 
                 if (rect.top < windowHeight && rect.bottom > 0) {
                     const offset = (windowHeight / 2 - rect.top) * 0.03;
-                    const rotX = Math.max(4, Math.min(16, 12 - offset * 0.6));
-                    const rotY = Math.max(-12, Math.min(-2, -8 + offset * 0.4));
-                    dashboard.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(1deg)`;
 
                     assets.forEach(asset => {
                         const el = document.getElementById(asset.id);

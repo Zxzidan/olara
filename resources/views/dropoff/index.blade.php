@@ -149,40 +149,56 @@
 @push('scripts')
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-    let map;
-    const partnersData = @json($partners);
+    (function () {
+        var partnersData = @json($partners);
 
-    document.addEventListener('DOMContentLoaded', function() {
-        // Center around Jakarta
-        map = L.map('depotMap').setView([-6.225, 106.820], 12);
+        function initDropoffMap() {
+            var mapEl = document.getElementById('depotMap');
+            if (!mapEl || typeof L === 'undefined') {
+                return;
+            }
+            if (window.__olaraDepotMap && typeof window.__olaraDepotMap.remove === 'function') {
+                window.__olaraDepotMap.remove();
+                window.__olaraDepotMap = null;
+            }
 
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            attribution: '© OpenStreetMap contributors, © CARTO',
-            maxZoom: 19
-        }).addTo(map);
+            var map = L.map('depotMap').setView([-6.225, 106.820], 12);
+            window.__olaraDepotMap = map;
 
-        partnersData.forEach(p => {
-            const isOfficial = p.is_premium_partner;
-            const marker = L.marker([p.latitude, p.longitude]).addTo(map);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+                attribution: '© OpenStreetMap contributors, © CARTO',
+                maxZoom: 19
+            }).addTo(map);
 
-            const popupContent = `
-                <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; max-width: 200px;">
-                    <b style="color: #0B4F38; font-size: 13px;">${p.name}</b>
-                    ${isOfficial ? '<span style="display:inline-block; font-size:9px; background:#FEF3C7; color:#92400E; padding:1px 5px; border-radius:4px; font-weight:bold; margin-top:2px;">MITRA RESMI (+25 PTS)</span>' : ''}
-                    <p style="color: #66716B; margin: 4px 0;">${p.address}</p>
-                    <p style="font-size:11px; color:#168A5B; font-weight:bold; margin-bottom:6px;">Jam: ${p.operating_hours}</p>
-                    <a href="https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}" target="_blank" style="display:block; text-align:center; background:#168A5B; color:white; padding:4px 8px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:11px;">Rute Google Maps</a>
-                </div>
-            `;
-            marker.bindPopup(popupContent);
-        });
-    });
+            partnersData.forEach(function (p) {
+                var isOfficial = p.is_premium_partner;
+                var marker = L.marker([p.latitude, p.longitude]).addTo(map);
 
-    function focusOnMap(lat, lng, name) {
-        if (map) {
-            map.flyTo([lat, lng], 15, { duration: 1 });
+                var popupContent = `
+                    <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; max-width: 200px;">
+                        <b style="color: #0B4F38; font-size: 13px;">${p.name}</b>
+                        ${isOfficial ? '<span style="display:inline-block; font-size:9px; background:#FEF3C7; color:#92400E; padding:1px 5px; border-radius:4px; font-weight:bold; margin-top:2px;">MITRA RESMI (+25 PTS)</span>' : ''}
+                        <p style="color: #66716B; margin: 4px 0;">${p.address}</p>
+                        <p style="font-size:11px; color:#168A5B; font-weight:bold; margin-bottom:6px;">Jam: ${p.operating_hours}</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}" target="_blank" style="display:block; text-align:center; background:#168A5B; color:white; padding:4px 8px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:11px;">Rute Google Maps</a>
+                    </div>
+                `;
+                marker.bindPopup(popupContent);
+            });
         }
-    }
+
+        window.focusOnMap = function (lat, lng, name) {
+            if (window.__olaraDepotMap) {
+                window.__olaraDepotMap.flyTo([lat, lng], 15, { duration: 1 });
+            }
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initDropoffMap);
+        } else {
+            initDropoffMap();
+        }
+    })();
 </script>
 @endpush
 @endsection

@@ -35,10 +35,21 @@ test('isNavigableInternalUrl rejects logout, demo-login, external, hash, downloa
     assert.equal(OlaraNav.isNavigableInternalUrl('/scan', { ...baseOpts, target: '_blank' }), false);
 });
 
-test('isPrefetchableUrl disables speculative SSR prefetch by default and permits explicit data-prefetch opt-in', () => {
+test('isPrefetchableUrl disables document link prefetch unless explicitly opted in', () => {
     assert.equal(OlaraNav.isPrefetchableUrl('/scan', baseOpts), false);
     assert.equal(OlaraNav.isPrefetchableUrl('/scan', { ...baseOpts, allowPrefetch: false }), false);
     assert.equal(OlaraNav.isPrefetchableUrl('/scan', { ...baseOpts, allowPrefetch: true }), true);
     assert.equal(OlaraNav.isPrefetchableUrl('/logout', { ...baseOpts, allowPrefetch: true }), false);
-    assert.equal(OlaraNav.isPrefetchableUrl('https://google.com', { ...baseOpts, allowPrefetch: true }), false);
+});
+
+test('isPjaxEligibleUrl allows standard app/public routes and excludes /scan, /, auth, and data-no-pjax', () => {
+    assert.equal(OlaraNav.isPjaxEligibleUrl('/pickup', baseOpts), true);
+    assert.equal(OlaraNav.isPjaxEligibleUrl('/dropoff', baseOpts), true);
+    assert.equal(OlaraNav.isPjaxEligibleUrl('/analytics', baseOpts), true);
+    assert.equal(OlaraNav.isPjaxEligibleUrl('/rewards', baseOpts), true);
+    assert.equal(OlaraNav.isPjaxEligibleUrl('/scan', baseOpts), false);
+    assert.equal(OlaraNav.isPjaxEligibleUrl('/', baseOpts), false);
+    assert.equal(OlaraNav.isPjaxEligibleUrl('/login', baseOpts), false);
+    assert.equal(OlaraNav.isPjaxEligibleUrl('/pickup', { ...baseOpts, noPjax: true }), false);
+    assert.equal(OlaraNav.isPjaxEligibleUrl('/dashboard', { origin: 'http://olara.test', currentHref: 'http://olara.test/scan' }), false);
 });

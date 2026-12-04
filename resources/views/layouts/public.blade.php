@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="olara-layout" content="public">
     <title>@yield('title', 'OLARA — Olah Kembali, Jaga Bumi')</title>
 
     <!-- Google Fonts: Plus Jakarta Sans, Outfit, Reenie Beanie -->
@@ -30,7 +31,7 @@
     @include('partials.public-navbar')
 
     <!-- Main Page Content -->
-    <main class="flex-1 relative z-10 pt-20 sm:pt-24">
+    <main id="public-main-content" class="flex-1 relative z-10 pt-20 sm:pt-24">
         @yield('content')
     </main>
 
@@ -76,10 +77,10 @@
                     <div class="space-y-2.5">
                         <h4 class="font-outfit font-bold text-sm text-[#292524]">Layanan Pintar</h4>
                         <ul class="space-y-1.5 text-[#78716C]">
-                            <li><a href="{{ route('scanner.index') }}" class="hover:text-[#cb3930] transition">Scan AI Sampah</a></li>
-                            <li><a href="{{ route('pickup.index') }}" class="hover:text-[#cb3930] transition">Jemput Sampah</a></li>
-                            <li><a href="{{ route('dropoff.index') }}" class="hover:text-[#cb3930] transition">Peta Mitra</a></li>
-                            <li><a href="{{ route('rewards.index') }}" class="hover:text-[#cb3930] transition">Tukar Eco-Points</a></li>
+                            <li><a href="{{ route('scanner.index') }}" data-no-pjax class="hover:text-[#cb3930] transition">Scan AI Sampah</a></li>
+                            <li><a href="{{ route('pickup.index') }}" data-no-pjax class="hover:text-[#cb3930] transition">Jemput Sampah</a></li>
+                            <li><a href="{{ route('dropoff.index') }}" data-no-pjax class="hover:text-[#cb3930] transition">Peta Mitra</a></li>
+                            <li><a href="{{ route('rewards.index') }}" data-no-pjax class="hover:text-[#cb3930] transition">Tukar Eco-Points</a></li>
                         </ul>
                     </div>
 
@@ -122,6 +123,8 @@
         })();
     </script>
 
-    @stack('scripts')
+    <div id="olara-page-scripts">
+        @stack('scripts')
+    </div>
 </body>
 </html>

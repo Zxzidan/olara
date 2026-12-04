@@ -99,17 +99,21 @@
 
 @auth
 @pushOnce('head')
-    <!-- Midtrans Snap JS SDK -->
-    <script defer type="text/javascript" src="{{ config('midtrans.snap_js') }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
+    <!-- Midtrans Snap Metadata (Loaded on-demand when checkout opens) -->
+    <meta name="midtrans-snap-js" content="{{ config('midtrans.snap_js') }}">
+    <meta name="midtrans-client-key" content="{{ config('midtrans.client_key') }}">
 @endPushOnce
 @endauth
 
 @pushOnce('scripts')
 <script>
-    let activePricePerKg = 0;
-    let activeMinOrder = 1;
+    var activePricePerKg = 0;
+    var activeMinOrder = 1;
 
     function openOrderModal(id, name, grade, price, minOrder, initialQty = null) {
+        if (window.olaraLoadSnap) {
+            window.olaraLoadSnap().catch(function () {});
+        }
         const modal = document.getElementById('orderModal');
         if (!modal) {
             window.location.href = "{{ route('login') }}";
@@ -208,6 +212,12 @@
 
             statusMsg.innerHTML = `Nomor Pesanan: <strong>#${data.order_number}</strong> berhasil dibuat! Membuka Midtrans...`;
 
+            if (data.snap_token && !window.snap && window.olaraLoadSnap) {
+                try {
+                    await window.olaraLoadSnap();
+                } catch (e) {}
+            }
+
             if (data.snap_token && window.snap) {
                 window.snap.pay(data.snap_token, {
                     onSuccess: function(result) {
@@ -254,6 +264,12 @@
         try {
             const res = await fetch(`/marketplace/order/${orderNumber}/snap-token`);
             const data = await res.json();
+
+            if (data.success && data.snap_token && !window.snap && window.olaraLoadSnap) {
+                try {
+                    await window.olaraLoadSnap();
+                } catch (e) {}
+            }
 
             if (data.success && data.snap_token && window.snap) {
                 window.snap.pay(data.snap_token, {

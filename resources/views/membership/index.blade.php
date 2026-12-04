@@ -2,6 +2,11 @@
 
 @section('title', 'Skema Keanggotaan (Membership) — OLARA')
 
+@push('head')
+<meta name="midtrans-snap-js" content="{{ config('midtrans.snap_js') }}">
+<meta name="midtrans-client-key" content="{{ config('midtrans.client_key') }}">
+@endpush
+
 @section('content')
 <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 sm:space-y-12">
 
@@ -220,9 +225,8 @@
 </div>
 
 @push('scripts')
-<script defer type="text/javascript" src="{{ config('midtrans.snap_js') }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
 <script>
-    let currentCycle = 'monthly';
+    var currentCycle = 'monthly';
 
     function setBilling(cycle) {
         currentCycle = cycle;
@@ -287,6 +291,12 @@
             }
 
             statusMsg.innerHTML = `Nomor Pesanan: <strong>#${data.order_number}</strong> diterbitkan! Membuka Midtrans...`;
+
+            if (data.snap_token && !window.snap && window.olaraLoadSnap) {
+                try {
+                    await window.olaraLoadSnap("{{ config('midtrans.snap_js') }}", "{{ config('midtrans.client_key') }}");
+                } catch (e) {}
+            }
 
             if (data.snap_token && window.snap) {
                 window.snap.pay(data.snap_token, {

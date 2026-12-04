@@ -6,6 +6,11 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 @endpush
 
+@push('head')
+<meta name="midtrans-snap-js" content="{{ config('midtrans.snap_js') }}">
+<meta name="midtrans-client-key" content="{{ config('midtrans.client_key') }}">
+@endpush
+
 @section('content')
 @php
     $isPaid = ($pickup->payment_status === 'paid' || (float) $pickup->total_fee == 0);
@@ -272,56 +277,80 @@
 
 @push('scripts')
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script defer type="text/javascript" src="{{ config('midtrans.snap_js') }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const isPaid = {{ $isPaid ? 'true' : 'false' }};
-        const userLat = -6.2391;
-        const userLng = 106.7928;
-        const driverLat = -6.2312;
-        const driverLng = 106.8105;
+    (function () {
+        function initPickupMap() {
+            var mapEl = document.getElementById('pickupMap');
+            if (!mapEl || typeof L === 'undefined') {
+                return;
+            }
+            if (window.__olaraPickupMap && typeof window.__olaraPickupMap.remove === 'function') {
+                window.__olaraPickupMap.remove();
+                window.__olaraPickupMap = null;
+            }
 
-        const centerLat = isPaid ? -6.235 : userLat;
-        const centerLng = isPaid ? 106.801 : userLng;
-        const map = L.map('pickupMap').setView([centerLat, centerLng], isPaid ? 14 : 15);
+            var isPaid = {{ $isPaid ? 'true' : 'false' }};
+            var userLat = -6.2391;
+            var userLng = 106.7928;
+            var driverLat = -6.2312;
+            var driverLng = 106.8105;
 
-        // Standard OpenStreetMap tiles (free, no API key watermark)
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-            maxZoom: 19
-        }).addTo(map);
+            var centerLat = isPaid ? -6.235 : userLat;
+            var centerLng = isPaid ? 106.801 : userLng;
+            var map = L.map('pickupMap').setView([centerLat, centerLng], isPaid ? 14 : 15);
+            window.__olaraPickupMap = map;
 
-        // User Home Marker
-        const userMarker = L.marker([userLat, userLng]).addTo(map);
-        userMarker.bindPopup('<b>Lokasi Anda</b><br>{{ addslashes($pickup->address) }}').openPopup();
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                maxZoom: 19
+            }).addTo(map);
 
-        if (isPaid) {
-            // Courier Driver Marker
-            const driverMarker = L.marker([driverLat, driverLng]).addTo(map);
-            driverMarker.bindPopup('<b>Armada Kurir ({{ addslashes($pickup->courier_name ?? "Dedi Kurniawan") }})</b><br>Plat: {{ addslashes($pickup->courier_plate ?? "B 5542 PQM") }}');
+            var userMarker = L.marker([userLat, userLng]).addTo(map);
+            userMarker.bindPopup('<b>Lokasi Anda</b><br>{{ addslashes($pickup->address) }}').openPopup();
 
-            // Route line
-            const latlngs = [
-                [driverLat, driverLng],
-                [-6.2340, 106.8050],
-                [-6.2370, 106.7980],
-                [userLat, userLng]
-            ];
-            L.polyline(latlngs, {color: '#168A5B', weight: 4, dashArray: '5, 10'}).addTo(map);
+            if (isPaid) {
+                var driverMarker = L.marker([driverLat, driverLng]).addTo(map);
+                driverMarker.bindPopup('<b>Armada Kurir ({{ addslashes($pickup->courier_name ?? "Dedi Kurniawan") }})</b><br>Plat: {{ addslashes($pickup->courier_plate ?? "B 5542 PQM") }}');
+
+                var latlngs = [
+                    [driverLat, driverLng],
+                    [-6.2340, 106.8050],
+                    [-6.2370, 106.7980],
+                    [userLat, userLng]
+                ];
+                L.polyline(latlngs, {color: '#168A5B', weight: 4, dashArray: '5, 10'}).addTo(map);
+            }
         }
-    });
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initPickupMap);
+        } else {
+            initPickupMap();
+        }
+    })();
 
     async function payPickupSnap() {
-        if (!window.snap) {
-            alert('Midtrans SDK belum siap. Silakan muat ulang halaman.');
-            return;
-        }
-
         const payBtn = document.getElementById('payButton');
         const originalHtml = payBtn ? payBtn.innerHTML : '';
         if (payBtn) {
             payBtn.disabled = true;
             payBtn.innerHTML = '<svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Menyiapkan Pembayaran...';
+        }
+
+        try {
+            if (!window.snap && window.olaraLoadSnap) {
+                await window.olaraLoadSnap("{{ config('midtrans.snap_js') }}", "{{ config('midtrans.client_key') }}");
+            }
+        } catch (err) {
+            alert('Gagal memuat Midtrans Snap SDK.');
+            if (payBtn) { payBtn.disabled = false; payBtn.innerHTML = originalHtml; }
+            return;
+        }
+
+        if (!window.snap) {
+            alert('Midtrans SDK belum siap. Silakan muat ulang halaman.');
+            if (payBtn) { payBtn.disabled = false; payBtn.innerHTML = originalHtml; }
+            return;
         }
 
         let token = "{{ $pickup->snap_token ?? '' }}";

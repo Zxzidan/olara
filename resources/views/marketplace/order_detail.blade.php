@@ -2,6 +2,11 @@
 
 @section('title', 'Lacak Pesanan #' . $order->order_number . ' — OLARA')
 
+@push('head')
+<meta name="midtrans-snap-js" content="{{ config('midtrans.snap_js') }}">
+<meta name="midtrans-client-key" content="{{ config('midtrans.client_key') }}">
+@endpush
+
 @section('content')
 <div class="max-w-4xl mx-auto space-y-6">
 
@@ -380,13 +385,18 @@
 </div>
 
 @push('scripts')
-<script defer type="text/javascript" src="{{ config('midtrans.snap_js') }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
 <script>
-    const orderNumber = "{{ $order->order_number }}";
-    const initialSnapToken = "{{ session('snap_token', $order->snap_token) }}";
-    const isPending = {{ $order->isPending() ? 'true' : 'false' }};
+    var orderNumber = "{{ $order->order_number }}";
+    var initialSnapToken = "{{ session('snap_token', $order->snap_token) }}";
+    var isPending = {{ $order->isPending() ? 'true' : 'false' }};
 
-    function triggerMidtransPayment() {
+    async function triggerMidtransPayment() {
+        try {
+            if (!window.snap && window.olaraLoadSnap) {
+                await window.olaraLoadSnap("{{ config('midtrans.snap_js') }}", "{{ config('midtrans.client_key') }}");
+            }
+        } catch (e) {}
+
         if (!window.snap) {
             alert('Midtrans Snap SDK sedang dimuat. Silakan coba sesaat lagi.');
             return;

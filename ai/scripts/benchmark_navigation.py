@@ -96,8 +96,39 @@ def click_and_measure(page, selector: str, expected_path_prefix: str, open_mobil
     page.on("pageerror", on_err)
 
     t0 = time.perf_counter()
-    with page.expect_navigation(url=f"**{expected_path_prefix}*", wait_until="load", timeout=25000):
+    prev_pjax = page.evaluate("""() => {
+        window.__olaraPjaxSeq = window.__olaraPjaxSeq || 0;
+        if (!window.__olaraPjaxHooked) {
+            window.__olaraPjaxHooked = true;
+            window.addEventListener('olara:navigated', () => {
+                window.__olaraPjaxSeq += 1;
+            });
+        }
+        return window.__olaraPjaxSeq;
+    }""")
+    is_pjax = page.evaluate("""(sel) => {
+        const el = document.querySelector(sel);
+        if (!el || !window.OlaraNav || !window.OlaraNav.isPjaxEligibleUrl) return false;
+        return window.OlaraNav.isPjaxEligibleUrl(el.getAttribute('href'), {
+            noPjax: el.hasAttribute('data-no-pjax'),
+            hasDownload: el.hasAttribute('download'),
+            noPrefetch: el.hasAttribute('data-no-prefetch'),
+            target: el.getAttribute('target') || '',
+            origin: window.location.origin,
+            currentHref: window.location.href
+        });
+    }""", selector)
+
+    if is_pjax:
         loc.click()
+        page.wait_for_function(
+            "([prefix, prev]) => window.location.pathname.startsWith(prefix) && (window.__olaraPjaxSeq || 0) > prev",
+            arg=[expected_path_prefix, prev_pjax],
+            timeout=25000,
+        )
+    else:
+        with page.expect_navigation(url=f"**{expected_path_prefix}*", wait_until="load", timeout=25000):
+            loc.click()
     wall_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
     metrics = collect_page_metrics(page)
@@ -162,11 +193,11 @@ def run_functional_checks(browser, base_url: str) -> dict:
         compRendered: Boolean(window.Chart && window.Chart.getChart && window.Chart.getChart('compositionChart'))
     })""")
 
-    # 4. Membership Midtrans Snap script check
+    # 4. Membership Midtrans Snap lazy loader check
     page.goto(f"{base_url}/membership", wait_until="load")
     page.wait_for_timeout(400)
     membership_check = page.evaluate("""() => ({
-        snapTagPresent: Boolean(document.querySelector('script[src*="snap.js"]'))
+        snapTagPresent: Boolean(document.querySelector('script[src*="snap.js"], meta[name="midtrans-snap-js"][content*="snap.js"]')) && typeof window.olaraLoadSnap === 'function'
     })""")
 
     # 5. AI Scanner custom model load check
