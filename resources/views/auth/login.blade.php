@@ -242,39 +242,39 @@
             <div class="relative z-10 w-full flex flex-col items-center justify-center my-auto">
                 
                 <!-- Main Mascot Stage with Horizontal Sliding Track -->
-                <div class="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[480px] h-[300px] sm:h-[370px] lg:h-[420px] flex items-center justify-center mascot-floating overflow-hidden rounded-3xl">
+                <div class="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[480px] h-[300px] sm:h-[370px] lg:h-[420px] flex items-center justify-center mascot-floating" style="overflow-x: clip; overflow-y: visible;">
                     
                     <!-- Slide 1 (IKON1.png) -->
-                    <div id="mascot-slide-0" class="absolute inset-0 w-full h-full flex items-center justify-center" style="transform: translateX(0%); opacity: 1;">
+                    <div id="mascot-slide-0" class="absolute inset-0 w-full h-full p-2 sm:p-4 flex items-center justify-center" style="transform: translateX(0%); opacity: 1;">
                         <img 
                             src="{{ asset('assets/img/IKON1.png') }}" 
                             alt="Maskot OLARA 1" 
-                            class="w-full h-full object-contain drop-shadow-[0_20px_45px_rgba(0,0,0,0.45)] select-none pointer-events-none"
+                            class="w-full h-full object-contain drop-shadow-[0_14px_26px_rgba(6,78,59,0.34)] select-none pointer-events-none"
                         />
                     </div>
 
                     <!-- Slide 2 (IKON2.png) -->
-                    <div id="mascot-slide-1" class="absolute inset-0 w-full h-full flex items-center justify-center" style="transform: translateX(100%); opacity: 0;">
+                    <div id="mascot-slide-1" class="absolute inset-0 w-full h-full p-2 sm:p-4 flex items-center justify-center" style="transform: translateX(100%); opacity: 0;">
                         <img 
                             src="{{ asset('assets/img/IKON2.png') }}" 
                             alt="Maskot OLARA 2" 
-                            class="w-full h-full object-contain drop-shadow-[0_20px_45px_rgba(0,0,0,0.45)] select-none pointer-events-none"
+                            class="w-full h-full object-contain drop-shadow-[0_14px_26px_rgba(6,78,59,0.34)] select-none pointer-events-none"
                         />
                     </div>
 
                     <!-- Slide 3 (IKON3.png) -->
-                    <div id="mascot-slide-2" class="absolute inset-0 w-full h-full flex items-center justify-center" style="transform: translateX(100%); opacity: 0;">
+                    <div id="mascot-slide-2" class="absolute inset-0 w-full h-full p-2 sm:p-4 flex items-center justify-center" style="transform: translateX(100%); opacity: 0;">
                         <img 
                             src="{{ asset('assets/img/IKON3.png') }}" 
                             alt="Maskot OLARA 3" 
-                            class="w-full h-full object-contain drop-shadow-[0_20px_45px_rgba(0,0,0,0.45)] select-none pointer-events-none"
+                            class="w-full h-full object-contain drop-shadow-[0_14px_26px_rgba(6,78,59,0.34)] select-none pointer-events-none"
                         />
                     </div>
 
                 </div>
 
                 <!-- Ground Shadow beneath mascot -->
-                <div class="w-48 sm:w-64 h-3.5 bg-emerald-950/40 rounded-full blur-md mascot-shadow -mt-1 mb-2 pointer-events-none"></div>
+                <div class="w-44 sm:w-56 h-3.5 bg-emerald-950/35 rounded-full blur-lg mascot-shadow mt-1 mb-2 pointer-events-none"></div>
 
                 <!-- Pose Title & Subtitle (Lowered down with clean spacing) -->
                 <div class="text-center z-20 mt-6 sm:mt-8 px-4 max-w-sm">
